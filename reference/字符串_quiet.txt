@@ -1,0 +1,1441 @@
+# quiet.dll 字符串（读取前 8388608 字节）
+# 总计 1438 条（ASCII + UTF-16LE，长度>=4）
+
+[ASCII]       
+[ASCII]              at 
+[ASCII]       [... omitted 
+[ASCII]   Unknown pseudo relocation bit size %d.
+[ASCII]   Unknown pseudo relocation protocol version %d.
+[ASCII]   VirtualProtect failed with code 0x%x
+[ASCII]   VirtualQuery failed for %d bytes at address %p
+[ASCII]   left: 
+[ASCII]  !t$ 
+[ASCII]  #32770 
+[ASCII]  (bytes 
+[ASCII]  ...]
+[ASCII]  ===
+[ASCII]  CwX
+[ASCII]  [^_
+[ASCII]  ^_[]
+[ASCII]  ^_]
+[ASCII]  but ends at 
+[ASCII]  but the index is 
+[ASCII]  bytes failed
+[ASCII]  chars were found
+[ASCII]  frame
+[ASCII]  of string)
+[ASCII]  once %p is %ld
+[ASCII]  right: 
+[ASCII]  right` failed
+[ASCII]  t;v\
+[ASCII]  thv^
+[ASCII]  t~vt
+[ASCII] !K@4
+[ASCII] !L$<
+[ASCII] !This program cannot be run in DOS mode.
+[ASCII] " (FormatMessageW() returned error 
+[ASCII] " fn() -> - + {: 
+[ASCII] " out of range for slice of length 
+[ASCII] " was expected to have 1 char, but 
+[ASCII] "0/0L0V0[0j0
+[ASCII] #32770
+[ASCII] #D$41
+[ASCII] #D$8
+[ASCII] #E !
+[ASCII] #E$#M
+[ASCII] #E4#M$
+[ASCII] #L$4
+[ASCII] #L$41
+[ASCII] #L$<
+[ASCII] #M$#U()
+[ASCII] #M$#u(
+[ASCII] #M(#],
+[ASCII] #M(#u0)
+[ASCII] #a[D%!
+[ASCII] #t$0
+[ASCII] #t$<
+[ASCII] #}41
+[ASCII] $"_s
+[ASCII] $#L$
+[ASCII] $#T$
+[ASCII] $9T$
+[ASCII] $;4$s
+[ASCII] $<PtJ
+[ASCII] $Invalid COFF section name offsetC:\Users\cid63\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\gimli-0.34.0\src\read\line.rs
+[ASCII] $^_[]
+[ASCII] $kL$
+[ASCII] %d bit pseudo relocation at %p out of range, targeting %p, yielding the value %p.
+[ASCII] %p not found?!?!
+[ASCII] & is not a char boundary; it is inside 
+[ASCII] &^?a
+[ASCII] &copy_from_slice: source slice length (
+[ASCII] ' is out of bounds for string of length 
+[ASCII] '..= | !nullboolcharstr()i8i16i32i64i128isizeu8u16u32u64u128usizef32f64!..._R__R
+[ASCII] (((rwlock_t *)*rwl)->valid == LIFE_RWLOCK) && (((rwlock_t *)*rwl)->busy > 0)
+[ASCII] (D$ 
+[ASCII] (D$0
+[ASCII] (D$0w
+[ASCII] (D$@
+[ASCII] (D$`
+[ASCII] (D$`!
+[ASCII] (D$p
+[ASCII] (L$0
+[ASCII] (L$P
+[ASCII] (T$ 
+[ASCII] (T$P
+[ASCII] (^_[]
+[ASCII] (l$P
+[ASCII] (t$ 
+[ASCII] (t$@
+[ASCII] ) = 
+[ASCII] ) panicked at 
+[ASCII] )$$f
+[ASCII] )+\$
+[ASCII] )041
+[ASCII] )4$t
+[ASCII] )D$ 
+[ASCII] )D$ (
+[ASCII] )D$ f
+[ASCII] )D$0
+[ASCII] )D$@
+[ASCII] )D$@f
+[ASCII] )D$P
+[ASCII] )D$Pf
+[ASCII] )D$`
+[ASCII] )D$`f
+[ASCII] )D$p
+[ASCII] )D$pf
+[ASCII] )L$ 
+[ASCII] )L$0
+[ASCII] )L$@
+[ASCII] )L$P
+[ASCII] )L$`
+[ASCII] )T$ t
+[ASCII] )\$p
+[ASCII] )d$ 
+[ASCII] )l$0
+[ASCII] )l$P
+[ASCII] )t$ f
+[ASCII] )t$ t
+[ASCII] )|$@
+[ASCII] + (FormatMessageW() returned invalid UTF-16)
+[ASCII] +) does not match destination slice length (
+[ASCII] +T$l
+[ASCII] +Unable to create keyed event handle: error 
+[ASCII] +|$X
+[ASCII] , +*0
+[ASCII] ,?]?o
+[ASCII] ,[^_]
+[ASCII] ,^_[]
+[ASCII] -j-X
+[ASCII] ..    l
+[ASCII] ../../src/mingw-w64/mingw-w64-libraries/winpthreads/src/rwlock.c
+[ASCII] .edata
+[ASCII] .rdata
+[ASCII] .reloc
+[ASCII] .text
+[ASCII] /ue1
+[ASCII] 0 0@0P0s0
+[ASCII] 0 0@0\0|0
+[ASCII] 0!010;3
+[ASCII] 0!1A1
+[ASCII] 0"0i0r0
+[ASCII] 0#0N5
+[ASCII] 0$0*040C0N0U0
+[ASCII] 0$040D0T0d0t0
+[ASCII] 0$0@0\0x0
+[ASCII] 0$0@0`0|0
+[ASCII] 0$0D0d0
+[ASCII] 0%0e0
+[ASCII] 0%1F1
+[ASCII] 0&050Z0e0u0
+[ASCII] 0&1*2
+[ASCII] 0(0H0h0
+[ASCII] 0,0L0l0
+[ASCII] 0-1@1
+[ASCII] 00010203040506070809101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676869707172737475767778798081828384858687888990919293949596979899attempt to divide by zeroattempt to calculate the remainder with a divisor of zero
+[ASCII] 000L0h0
+[ASCII] 00`0d0h0
+[ASCII] 0123456789abcdef
+[ASCII] 040P0p0
+[ASCII] 040f0
+[ASCII] 080`0
+[ASCII] 0=3Z3M4X48=
+[ASCII] 0B1G1
+[ASCII] 0D$8
+[ASCII] 0E1t1
+[ASCII] 0G1M1
+[ASCII] 0RUST_BACKTRACE.debug_abbrev.debug_addr.debug_aranges.debug_cu_index.debug_frame.eh_frame.eh_frame_hdr.debug_gnu_pubnames.debug_gnu_pubtypes.debug_info.debug_line.debug_line_str.debug_loc.debug_loclists.debug_macinfo.debug_macro.debug_names.debug_pubnames.debug_pubtypes.debug_ranges.debug_rnglists.debug_str.debug_str_offsets.debug_tu_index.debug_typesTried to shrink to a larger capacity
+[ASCII] 0[^_
+[ASCII] 0^_]
+[ASCII] 0f1r1
+[ASCII] 0h3t4
+[ASCII] 0n1{1
+[ASCII] 0o1t1y1
+[ASCII] 1 1<1X1t1
+[ASCII] 1 1<1X1x1
+[ASCII] 1 1@1`1|1
+[ASCII] 1!1B1
+[ASCII] 1%2A2
+[ASCII] 1'1>1I1[1
+[ASCII] 1'2.2
+[ASCII] 1(1D1`1|1
+[ASCII] 1(222\2
+[ASCII] 1,131C1T1z1
+[ASCII] 1.1I1
+[ASCII] 1.2H2U2^2
+[ASCII] 102<2d2l2|2
+[ASCII] 141P1l1
+[ASCII] 152H2
+[ASCII] 181X1x1
+[ASCII] 1:2?2
+[ASCII] 1<1\1x1
+[ASCII] 1<1\1|1
+[ASCII] 1I2y:
+[ASCII] 1K1|1
+[ASCII] 1L2o2x2
+[ASCII] 1O2V2
+[ASCII] 1Y1_1|1
+[ASCII] 1^_[]
+[ASCII] 1f1u1{1
+[ASCII] 1w:1<H<
+[ASCII] 1|$L
+[ASCII] 2 2=2
+[ASCII] 2 2@2t2
+[ASCII] 2!353b3u3
+[ASCII] 2$2@2\2x2
+[ASCII] 2$2D2d2
+[ASCII] 2$2Z2
+[ASCII] 2%262I2
+[ASCII] 2&3:3W3|3
+[ASCII] 2(2D2`2|2
+[ASCII] 2)323n3w3
+[ASCII] 2+2>2R2
+[ASCII] 202L2l2
+[ASCII] 20363E3N3]3q3
+[ASCII] 20;@;P;
+[ASCII] 21373G3M3
+[ASCII] 242P2l2
+[ASCII] 243J3e3q3
+[ASCII] 272a2
+[ASCII] 282T2p2
+[ASCII] 282T2t2
+[ASCII] 282X2x2
+[ASCII] 2:3?3o3
+[ASCII] 2<2\2|2
+[ASCII] 2J3\3
+[ASCII] 2Y3h3p3w3;4v4
+[ASCII] 3 3(383@3P3X3h3p3
+[ASCII] 3 4&4H4
+[ASCII] 3!4|4
+[ASCII] 3"3*3
+[ASCII] 3$3@3`3|3
+[ASCII] 3$3D3`3|3
+[ASCII] 3%3,333:3A3H3O3V3]3d3k3
+[ASCII] 3(3D3`3|3
+[ASCII] 3(3D3d3
+[ASCII] 3)323:3B3J3R3Z3b3j3r3z3
+[ASCII] 3*<K<P<
+[ASCII] 3,3L3h3
+[ASCII] 303P3p3
+[ASCII] 3333
+[ASCII] 333E3Q3p3
+[ASCII] 383T3t3
+[ASCII] 3<3\3|3
+[ASCII] 3<H<k<s<{<
+[ASCII] 3@3b3h3
+[ASCII] 3D$ 3L$
+[ASCII] 3D4s4
+[ASCII] 3O4t4
+[ASCII] 3W4~4
+[ASCII] 3k4~4
+[ASCII] 3n4g85:
+[ASCII] 3} 3u$3E
+[ASCII] 4 4<4X4t4
+[ASCII] 4!41494I4Q4a4i4u4
+[ASCII] 4!525d5u5
+[ASCII] 4!535?5f5
+[ASCII] 4#414B4R4
+[ASCII] 4$4@4\4x4
+[ASCII] 4&4-464I4N4g4r4y4
+[ASCII] 4(4D4`4
+[ASCII] 4(4h4
+[ASCII] 4-4a4x4
+[ASCII] 404L4h4
+[ASCII] 404P4p4
+[ASCII] 406\6
+[ASCII] 41\1
+[ASCII] 444T4p4
+[ASCII] 475k9r9~9
+[ASCII] 484T4p4
+[ASCII] 484X4t4
+[ASCII] 484X4x4
+[ASCII] 4:5Y5n5
+[ASCII] 4;;n
+[ASCII] 4<4N4
+[ASCII] 4<5Y5u5
+[ASCII] 4=5P5
+[ASCII] 4C5h5
+[ASCII] 4U4n4
+[ASCII] 4\4f4O5g5r5
+[ASCII] 4^_[]
+[ASCII] 5 5$5(5,5054585<5@5D5H5L5P5T5X5\5`5d5h5l5p5t5x5|5
+[ASCII] 5 5%5.5=5F5M5
+[ASCII] 5 5<5X5t5
+[ASCII] 5$5@5\5x5
+[ASCII] 5%8y:
+[ASCII] 5'5Y5
+[ASCII] 5'6>6`6u6~6
+[ASCII] 5(5D5`5|5
+[ASCII] 5)5J5Z5p5x5
+[ASCII] 5+6@6
+[ASCII] 5,5H5h5
+[ASCII] 5,5L5l5
+[ASCII] 5/7F7
+[ASCII] 505P5p5
+[ASCII] 536D6b6
+[ASCII] 545T5t5
+[ASCII] 555>5p5
+[ASCII] 566C6a6g6}6
+[ASCII] 585T5p5
+[ASCII] 5<5X5t5
+[ASCII] 5<5\5|5
+[ASCII] 5A6x6
+[ASCII] 5j6\7
+[ASCII] 6 6$6(6,6064686<6@6D6H6L6P6T6X6\6`6d6h6l6p6t6x6|6
+[ASCII] 6 6<6X6x6
+[ASCII] 6$646D6P6T6d6t6
+[ASCII] 6$646D6T6p6
+[ASCII] 6$6@6\6x6
+[ASCII] 6$6D6`6
+[ASCII] 6(666=6N6S6
+[ASCII] 6(6s6
+[ASCII] 6*777q7
+[ASCII] 6,6L6l6
+[ASCII] 606P6p6
+[ASCII] 646A6
+[ASCII] 646P6l6
+[ASCII] 646T6t6
+[ASCII] 647D7b7r7
+[ASCII] 686T6p6
+[ASCII] 6A6@=
+[ASCII] 6H7X7h7
+[ASCII] 6H7`7d7h7l7p7t7
+[ASCII] 6V7^7m7
+[ASCII] 7 7$7(7,7074787<7@7D7H7L7P7T7X7\7`7d7h7l7p7t7x7|7
+[ASCII] 7 707
+[ASCII] 7 7<7X7t7
+[ASCII] 7 7p7
+[ASCII] 7#7+737G7O7W7c7
+[ASCII] 7$7D7`7|7
+[ASCII] 7$7D7d7
+[ASCII] 7,7L7l7
+[ASCII] 707L7h7
+[ASCII] 707P7p7
+[ASCII] 70a0
+[ASCII] 747T7t7
+[ASCII] 757L7u8
+[ASCII] 787B7O7
+[ASCII] 7:7h7
+[ASCII] 7:8e8u8
+[ASCII] 7@7Y7
+[ASCII] 7@8e8
+[ASCII] 7Q8Y8
+[ASCII] 7T8b8h8
+[ASCII] 7V9a9
+[ASCII] 8 8$8(8,8084888<8@8D8H8L8P8T8X8\8`8d8h8l8p8t8x8
+[ASCII] 8 8<8X8t8
+[ASCII] 8 9k9
+[ASCII] 8!9@9T9
+[ASCII] 8"8)8H8Z8n8
+[ASCII] 8$949D9
+[ASCII] 8%858=8M8U8a8{8
+[ASCII] 8(888H8X8h8,9H9L9P9T9
+[ASCII] 8,8H8d8
+[ASCII] 8,8H8h8
+[ASCII] 8,8L8l8
+[ASCII] 8-8V8
+[ASCII] 808L8l8
+[ASCII] 848T8p8
+[ASCII] 848T8t8
+[ASCII] 868p8u8
+[ASCII] 868q8*9o9t9
+[ASCII] 8?;-
+[ASCII] 8B9L9
+[ASCII] 8D$8
+[ASCII] 8MZu
+[ASCII] 8^_[]
+[ASCII] 8f9B;
+[ASCII] 8i9F;N;V;^;f;n;v;~;
+[ASCII] 9!:2:?:D:L:W:g:
+[ASCII] 9$9D9d9
+[ASCII] 9(9D9`9|9
+[ASCII] 9(9D9d9
+[ASCII] 9(;,;@;T;X;\;
+[ASCII] 9-9?9D9n9
+[ASCII] 9.<n>
+[ASCII] 909P9p9
+[ASCII] 909s9x9
+[ASCII] 91:::
+[ASCII] 91:_:x:
+[ASCII] 949P9l9
+[ASCII] 949T9p9
+[ASCII] 949T9|9
+[ASCII] 989X9t9
+[ASCII] 9:9@9F9q9
+[ASCII] 9;:E:~<
+[ASCII] 9<9X9x9
+[ASCII] 9=:B:
+[ASCII] 9A(s'
+[ASCII] 9B9z9
+[ASCII] 9D$$
+[ASCII] 9D$@v
+[ASCII] 9D$P
+[ASCII] 9D$Pv
+[ASCII] 9L$@r
+[ASCII] 9L$Pv
+[ASCII] 9R9Y9`9g9n9u9|9
+[ASCII] 9T$8
+[ASCII] 9T$l
+[ASCII] 9T$p
+[ASCII] 9Y:j:r:z:
+[ASCII] 9\$(
+[ASCII] 9\$(u
+[ASCII] 9\$,
+[ASCII] 9\$8
+[ASCII] 9_:{:
+[ASCII] 9internal error: entered unreachable code: str::from_utf8(
+[ASCII] 9t$$t@
+[ASCII] 9|$,
+[ASCII] 9|$0~
+[ASCII] 9|$<
+[ASCII] 9|$D
+[ASCII] 9|$\
+[ASCII] 9|$hu
+[ASCII] : :$:(:,:H;X;
+[ASCII] : :;:I:k:
+[ASCII] :!;-;<;M;Z;c;n;w;
+[ASCII] :$:@:\:x:
+[ASCII] :(:H:h:
+[ASCII] :,:L:h:
+[ASCII] :,:L:l:
+[ASCII] :/:\capacity overflow
+[ASCII] :0:L:h:
+[ASCII] :0:P:p:
+[ASCII] :1;y;
+[ASCII] :3:G:
+[ASCII] :4:P:l:
+[ASCII] :8:X:x:
+[ASCII] :@;_;s;x;
+[ASCII] :S:n:
+[ASCII] :Y:|:
+[ASCII] :a:k:
+[ASCII] ; ;<;X;t;
+[ASCII] ; ;@;\;|;
+[ASCII] ;";D;j;
+[ASCII] ;$;>;i;x;
+[ASCII] ;(;0;;;O;[;d;z;
+[ASCII] ;(;H;d;
+[ASCII] ;);9;E;U;a;
+[ASCII] ;*;0;T;^;t;
+[ASCII] ;,;H;d;
+[ASCII] ;,<P<]<s<
+[ASCII] ;/>7>a>
+[ASCII] ;0t4
+[ASCII] ;3;A;h;
+[ASCII] ;4$u
+[ASCII] ;4;T;p;
+[ASCII] ;4;T;t;
+[ASCII] ;8;T;p;
+[ASCII] ;8;T;t;
+[ASCII] ;<$r
+[ASCII] ;<;X;t;
+[ASCII] ;<;\;x;
+[ASCII] ;A<}<
+[ASCII] ;D$$w0
+[ASCII] ;D$(s4
+[ASCII] ;D$L
+[ASCII] ;D$hu
+[ASCII] ;L$ 
+[ASCII] ;L$4
+[ASCII] ;T$@v
+[ASCII] ;T$@w
+[ASCII] ;UUUUU
+[ASCII] ;Z(s
+[ASCII] ;\$(
+[ASCII] ;\$,
+[ASCII] ;d<t<
+[ASCII] ;s.f
+[ASCII] ;t$0|
+[ASCII] ;|$0
+[ASCII] < <<<\<x<
+[ASCII] < <@<\<x<
+[ASCII] <!<-<2<7<
+[ASCII] <$<-<@<}<
+[ASCII] <&<.<6<><F<N<V<^<f<n<v<~<
+[ASCII] <(<D<d<
+[ASCII] <(=M=
+[ASCII] <,<H<d<
+[ASCII] <,<H<h<
+[ASCII] <,<L<l<
+[ASCII] <,=L=p=
+[ASCII] <0<L<h<
+[ASCII] <0<P<p<
+[ASCII] <4<P<l<
+[ASCII] <6<E<Z<j<
+[ASCII] <6<j<
+[ASCII] <8<T<p<
+[ASCII] <F=O=
+[ASCII] <J<g<w<
+[ASCII] <N<T<Y<b<l<r<
+[ASCII] <P<i<u<
+[ASCII] <P=W=
+[ASCII] <Pu>
+[ASCII] <PuD
+[ASCII] <[^_]
+[ASCII] <^_[]
+[ASCII] <`=p=
+[ASCII] <m<y<
+[ASCII] <unknown>
+[ASCII] <unnamed>C:\Users\cid63\.rustup\toolchains\nightly-x86_64-pc-windows-gnu\lib\rustlib\src\rust\library\std\src\panicking.rs
+[ASCII] ="=H=V=v=
+[ASCII] =$=@=\=x=
+[ASCII] =$=D=d=
+[ASCII] ='>/>L>l>
+[ASCII] =(=D=`=|=
+[ASCII] =(=H=d=
+[ASCII] =(=H=h=
+[ASCII] =)=3=@=H=
+[ASCII] =0=L=h=
+[ASCII] =0=P=l=
+[ASCII] =0=P=p=
+[ASCII] =7=E=W=
+[ASCII] =9>B>
+[ASCII] =<=X=t=
+[ASCII] === quiet 
+[ASCII] =L>S>
+[ASCII] =O>l>\?g?
+[ASCII] =X=d=l=x=
+[ASCII] =[:\
+[ASCII] =u,<8E
+[ASCII] > ><>X>t>
+[ASCII] > >@>`>|>
+[ASCII] >$>@>`>|>
+[ASCII] >%>->O>W>_>s>{>
+[ASCII] >%>1>;>A>L>
+[ASCII] >%>A>
+[ASCII] >'>/>G>
+[ASCII] >(>H>d>
+[ASCII] >+>c>
+[ASCII] >,>H>d>
+[ASCII] >,?~?
+[ASCII] >0>P>l>
+[ASCII] >0>P>p>
+[ASCII] >2?7?
+[ASCII] >4>P>l>
+[ASCII] >4>T>t>
+[ASCII] >9?V?s?
+[ASCII] >@s7
+[ASCII] >N>Y>i>
+[ASCII] >T?~?
+[ASCII] >V>e>
+[ASCII] >Z$\>?#
+[ASCII] >`?i?}?
+[ASCII] ? ?<?X?t?
+[ASCII] ? ?<?X?x?
+[ASCII] ? ?@?\?|?
+[ASCII] ?"?t?
+[ASCII] ?&?,?7?
+[ASCII] ?(?D?`?|?
+[ASCII] ?,?;?@?N?S?h?
+[ASCII] ?,?<?L?\?l?
+[ASCII] ?0?L?h?
+[ASCII] ?0?L?l?
+[ASCII] ?1?Z?p?
+[ASCII] ?4?T?t?
+[ASCII] ?6?\?
+[ASCII] ?8?T?p?
+[ASCII] ?8?X?t?
+[ASCII] ?9?D?L?\?d?t?|?
+[ASCII] ?@s)
+[ASCII] ?DR>
+[ASCII] ?U?_?e?o?
+[ASCII] ?X?]?f?
+[ASCII] ?\UNC\.\
+[ASCII] ?`fmt::Error`s should be impossible without a `fmt::Formatter`
+[ASCII] ?v%f
+[ASCII] ?v<y5
+[ASCII] @' t
+[ASCII] @.bss
+[ASCII] @.eh_fram
+[ASCII] @.idata
+[ASCII] @.tls
+[ASCII] @^_[]
+[ASCII] @j$Y
+[ASCII] A0N0K1a1|1
+[ASCII] A8;A
+[ASCII] Ac@t
+[ASCII] AcquireSRWLockExclusive
+[ASCII] Address %p has no image-section
+[ASCII] B0\0f0
+[ASCII] BWPj
+[ASCII] BWVj
+[ASCII] Bc@t
+[ASCII] Box<dyn Any>
+[ASCII] C 0u
+[ASCII] C(9D$0s
+[ASCII] C:\Users\cid63\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\addr2line-0.27.1\src\function.rs
+[ASCII] C:\Users\cid63\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\addr2line-0.27.1\src\line.rs
+[ASCII] C:\Users\cid63\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\addr2line-0.27.1\src\unit.rs
+[ASCII] C:\Users\cid63\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\gimli-0.34.0\src\endianity.rs
+[ASCII] C:\Users\cid63\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\gimli-0.34.0\src\read\abbrev.rs
+[ASCII] C:\Users\cid63\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\gimli-0.34.0\src\read\endian_slice.rs
+[ASCII] C:\Users\cid63\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\rustc-demangle-0.1.28\src\legacy.rs
+[ASCII] C:\Users\cid63\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\rustc-demangle-0.1.28\src\v0.rs
+[ASCII] C:\Users\cid63\.rustup\toolchains\nightly-x86_64-pc-windows-gnu\lib\rustlib\src\rust\library\alloc\src\collections\btree\map\entry.rs
+[ASCII] C:\Users\cid63\.rustup\toolchains\nightly-x86_64-pc-windows-gnu\lib\rustlib\src\rust\library\alloc\src\fmt.rs
+[ASCII] C:\Users\cid63\.rustup\toolchains\nightly-x86_64-pc-windows-gnu\lib\rustlib\src\rust\library\alloc\src\raw_vec\mod.rs
+[ASCII] C:\Users\cid63\.rustup\toolchains\nightly-x86_64-pc-windows-gnu\lib\rustlib\src\rust\library\core\src\fmt\mod.rs
+[ASCII] C:\Users\cid63\.rustup\toolchains\nightly-x86_64-pc-windows-gnu\lib\rustlib\src\rust\library\core\src\fmt\num.rs
+[ASCII] C:\Users\cid63\.rustup\toolchains\nightly-x86_64-pc-windows-gnu\lib\rustlib\src\rust\library\core\src\io\cursor.rs
+[ASCII] C:\Users\cid63\.rustup\toolchains\nightly-x86_64-pc-windows-gnu\lib\rustlib\src\rust\library\core\src\io\io_slice.rs
+[ASCII] C:\Users\cid63\.rustup\toolchains\nightly-x86_64-pc-windows-gnu\lib\rustlib\src\rust\library\core\src\io\io_slice\repr_windows.rs
+[ASCII] C:\Users\cid63\.rustup\toolchains\nightly-x86_64-pc-windows-gnu\lib\rustlib\src\rust\library\core\src\num\wrapping.rs
+[ASCII] C:\Users\cid63\.rustup\toolchains\nightly-x86_64-pc-windows-gnu\lib\rustlib\src\rust\library\core\src\slice\mod.rs
+[ASCII] C:\Users\cid63\.rustup\toolchains\nightly-x86_64-pc-windows-gnu\lib\rustlib\src\rust\library\core\src\slice\sort\unstable\quicksort.rs
+[ASCII] C:\Users\cid63\.rustup\toolchains\nightly-x86_64-pc-windows-gnu\lib\rustlib\src\rust\library\core\src\str\pattern.rs
+[ASCII] C:\Users\cid63\.rustup\toolchains\nightly-x86_64-pc-windows-gnu\lib\rustlib\src\rust\library\std\src\..\..\backtrace\src\dbghelp.rs
+[ASCII] C:\Users\cid63\.rustup\toolchains\nightly-x86_64-pc-windows-gnu\lib\rustlib\src\rust\library\std\src\..\..\backtrace\src\symbolize\gimli.rs
+[ASCII] C:\Users\cid63\.rustup\toolchains\nightly-x86_64-pc-windows-gnu\lib\rustlib\src\rust\library\std\src\..\..\backtrace\src\symbolize\gimli\coff.rs
+[ASCII] C:\Users\cid63\.rustup\toolchains\nightly-x86_64-pc-windows-gnu\lib\rustlib\src\rust\library\std\src\..\..\backtrace\src\symbolize\gimli\lru.rs
+[ASCII] C:\Users\cid63\.rustup\toolchains\nightly-x86_64-pc-windows-gnu\lib\rustlib\src\rust\library\std\src\..\..\backtrace\src\symbolize\mod.rs
+[ASCII] C:\Users\cid63\.rustup\toolchains\nightly-x86_64-pc-windows-gnu\lib\rustlib\src\rust\library\std\src\path.rs
+[ASCII] C:\Users\cid63\.rustup\toolchains\nightly-x86_64-pc-windows-gnu\lib\rustlib\src\rust\library\std\src\sync\once.rs
+[ASCII] C:\Users\cid63\.rustup\toolchains\nightly-x86_64-pc-windows-gnu\lib\rustlib\src\rust\library\std\src\sync\once_lock.rs
+[ASCII] C:\Users\cid63\.rustup\toolchains\nightly-x86_64-pc-windows-gnu\lib\rustlib\src\rust\library\std\src\sys\io\error\windows.rs
+[ASCII] C:\Users\cid63\.rustup\toolchains\nightly-x86_64-pc-windows-gnu\lib\rustlib\src\rust\library\std\src\sys\pal\windows\c.rs
+[ASCII] C:\Users\cid63\.rustup\toolchains\nightly-x86_64-pc-windows-gnu\lib\rustlib\src\rust\library\std\src\sys\pal\windows\mod.rs
+[ASCII] C:\Users\cid63\.rustup\toolchains\nightly-x86_64-pc-windows-gnu\lib\rustlib\src\rust\library\std\src\sys\path\windows.rs
+[ASCII] C:\Users\cid63\.rustup\toolchains\nightly-x86_64-pc-windows-gnu\lib\rustlib\src\rust\library\std\src\sys\path\windows_prefix.rs
+[ASCII] C:\Users\cid63\.rustup\toolchains\nightly-x86_64-pc-windows-gnu\lib\rustlib\src\rust\library\std\src\sys\stdio\windows.rs
+[ASCII] C:\Users\cid63\.rustup\toolchains\nightly-x86_64-pc-windows-gnu\lib\rustlib\src\rust\library\std\src\sys\sync\rwlock\queue.rs
+[ASCII] C:\Users\cid63\.rustup\toolchains\nightly-x86_64-pc-windows-gnu\lib\rustlib\src\rust\library\std\src\sys\sync\thread_parking\windows7.rs
+[ASCII] C:\Users\cid63\.rustup\toolchains\nightly-x86_64-pc-windows-gnu\lib\rustlib\src\rust\library\std\src\sys\thread_local\destructors\list.rs
+[ASCII] C:\Users\cid63\.rustup\toolchains\nightly-x86_64-pc-windows-gnu\lib\rustlib\src\rust\library\std\src\thread\id.rs
+[ASCII] Cc@t
+[ASCII] CloseHandle
+[ASCII] CreateEventA
+[ASCII] CreateFileA
+[ASCII] CreateFileMappingA
+[ASCII] CreateFileW
+[ASCII] CreateMutexA
+[ASCII] CreateSemaphoreA
+[ASCII] CreateThread
+[ASCII] CreateToolhelp32Snapshot
+[ASCII] D$ 9
+[ASCII] D$ <
+[ASCII] D$ PS
+[ASCII] D$ PSVWP
+[ASCII] D$ PWSVP
+[ASCII] D$ PWV
+[ASCII] D$ W
+[ASCII] D$ f
+[ASCII] D$ j
+[ASCII] D$ t
+[ASCII] D$ u
+[ASCII] D$!1
+[ASCII] D$$)
+[ASCII] D$$1
+[ASCII] D$$9
+[ASCII] D$$G)
+[ASCII] D$$P
+[ASCII] D$$P\
+[ASCII] D$$S
+[ASCII] D$$V
+[ASCII] D$$f
+[ASCII] D$$k
+[ASCII] D$$t
+[ASCII] D$$t'
+[ASCII] D$$tP
+[ASCII] D$(1
+[ASCII] D$(<
+[ASCII] D$(S
+[ASCII] D$(V
+[ASCII] D$(W
+[ASCII] D$(d
+[ASCII] D$,0)
+[ASCII] D$,1
+[ASCII] D$,9
+[ASCII] D$,j
+[ASCII] D$/1
+[ASCII] D$0#D$4
+[ASCII] D$01
+[ASCII] D$0f
+[ASCII] D$3P
+[ASCII] D$4)
+[ASCII] D$49
+[ASCII] D$4;z
+[ASCII] D$4@t
+[ASCII] D$4sA
+[ASCII] D$8;\$8
+[ASCII] D$8PWSVP
+[ASCII] D$<;\$<
+[ASCII] D$<PVSWP
+[ASCII] D$<PVWSP
+[ASCII] D$<f
+[ASCII] D$<t
+[ASCII] D$@1
+[ASCII] D$@<
+[ASCII] D$@=
+[ASCII] D$@N
+[ASCII] D$@P
+[ASCII] D$@PVSQP
+[ASCII] D$@f
+[ASCII] D$@s&
+[ASCII] D$D%
+[ASCII] D$D1
+[ASCII] D$Df
+[ASCII] D$H9
+[ASCII] D$H>
+[ASCII] D$Hf
+[ASCII] D$Hj,Z
+[ASCII] D$Hu
+[ASCII] D$L1
+[ASCII] D$L9
+[ASCII] D$Lf
+[ASCII] D$P#D$T
+[ASCII] D$P)
+[ASCII] D$P<
+[ASCII] D$Pf
+[ASCII] D$T#D$d
+[ASCII] D$T:
+[ASCII] D$Tf
+[ASCII] D$Xf
+[ASCII] D$\%
+[ASCII] D$\f
+[ASCII] D$`P
+[ASCII] D$`f
+[ASCII] D$d1
+[ASCII] D$d;T$$
+[ASCII] D$df
+[ASCII] D$dk
+[ASCII] D$hP
+[ASCII] D$hj
+[ASCII] D$hj#h
+[ASCII] D$l*L$ 
+[ASCII] D$p#D$t
+[ASCII] D$p<
+[ASCII] D$t)
+[ASCII] D$tf
+[ASCII] D$xP
+[ASCII] D$xjdY
+[ASCII] D$|%
+[ASCII] D$|j
+[ASCII] D4/Nj
+[ASCII] D:\l1log\quiet_log.txt
+[ASCII] D?-9
+[ASCII] DT$$
+[ASCII] DT$L
+[ASCII] D\$D
+[ASCII] DeleteCriticalSection
+[ASCII] DispatchMessageW
+[ASCII] DllMain
+[ASCII] Dt$<
+[ASCII] DuplicateHandle
+[ASCII] D|$<
+[ASCII] E PSWVPSW
+[ASCII] E,PSQRPS
+[ASCII] E,VWPSVW
+[ASCII] E2J2W2c2Z5v5
+[ASCII] E4PWSV
+[ASCII] E8+}(
+[ASCII] ED$l1
+[ASCII] EHPVSWP
+[ASCII] EmptyInvalidDigitPosOverflowNegOverflowZeroNotAPowerOfTwoRefCell already borrowedC:\Users\cid63\.rustup\toolchains\nightly-x86_64-pc-windows-gnu\lib\rustlib\src\rust\library\alloc\src\collections\btree\node.rs
+[ASCII] EnterCriticalSection
+[ASCII] EnumerateLoadedModulesW64
+[ASCII] Error cleaning up spin_keys for thread %lu.
+[ASCII] ErrorTryFromIntError0123456789ABCDEF
+[ASCII] Et$ 
+[ASCII] FVVP
+[ASCII] Fc@t
+[ASCII] FlsAlloc
+[ASCII] FlsFree
+[ASCII] FlsSetValue
+[ASCII] FormatMessageW
+[ASCII] FreeLibrary
+[ASCII] G #G$
+[ASCII] G bytes failed
+[ASCII] Gc@t
+[ASCII] GetCPInfo
+[ASCII] GetClassNameW
+[ASCII] GetConsoleMode
+[ASCII] GetCurrentDirectoryW
+[ASCII] GetCurrentProcess
+[ASCII] GetCurrentProcessId
+[ASCII] GetCurrentThread
+[ASCII] GetCurrentThreadId
+[ASCII] GetEnvironmentVariableW
+[ASCII] GetFileInformationByHandle
+[ASCII] GetFileInformationByHandleEx
+[ASCII] GetFullPathNameW
+[ASCII] GetHandleInformation
+[ASCII] GetLastError
+[ASCII] GetMessageW
+[ASCII] GetModuleHandleA
+[ASCII] GetModuleHandleExW
+[ASCII] GetModuleHandleW
+[ASCII] GetProcAddress
+[ASCII] GetProcessAffinityMask
+[ASCII] GetProcessHeap
+[ASCII] GetStdHandle
+[ASCII] GetSystemTimeAsFileTime
+[ASCII] GetSystemTimePreciseAsFileTime
+[ASCII] GetThreadContext
+[ASCII] GetThreadPriority
+[ASCII] GetTickCount
+[ASCII] GetTickCount64
+[ASCII] GetWindowThreadProcessId
+[ASCII] H!D$0!D$<!D$8!
+[ASCII] H;D$0
+[ASCII] H^_[]
+[ASCII] HeapAlloc
+[ASCII] HeapFree
+[ASCII] HeapReAlloc
+[ASCII] I$;C
+[ASCII] ID$H
+[ASCII] IT$<
+[ASCII] IT$D
+[ASCII] IUUUUU
+[ASCII] I\$4
+[ASCII] I\$@
+[ASCII] Ij!Zh
+[ASCII] InitializeCriticalSection
+[ASCII] Invalid COFF section name base-64 offsetInvalid COFF section name base-10 offset
+[ASCII] Invalid COFF symbol name offsetInvalid PE headers offset or sizeInvalid PE optional header magicPE optional header size is too smallInvalid PE optional header sizeInvalid PE magic
+[ASCII] Invalid DOS header size or alignmentInvalid DOS magic
+[ASCII] Invalid PE number of RVA and sizesC:\Users\cid63\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\object-0.39.1\src\read\coff\section.rs
+[ASCII] IsDBCSLeadByteEx
+[ASCII] IsThreadAFiber
+[ASCII] J9T$ 
+[ASCII] J?\.
+[ASCII] KERNEL32.dll
+[ASCII] L$ 1
+[ASCII] L$ Q
+[ASCII] L$ SPWV
+[ASCII] L$ f
+[ASCII] L$ j
+[ASCII] L$!f
+[ASCII] L$$P
+[ASCII] L$$f
+[ASCII] L$(@P
+[ASCII] L$(f
+[ASCII] L$(j
+[ASCII] L$*f
+[ASCII] L$0+\$0
+[ASCII] L$0;}
+[ASCII] L$0W
+[ASCII] L$1f
+[ASCII] L$4)\$@i
+[ASCII] L$8)
+[ASCII] L$8;D$P
+[ASCII] L$8f
+[ASCII] L$8k
+[ASCII] L$<!
+[ASCII] L$<)
+[ASCII] L$<;t$@
+[ASCII] L$<f
+[ASCII] L$@VP
+[ASCII] L$@f
+[ASCII] L$Af
+[ASCII] L$D1
+[ASCII] L$H9t$P
+[ASCII] L$Hf
+[ASCII] L$L%
+[ASCII] L$L1
+[ASCII] L$Lv-
+[ASCII] L$P1
+[ASCII] L$P9
+[ASCII] L$P:
+[ASCII] L$Pf
+[ASCII] L$T)
+[ASCII] L$T1
+[ASCII] L$X!
+[ASCII] L$Xf
+[ASCII] L$\1
+[ASCII] L$\f
+[ASCII] L$d1
+[ASCII] L$h1
+[ASCII] L$p+p 
+[ASCII] L$pP
+[ASCII] L$pVP
+[ASCII] L$pf
+[ASCII] L$qf
+[ASCII] L$|+D$d
+[ASCII] L4xN
+[ASCII] LUUUUU
+[ASCII] LeaveCriticalSection
+[ASCII] LoadLibraryA
+[ASCII] Local\RustBacktraceMutex00000000
+[ASCII] M rC
+[ASCII] M$+}(
+[ASCII] M(#}$#] #E
+[ASCII] M0t0i6t6
+[ASCII] M4+]8
+[ASCII] MZVS
+[ASCII] MapViewOfFile
+[ASCII] Mingw-w64 runtime failure:
+[ASCII] Module32FirstW
+[ASCII] Module32NextW
+[ASCII] MultiByteToWideChar
+[ASCII] N(tD
+[ASCII] NTDLL.dll
+[ASCII] N^_]
+[ASCII] NtCreateKeyedEvent
+[ASCII] NtReleaseKeyedEvent
+[ASCII] NtWaitForKeyedEvent
+[ASCII] NtWriteFile
+[ASCII] O@~?
+[ASCII] OS Error 
+[ASCII] OpenProcess
+[ASCII] OutputDebugStringA
+[ASCII] P$[^
+[ASCII] PI73
+[ASCII] PQRVPQRV
+[ASCII] PSQR
+[ASCII] PVRQP
+[ASCII] PWVS
+[ASCII] ParseIntErrorkindC:\Users\cid63\.rustup\toolchains\nightly-x86_64-pc-windows-gnu\lib\rustlib\src\rust\library\core\src\ops\function.rs
+[ASCII] Q,s"
+[ASCII] QueryPerformanceCounter
+[ASCII] QueryPerformanceFrequency
+[ASCII] Qx;QX
+[ASCII] RaiseException
+[ASCII] ReleaseMutex
+[ASCII] ReleaseSRWLockExclusive
+[ASCII] ReleaseSemaphore
+[ASCII] ResetEvent
+[ASCII] ResumeThread
+[ASCII] RtlCaptureContext
+[ASCII] RtlNtStatusToDosError
+[ASCII] S,;s(
+[ASCII] SPBPRFLTGTLPRP
+[ASCII] SPWQ
+[ASCII] SWV1
+[ASCII] SWVP
+[ASCII] SWVP1
+[ASCII] SWVf
+[ASCII] SetEvent
+[ASCII] SetLastError
+[ASCII] SetProcessAffinityMask
+[ASCII] SetThreadContext
+[ASCII] SetThreadDescription
+[ASCII] SetThreadPriority
+[ASCII] SetWinEventHook
+[ASCII] ShowWindow
+[ASCII] SizeLimitExhausted
+[ASCII] Sleep
+[ASCII] StackWalk64
+[ASCII] StackWalkEx
+[ASCII] StartHooks
+[ASCII] SuspendThread
+[ASCII] SymFunctionTableAccess64
+[ASCII] SymGetModuleBase64
+[ASCII] SymGetOptions
+[ASCII] SymGetSearchPathW
+[ASCII] SymInitializeW
+[ASCII] SymSetOptions
+[ASCII] SymSetSearchPathW
+[ASCII] T$ #D$$1
+[ASCII] T$ $
+[ASCII] T$ +T$0
+[ASCII] T$ f
+[ASCII] T$ h
+[ASCII] T$"1
+[ASCII] T$$P
+[ASCII] T$$WP
+[ASCII] T$$j?Y
+[ASCII] T$(#D$,
+[ASCII] T$(1
+[ASCII] T$(SWV
+[ASCII] T$(t
+[ASCII] T$,!
+[ASCII] T$,V
+[ASCII] T$,k
+[ASCII] T$-tu
+[ASCII] T$0WV
+[ASCII] T$0f
+[ASCII] T$0k
+[ASCII] T$41
+[ASCII] T$<1
+[ASCII] T$<f
+[ASCII] T$<t
+[ASCII] T$>f
+[ASCII] T$@1
+[ASCII] T$@f
+[ASCII] T$@j
+[ASCII] T$Bf
+[ASCII] T$D!
+[ASCII] T$D;
+[ASCII] T$Df
+[ASCII] T$H;
+[ASCII] T$H=
+[ASCII] T$Hf
+[ASCII] T$Hh
+[ASCII] T$L)
+[ASCII] T$L1
+[ASCII] T$Lf
+[ASCII] T$P9
+[ASCII] T$Pt*
+[ASCII] T$Tj
+[ASCII] T$Tra
+[ASCII] T$X<
+[ASCII] T$\P
+[ASCII] T$\f
+[ASCII] T$`f
+[ASCII] T$`j
+[ASCII] T$hV
+[ASCII] T$l1
+[ASCII] T$xf
+[ASCII] TlsAlloc
+[ASCII] TlsGetValue
+[ASCII] TlsSetValue
+[ASCII] TranslateMessage
+[ASCII] TryEnterCriticalSection
+[ASCII] U$#]
+[ASCII] UD+EH
+[ASCII] UOo!V
+[ASCII] USER32.dll
+[ASCII] UUUU)
+[ASCII] UUUUU
+[ASCII] UUUUUUUUUUUUUUUU3333333333333333
+[ASCII] UWVS
+[ASCII] UnmapViewOfFile
+[ASCII] VPSW
+[ASCII] VPWS
+[ASCII] VRQPVRQP
+[ASCII] VRSPQ
+[ASCII] VWPSVWPS
+[ASCII] VirtualProtect
+[ASCII] VirtualQuery
+[ASCII] WPVP
+[ASCII] WPVQWPVQ
+[ASCII] WQVP
+[ASCII] WRPS
+[ASCII] WSVP
+[ASCII] WVSQ
+[ASCII] WVSR
+[ASCII] WVSRP
+[ASCII] WaitForMultipleObjects
+[ASCII] WaitForSingleObject
+[ASCII] WaitForSingleObjectEx
+[ASCII] WaitOnAddress
+[ASCII] WakeByAddressSingle
+[ASCII] WriteConsoleW
+[ASCII] WriteFile
+[ASCII] X,;]
+[ASCII] X<j8Y
+[ASCII] XD$<
+[ASCII] XY^_[]
+[ASCII] XjhY
+[ASCII] YD$ 
+[ASCII] YD$0
+[ASCII] YD$@
+[ASCII] YD$D
+[ASCII] YD$L
+[ASCII] YD$P
+[ASCII] YD$p
+[ASCII] YD$t
+[ASCII] YH;A
+[ASCII] YL$ 
+[ASCII] YL$P
+[ASCII] YYRP
+[ASCII] YZ^]
+[ASCII] Y[^_]
+[ASCII] Yj0Z
+[ASCII] Z4tEj
+[ASCII] Zu&1
+[ASCII] [^_]
+[ASCII] \$ 9
+[ASCII] \$ 9T$$
+[ASCII] \$ ;
+[ASCII] \$ S
+[ASCII] \$ j?[
+[ASCII] \$ k
+[ASCII] \$ r
+[ASCII] \$$9
+[ASCII] \$$F
+[ASCII] \$$S
+[ASCII] \$$k
+[ASCII] \$,;M
+[ASCII] \$,S
+[ASCII] \$0S
+[ASCII] \$0f
+[ASCII] \$41
+[ASCII] \$49
+[ASCII] \$49L$<
+[ASCII] \$4u
+[ASCII] \$8)
+[ASCII] \$8)L$H
+[ASCII] \$8S
+[ASCII] \$<S
+[ASCII] \$@S
+[ASCII] \$@f
+[ASCII] \$D1
+[ASCII] \$DS
+[ASCII] \$Df
+[ASCII] \$HS
+[ASCII] \$Hf
+[ASCII] \$LS
+[ASCII] \$P1
+[ASCII] \$X1
+[ASCII] \$d1
+[ASCII] \$lf
+[ASCII] \$t!
+[ASCII] \$xf
+[ASCII] \D$|
+[ASCII] \^_[]
+[ASCII] \u#f
+[ASCII] \u$j
+[ASCII] \u4f
+[ASCII] ^<[<xuj>
+[ASCII] ^VVP
+[ASCII] ^]r$
+[ASCII] ^_[]
+[ASCII] _ZNZN__ZN
+[ASCII] ___lc_codepage_func
+[ASCII] __deregister_frame_info
+[ASCII] __lc_codepage
+[ASCII] __p___mb_cur_max
+[ASCII] __p__iob
+[ASCII] __register_frame_info
+[ASCII] __rust_end_short_backtrace__rust_begin_short_backtraces
+[ASCII] _amsg_exit
+[ASCII] _assert
+[ASCII] _beginthreadex
+[ASCII] _endthreadex
+[ASCII] _errno
+[ASCII] _fileno
+[ASCII] _fpreset
+[ASCII] _initterm
+[ASCII] _jwZ
+[ASCII] _lock
+[ASCII] _setjmp3
+[ASCII] _setmode
+[ASCII] _strdup
+[ASCII] _u_f
+[ASCII] _unlock
+[ASCII] _vscprintf
+[ASCII] _vsnprintf
+[ASCII] `-*$ 7t+`<
+[ASCII] `.data
+[ASCII] `1|1
+[ASCII] a formatting trait implementation returned an error when the underlying stream did notC:\Users\cid63\.rustup\toolchains\nightly-x86_64-pc-windows-gnu\lib\rustlib\src\rust\library\core\src\io\write.rs
+[ASCII] abort
+[ASCII] aborting due to panic at 
+[ASCII] advancing IoSlice beyond its length
+[ASCII] advancing io slices beyond their length
+[ASCII] api-ms-win-core-synch-l1-2-0
+[ASCII] assertion `left 
+[ASCII] assertion failed: buf.len() == 1
+[ASCII] assertion failed: edge.height == self.height - 1)
+[ASCII] assertion failed: edge.height == self.node.height - 1
+[ASCII] assertion failed: idx < CAPACITY)
+[ASCII] assertion failed: len >= 0
+[ASCII] assertion failed: src.len() == dst.len())
+[ASCII] branch is not hit for types that cannot fit 1E4 (u8)C:\Users\cid63\.rustup\toolchains\nightly-x86_64-pc-windows-gnu\lib\rustlib\src\rust\library\core\src\wtf8.rs
+[ASCII] branch is not hit for types that cannot fit 999 (u8)T
+[ASCII] byte range starts at 
+[ASCII] called `Option::unwrap()` on a `None` value index out of bounds: the len is 
+[ASCII] calloc
+[ASCII] d$(f
+[ASCII] d$0!
+[ASCII] d$0f
+[ASCII] d$Bf
+[ASCII] dbghelp.dll
+[ASCII] e3T7`7
+[ASCII] end byte index 
+[ASCII] f90t
+[ASCII] f94Qt
+[ASCII] f9rP
+[ASCII] failed to generate unique thread ID: bitspace exhausted
+[ASCII] failed to write whole bufferh
+[ASCII] fatal runtime error: Failed to grow TLS destructor list, aborting
+[ASCII] fatal runtime error: I/O error: operation failed to complete synchronously, aborting
+[ASCII] fatal runtime error: failed to register fls atexit hook, aborting
+[ASCII] fatal runtime error: failed to set FLS value, aborting
+[ASCII] fatal runtime error: init_current() was re-entrant, which indicates a bug in the Rust threading implementation, aborting
+[ASCII] fatal runtime error: out of FLS keys, aborting
+[ASCII] fatal runtime error: the System allocator may not use TLS with destructors, aborting
+[ASCII] fatal runtime error: thread OS id already set, aborting
+[ASCII] fflush
+[ASCII] for<> , 
+[ASCII] fprintf
+[ASCII] free
+[ASCII] full
+[ASCII] g2;4x:
+[ASCII] g2z3
+[ASCII] g?{T
+[ASCII] gK?A
+[ASCII] gff?
+[ASCII] internal error: entered unreachable code$
+[ASCII] internal error: entered unreachable code: invalid Once stateC:\Users\cid63\.rustup\toolchains\nightly-x86_64-pc-windows-gnu\lib\rustlib\src\rust\library\std\src\sys\sync\once\queue.rs
+[ASCII] j!Z1
+[ASCII] j"X)
+[ASCII] j$ZVP
+[ASCII] j/YP
+[ASCII] j<Z1
+[ASCII] j?Xj
+[ASCII] j?XsE
+[ASCII] j?XtN
+[ASCII] j?Ys`
+[ASCII] j?^sG
+[ASCII] j?_s
+[ASCII] j@SW
+[ASCII] j@Y1
+[ASCII] jEZG
+[ASCII] jEZu6
+[ASCII] jE^1
+[ASCII] j\Xj/Y
+[ASCII] j\Y9
+[ASCII] jdPV
+[ASCII] jdRQ
+[ASCII] jqX)
+[ASCII] kL$X
+[ASCII] kernel32.dll
+[ASCII] kernelbase.dll
+[ASCII] keyed events not available\
+[ASCII] l$$1
+[ASCII] l$01
+[ASCII] l$4d
+[ASCII] l$81
+[ASCII] l$Pf
+[ASCII] libgcc_s_dw2-1.dll
+[ASCII] longjmp
+[ASCII] lstrlenW
+[ASCII] malloc
+[ASCII] memcmp
+[ASCII] memcpy
+[ASCII] memmove
+[ASCII] memory allocation of 
+[ASCII] memset
+[ASCII] mid > lencalled `Result::unwrap()` on an `Err` valueS
+[ASCII] msvcrt.dll
+[ASCII] nD$@f
+[ASCII] nD$X
+[ASCII] nD$x
+[ASCII] nE(f
+[ASCII] nM,f
+[ASCII] nU$f
+[ASCII] note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+[ASCII] note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+[ASCII] ntdll
+[ASCII] o0j2
+[ASCII] oD$ 
+[ASCII] oD$ f
+[ASCII] oD$0
+[ASCII] oD$0f
+[ASCII] oD$@
+[ASCII] oD$@f
+[ASCII] oD$Pf
+[ASCII] oD$`
+[ASCII] oD$`f
+[ASCII] oD$p
+[ASCII] oD$pf
+[ASCII] oL$ 
+[ASCII] oL$ f
+[ASCII] oL$0
+[ASCII] oL$@
+[ASCII] oL$@f
+[ASCII] oL$P
+[ASCII] oL$Pf
+[ASCII] oL$`
+[ASCII] oL$`f
+[ASCII] oT$ 
+[ASCII] oT$0
+[ASCII] oT$@
+[ASCII] o\$0
+[ASCII] o\$@
+[ASCII] o\$@!
+[ASCII] o\$@f
+[ASCII] od$ f
+[ASCII] od$0
+[ASCII] od$0f
+[ASCII] p:x:
+[ASCII] panicked at 
+[ASCII] punycode{}.llvm.C:\Users\cid63\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\rustc-demangle-0.1.28\src\lib.rs
+[ASCII] quiet.dll
+[ASCII] r 9A
+[ASCII] range end index 
+[ASCII] range start index 
+[ASCII] realloc
+[ASCII] reentrant initC:\Users\cid63\.rustup\toolchains\nightly-x86_64-pc-windows-gnu\lib\rustlib\src\rust\library\core\src\cell\once.rs
+[ASCII] s$hN
+[ASCII] sG;M
+[ASCII] skipping backtrace printing to avoid potential recursion
+[ASCII] slice index starts at 
+[ASCII] stack backtrace:
+[ASCII] start byte index 
+[ASCII] strings passed to WinAPI cannot contain NULs
+[ASCII] strlen
+[ASCII] strncmp
+[ASCII] t$ !
+[ASCII] t$ jPY
+[ASCII] t$$9\$P
+[ASCII] t$$P
+[ASCII] t$$V
+[ASCII] t$$f
+[ASCII] t$(V
+[ASCII] t$(W
+[ASCII] t$,)
+[ASCII] t$,WhL
+[ASCII] t$01
+[ASCII] t$0<
+[ASCII] t$0V
+[ASCII] t$0VhL
+[ASCII] t$4!
+[ASCII] t$8!
+[ASCII] t$8+|$$
+[ASCII] t$8A)
+[ASCII] t$8PVS
+[ASCII] t$8V
+[ASCII] t$8VWSQV
+[ASCII] t$<!
+[ASCII] t$<#t$
+[ASCII] t$<1
+[ASCII] t$<f
+[ASCII] t$@)
+[ASCII] t$@1
+[ASCII] t$@9t$P
+[ASCII] t$@V
+[ASCII] t$@j
+[ASCII] t$Df
+[ASCII] t$H9t$@v
+[ASCII] t$H;D$,u
+[ASCII] t$Hf
+[ASCII] t$Hj
+[ASCII] t$L;
+[ASCII] t$LW
+[ASCII] t$Lk
+[ASCII] t$PV
+[ASCII] t$TA
+[ASCII] t$XV
+[ASCII] t$\!
+[ASCII] t$\V
+[ASCII] t$\j
+[ASCII] t$`!
+[ASCII] t$df
+[ASCII] t$p!
+[ASCII] t$x1
+[ASCII] t&9s
+[ASCII] t-J1
+[ASCII] t1;]
+[ASCII] t29H
+[ASCII] tC=3!
+[ASCII] thread '
+[ASCII] thread caused non-unwinding panic. aborting.
+[ASCII] thread panicked while processing panic. aborting.
+[ASCII] tt`=
+[ASCII] u SW
+[ASCII] u s/
+[ASCII] u$9M
+[ASCII] u$RQP
+[ASCII] u%9U
+[ASCII] u(PWSVPWSV
+[ASCII] u(SVW
+[ASCII] u(SWV
+[ASCII] u(VW
+[ASCII] u+z)
+[ASCII] u,SW
+[ASCII] u.z,
+[ASCII] u4QRP
+[ASCII] uW9{
+[ASCII] ug9S
+[ASCII] unsafe Cextern "
+[ASCII] use of std::thread::current() is not possible after the thread's local data has been destroyedC:\Users\cid63\.rustup\toolchains\nightly-x86_64-pc-windows-gnu\lib\rustlib\src\rust\library\std\src\thread\current.rs
+[ASCII] user-provided comparison function does not correctly implement a total orderC:\Users\cid63\.rustup\toolchains\nightly-x86_64-pc-windows-gnu\lib\rustlib\src\rust\library\core\src\slice\sort\shared\smallsort.rs
+[ASCII] v7Z9l9q9
+[ASCII] vfprintf
+[ASCII] {invalid syntax}{recursion limit reached}[]::::{closureshim:#< as >#[splat] & mut *const ; (,dyn  is _falsetrue {  } = 0x
+[ASCII] {size limit reached}`fmt::Error` from `SizeLimitedFmtAdapter` was discarded
+[ASCII] |$ 1
+[ASCII] |$ 9
+[ASCII] |$ <
+[ASCII] |$ k
+[ASCII] |$ u 
+[ASCII] |$$1
+[ASCII] |$$9
+[ASCII] |$$W
+[ASCII] |$$k
+[ASCII] |$(#T$,
+[ASCII] |$(1
+[ASCII] |$(9
+[ASCII] |$(9<$
+[ASCII] |$(W
+[ASCII] |$,1
+[ASCII] |$,9<$
+[ASCII] |$,=
+[ASCII] |$,W
+[ASCII] |$:!
+[ASCII] |$<)
+[ASCII] |$<9
+[ASCII] |$<<
+[ASCII] |$<W
+[ASCII] |$<k|$
+[ASCII] |$<t
+[ASCII] |$@1
+[ASCII] |$@W
+[ASCII] |$@f
+[ASCII] |$@k|$
+[ASCII] |$@t
+[ASCII] |$D!
+[ASCII] |$DB
+[ASCII] |$DW
+[ASCII] |$Df
+[ASCII] |$H%
+[ASCII] |$HW
+[ASCII] |$HWh
+[ASCII] |$LW
+[ASCII] |$R!
+[ASCII] |$Tf
+[ASCII] |$XW
+[ASCII] |$Xf
+[ASCII] |$\j
+[ASCII] |$`!
+[ASCII] |$`3L$,1
+[ASCII] |$dB
+[ASCII] |$dW
+[ASCII] |$|P
+[ASCII] } #M$
+[ASCII] } SWVPSWVP
+[ASCII] } WV
+[ASCII] } WVSP
+[ASCII] }$#U
+[ASCII] }$;u(
+[ASCII] }0SWVPSWVP
+[ASCII] }4u?
+[ASCII] }I?u
+[ASCII] ~D$ 
+[ASCII] ~D$$
+[ASCII] ~D$<
+[ASCII] ~D$@
+[ASCII] ~D$H
+[ASCII] ~L$(f
+[ASCII] ~L$,f
+[ASCII] ~L$0f
+[ASCII] ~L$4f
+[ASCII] ~L$8f
+[ASCII] ~L$`f
+[ASCII] ~S#T$$
+[ASCII] ~T$ f
+[ASCII] ~T$,f
+[ASCII] ~T$pf
+[ASCII] ~\$ 
+[ASCII] ~\$ f
+[ASCII] ~v#t$$
+[UTF16] NTDLL.DLL
+[UTF16] \??\
+[UTF16] \\?\
+[UTF16] \\?\UNC\
+[UTF16] jjjj
+[UTF16] ||||||||

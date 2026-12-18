@@ -1,0 +1,2 @@
+// 应用图标：直接使用客户端自带的 Login.ico（64/48/32/24/16 五档 32bpp）
+1 ICON "assets/app.ico"

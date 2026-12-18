@@ -1,0 +1,979 @@
+# IJL15.DLL 字符串（读取前 8388608 字节）
+# 总计 976 条（ASCII + UTF-16LE，长度>=4）
+
+[ASCII]     
+[ASCII]  (8PX
+[ASCII]  []^_
+[ASCII] !8'8-868
+[ASCII] !This program cannot be run in DOS mode.
+[ASCII] !{bhbh
+[ASCII] "BKX
+[ASCII] "WWSh\
+[ASCII] $)A;
+[ASCII] $181O1f1
+[ASCII] $3br
+[ASCII] $[]^_
+[ASCII] %&'()*456789:CDEFGHIJSTUVWXYZcdefghijstuvwxyz
+[ASCII] %0,030]0
+[ASCII] &'()*56789:CDEFGHIJSTUVWXYZcdefghijstuvwxyz
+[ASCII] &0,040<0D0P0U0a0i0q0y0
+[ASCII] &0-0:0A0f0m0t0{0
+[ASCII] (:3=<9387@H\N@DWE78PmQW_bghg>Mqypdx\egc
+[ASCII] (Press "Retry" to debug the application)
+[ASCII] ([]^_
+[ASCII] (null)
+[ASCII] (~X=
+[ASCII] +ttHHtd
+[ASCII] ,[]^_
+[ASCII] - floating point not loaded
+[ASCII] - not enough space for _onexit/atexit table
+[ASCII] - not enough space for arguments
+[ASCII] - not enough space for environment
+[ASCII] - not enough space for lowio initialization
+[ASCII] - not enough space for stdio initialization
+[ASCII] - not enough space for thread data
+[ASCII] - pure virtual function call
+[ASCII] - unable to initialize heap
+[ASCII] - unable to open console device
+[ASCII] - unexpected heap error
+[ASCII] - unexpected multithread lock error
+[ASCII] -64OS
+[ASCII] .0w0}0
+[ASCII] .:3q
+[ASCII] .data1
+[ASCII] .rsrc
+[ASCII] .text
+[ASCII] /cB8Bcccccccccccccccccccccccccccccccccccccccccccccccccc
+[ASCII] 0 0%5,5
+[ASCII] 0"0&0,00060:0@0D0J0N0T0X0^0b0h0l0r0v0|0
+[ASCII] 0"040^0
+[ASCII] 0$00080A0F0R0Z0c0h0t0z0
+[ASCII] 0%0t0
+[ASCII] 0&0.060>0
+[ASCII] 0&000:0D0N0
+[ASCII] 0,<0<4<8<<<H<L<P<p<t<x<|<
+[ASCII] 080Y0b0}0
+[ASCII] 0D1O1\1j1
+[ASCII] 0L1V1f1p1w1~1
+[ASCII] 0M0W0a0l0
+[ASCII] 0Q1X1_1
+[ASCII] 0d0{0
+[ASCII] 1!1'1+11151;1?1E1I1O1S1Y1]1c1g1|1
+[ASCII] 1"1(161>1X1^1o1
+[ASCII] 1#1-1C1[1e1
+[ASCII] 1#IND
+[ASCII] 1#INF
+[ASCII] 1#SNAN
+[ASCII] 1$1(1.12181<1B1F1L1P1V1Z1`1d1j1n1t1x1~1
+[ASCII] 1&181b1
+[ASCII] 1'434N4Z4
+[ASCII] 1(111=1o1
+[ASCII] 1,5,4,36
+[ASCII] 1.5.4
+[ASCII] 1_^[
+[ASCII] 1h1c2o2
+[ASCII] 1i2m2
+[ASCII] 1q2x2
+[ASCII] 2 2$2(2,2024282<2@2D2H2L2P2T2X2\2`2d2h2l2p2t2x2|2
+[ASCII] 2"2(2,22262<2@2F2J2P2T2Z2^2d2n2r2x2|2
+[ASCII] 2"262:2
+[ASCII] 2&2,242<2G2u2
+[ASCII] 2&2-2D2R2
+[ASCII] 2'2-23292
+[ASCII] 2*2Y2]2c2g2t2x2
+[ASCII] 2.2M2_2
+[ASCII] 2/262@2J2T2^2
+[ASCII] 21F1*2:2l2v2
+[ASCII] 232>2H2^2h2~2
+[ASCII] 242L2
+[ASCII] 25319H:
+[ASCII] 2;2Q2b2
+[ASCII] 2;3B3I3d3
+[ASCII] 2?3F3M3l3
+[ASCII] 2C3W3
+[ASCII] 2P3T3
+[ASCII] 2k3r3
+[ASCII] 2x2"3.3=3C3S3
+[ASCII] 3 3$3(3,3034383<3@3D3H3L3P3T3X3\3`3d3h3l3p3t3x3|3
+[ASCII] 3#3'31363;3@3F3J3P3T3Z3`3f3j3p3t3z3~3
+[ASCII] 3%3+3
+[ASCII] 3%373A3|3
+[ASCII] 3%4W4
+[ASCII] 3(464g4m4z4
+[ASCII] 3(7@7G7O7T7X7\7
+[ASCII] 3*3y3
+[ASCII] 3-3G3U3e3
+[ASCII] 3/3_3
+[ASCII] 313=3m3y3
+[ASCII] 334:4O4V4]4d4
+[ASCII] 343>3o3z3
+[ASCII] 363I3T3N7]7q7
+[ASCII] 3B4H4S4Y4u4{4
+[ASCII] 3D3H3\3`3
+[ASCII] 3L3S3h3
+[ASCII] 3M3e3
+[ASCII] 3Z4a4h4
+[ASCII] 3i4m4
+[ASCII] 4 4$4(4,4044484<4@4D4H4L4P4T4X4\4`4d4h4l4p4t4x4|4
+[ASCII] 4!434F4M4l4s4
+[ASCII] 4"484B4X4p4z4
+[ASCII] 4"5'5@5N5
+[ASCII] 4#404@4a4m4
+[ASCII] 4$4(4.484<4B4F4L4P4V4Z4`4d4j4n4t4x4~4
+[ASCII] 4$454?4I4S4d4n4
+[ASCII] 4'474G4Q4[4e4o4y4
+[ASCII] 4'4e4
+[ASCII] 4*545P5
+[ASCII] 4,535:5A5
+[ASCII] 4-5J5
+[ASCII] 416&7?7_7%8b8
+[ASCII] 4?4F4d4k4
+[ASCII] 4Q4X4
+[ASCII] 4W4[4o4s4
+[ASCII] 4[]^_
+[ASCII] 4c4m4w4
+[ASCII] 4j5q5
+[ASCII] 5 5$5(5,5054585<5@5D5H5L5P5T5X5\5`5d5h5l5p5t5x5|5
+[ASCII] 5 5c5o5y5
+[ASCII] 5#5)5-53575=5A5G5K5Q5U5[5_5e5i5o5s5y5}5
+[ASCII] 5#5-575A5
+[ASCII] 5#5:5>5P5T5k5o5
+[ASCII] 5$5(5,5U5{5
+[ASCII] 5(</<
+[ASCII] 5+5C5a5
+[ASCII] 529h9
+[ASCII] 545x6|6
+[ASCII] 595@5R5e5l5
+[ASCII] 5:5x5
+[ASCII] 5I5M5a5e5
+[ASCII] 5I5T5^5t5~5
+[ASCII] 5l5p5|5
+[ASCII] 5o5v5}5
+[ASCII] 5s7z7
+[ASCII] 6 6$6*6.64686>6B6H6R6\6f6p6z6~6
+[ASCII] 6#6G6
+[ASCII] 6(626D6N6n6x6
+[ASCII] 6*6.696=6^6b6m6q6
+[ASCII] 6*6=6D6c6j6
+[ASCII] 6-74787<7@7D7H7L7P7
+[ASCII] 606q6
+[ASCII] 637:7A7\7
+[ASCII] 6:6A6o6v6
+[ASCII] 6=6V6`6
+[ASCII] 6O7i7
+[ASCII] 6S6c6s6
+[ASCII] 6S7[7
+[ASCII] 6U7f7r7z7
+[ASCII] 6V7p7
+[ASCII] 6X7_7f7
+[ASCII] 6Y6`6
+[ASCII] 6i6p6
+[ASCII] 6p7t7
+[ASCII] 7 7$7(7,7074787<7@7D7H7L7P7T7X7\7`7d7h7l7p7t7x7|7
+[ASCII] 7 7G7c7k7
+[ASCII] 7"727B7L7V7`7j7t7~7
+[ASCII] 7#8*8
+[ASCII] 7$7.72787<7B7F7L7P7V7Z7`7d7j7n7s7y7
+[ASCII] 7&8>8
+[ASCII] 7*777`7g7
+[ASCII] 7.727=7A7
+[ASCII] 700WP
+[ASCII] 72888<8@8D8
+[ASCII] 777[7{7
+[ASCII] 7D7K7e7
+[ASCII] 7H8Y8e8m8
+[ASCII] 7I8`8
+[ASCII] 7J7T7^7i7
+[ASCII] 7J9W9|9
+[ASCII] 7K9^9
+[ASCII] 7e8t8
+[ASCII] 7f=k=
+[ASCII] 7t8"9
+[ASCII] 8 8$8(8,8084888<8@8D8H8L8P8T8X8\8`8d8h8l8p8t8x8|8
+[ASCII] 8 8&8*80848:8>8D8H8N8R8X8\8b8f8l8p8v8z8
+[ASCII] 8"u,
+[ASCII] 8"uD
+[ASCII] 8"uF@
+[ASCII] 8$8.858<8C8J8Q8X8_8f8m8t8{8
+[ASCII] 8&8*8T8X8
+[ASCII] 8)838=8
+[ASCII] 808\8o8|8
+[ASCII] 80t<
+[ASCII] 839=9G9t9
+[ASCII] 868B8N8V8^8f8
+[ASCII] 8;.|
+[ASCII] 8<9M9Y9a9
+[ASCII] 8=8H8v8
+[ASCII] 8I9S;x=U>
+[ASCII] 8MZu
+[ASCII] 8O9_9o9
+[ASCII] 8X;\;
+[ASCII] 8Y9y9
+[ASCII] 8r8y8
+[ASCII] 9 9$9(9,9094989<9@9D9H9L9P9T9
+[ASCII] 9 9$9*9.94989>9B9H9L9R9V9\9`9f9j9p9t9z9~9
+[ASCII] 9#9U9
+[ASCII] 9&9e9l9
+[ASCII] 9(929@9\9f9|9
+[ASCII] 9)91999A9
+[ASCII] 9+9]9d9h9l9p9t9x9|9
+[ASCII] 9.=4=:=C=
+[ASCII] 90979O9j9q9
+[ASCII] 90:A:M:U:v:
+[ASCII] 92969H9L9r9v9
+[ASCII] 9>:E:v:
+[ASCII] 9D9K9
+[ASCII] 9_:f:m:
+[ASCII] 9t:~;
+[ASCII] 9x:%;
+[ASCII] 9} u
+[ASCII] : ;,;4;<;L;c;o;u;};
+[ASCII] :":&:1:5:
+[ASCII] :":(:0:6:<:B:
+[ASCII] :#:6:
+[ASCII] :%:):/:3:9:=:C:G:Q:V:[:`:f:j:p:t:z:
+[ASCII] :):A:K:
+[ASCII] :);0;J;
+[ASCII] :*;G;
+[ASCII] :1;;;I;e;o;
+[ASCII] :1;Q;
+[ASCII] :4;u;
+[ASCII] :7;_;
+[ASCII] :9:H:^:m:
+[ASCII] :=:[:s:
+[ASCII] :@:G:i:
+[ASCII] :E:Y:
+[ASCII] :H:Z:l:v:
+[ASCII] :l;W<
+[ASCII] ; ;p=~=
+[ASCII] ;#;/;4;>;E;M;S;Z;_;p;
+[ASCII] ;$<+<
+[ASCII] ;$<3<u<
+[ASCII] ;&;+;
+[ASCII] ;&;0;:;>;D;H;N;X;\;b;f;l;p;v;z;
+[ASCII] ;(;H;R;i;s;
+[ASCII] ;-;4;F;Y;`;
+[ASCII] ;-;n;|;
+[ASCII] ;5|S
+[ASCII] ;6;\;
+[ASCII] ;8;R;a;
+[ASCII] ;<;O;\;
+[ASCII] ;=|S
+[ASCII] ;>>D>J>S>
+[ASCII] ;C8t
+[ASCII] ;D$<
+[ASCII] ;D$T
+[ASCII] ;D$l
+[ASCII] ;D;Q;V;c;o;)<0<I<
+[ASCII] ;G=z=
+[ASCII] ;L$T
+[ASCII] ;P8t
+[ASCII] ;U0|
+[ASCII] ;r<:?>?B?F?J?N?R?V?
+[ASCII] < <$<*<.<3<9<?<C<I<M<S<W<]<a<g<k<q<u<{<
+[ASCII] <$<e=
+[ASCII] <+=C=y=
+[ASCII] <-<4<G<N<
+[ASCII] <.=E=L=
+[ASCII] </=a=u=
+[ASCII] <3<K<U<
+[ASCII] <9<Q<b<l<
+[ASCII] <9<S<_<p<|<
+[ASCII] <<<I<p<
+[ASCII] <O<w<
+[ASCII] <U=\=c=
+[ASCII] <V<m<z<
+[ASCII] <[]^_
+[ASCII] <]<z<
+[ASCII] <`=x=
+[ASCII] <h=s=x=
+[ASCII] <program name unknown>
+[ASCII] <u<|<
+[ASCII] = >d>n>y>
+[ASCII] =!=-=5===E=c=o={=
+[ASCII] =!>7>f>
+[ASCII] ="=&=,=0=6=:=@=D=J=N=T=X=^=b=h=r=|=
+[ASCII] =%=7=C=U=a=n=z=
+[ASCII] =(=2=I=S=b=l=z=
+[ASCII] =(=:=C=_=
+[ASCII] =*===D=c=j=
+[ASCII] =-=E=e=
+[ASCII] =2T2
+[ASCII] =4=c=
+[ASCII] =;=E=S=o=y=
+[ASCII] =@>e>w>}>
+[ASCII] =K>R>Y>
+[ASCII] > >&>*>0>4>:>>>D>N>R>X>\>b>f>l>p>v>z>
+[ASCII] > >(>F>R>^>f>n>v>
+[ASCII] > >R>
+[ASCII] > ?6?i?
+[ASCII] >!>+>5>?>
+[ASCII] >!>>>D>O>T>]>b>r>x>
+[ASCII] >!?+?5?@?W?b?y?
+[ASCII] >#>+>0><>A>^>d>
+[ASCII] >'>=>U>_>
+[ASCII] >+>5>?>G>U>s>
+[ASCII] >+>A>L>
+[ASCII] >->W>
+[ASCII] >.>_>m>
+[ASCII] >4???L?Z?o?v?
+[ASCII] >D?[?y?
+[ASCII] >P?h?
+[ASCII] >_^ZY[
+[ASCII] >e?l?s?
+[ASCII] >t>{>
+[ASCII] ? ?$?P?T?X?\?`?d?h?l?p?t?
+[ASCII] ? ?&?*?0?4?:?@?F?J?P?T?Z?^?d?h?n?r?x?|?
+[ASCII] ?#?(?4?<?E?J?V?^?g?l?x?
+[ASCII] ?%?3?;?A?
+[ASCII] ?&?0?;?B?S?o?y?
+[ASCII] ?*?6?B?J?R?Z?
+[ASCII] ?+0du
+[ASCII] ?/L[
+[ASCII] ?0?Z?
+[ASCII] ?0?b?
+[ASCII] ?=t"U
+[ASCII] ?Zd;
+[ASCII] ?vT5A
+[ASCII] @.data
+[ASCII] @.reloc
+[ASCII] @@f9
+[ASCII] @AA;
+[ASCII] @PWV
+[ASCII] @v@v@v@v@E@E@E@E`
+[ASCII] AmA-A-
+[ASCII] AmA-Tb
+[ASCII] April
+[ASCII] Assertion failed in %s(%d)
+[ASCII] August
+[ASCII] A|C;
+[ASCII] A|G;
+[ASCII] A|H;
+[ASCII] BKBK!;
+[ASCII] BKBK;
+[ASCII] BKBKBK
+[ASCII] BKBKF
+[ASCII] BKBKbh~XBKBK!;
+[ASCII] BKBKbh~XF
+[ASCII] BKTbBK
+[ASCII] Bad Huffman table
+[ASCII] Bad Quantization table
+[ASCII] Bad RST marker
+[ASCII] B|C;
+[ASCII] C0o0g1
+[ASCII] CE;n0|
+[ASCII] CF;u0|
+[ASCII] CloseHandle
+[ASCII] CreateFileA
+[ASCII] C|H;
+[ASCII] D$ 3
+[ASCII] D$ ;
+[ASCII] D$ @
+[ASCII] D$ f
+[ASCII] D$ k
+[ASCII] D$ v`
+[ASCII] D$$3
+[ASCII] D$$;
+[ASCII] D$$f
+[ASCII] D$$k
+[ASCII] D$(f
+[ASCII] D$(k
+[ASCII] D$,@
+[ASCII] D$,C
+[ASCII] D$,f
+[ASCII] D$0O
+[ASCII] D$4O
+[ASCII] D$8B
+[ASCII] D$<3
+[ASCII] D$<;
+[ASCII] D$<=C
+[ASCII] D$<A;
+[ASCII] D$<B;
+[ASCII] D$<E;
+[ASCII] D$D3
+[ASCII] D$D;
+[ASCII] D$D=
+[ASCII] D$Dk
+[ASCII] D$H;
+[ASCII] D$H;D$D
+[ASCII] D$HA
+[ASCII] D$HC
+[ASCII] D$H|
+[ASCII] D$Pk
+[ASCII] D$T3
+[ASCII] D$T;
+[ASCII] D$Tf
+[ASCII] D$Tk
+[ASCII] D$X;
+[ASCII] D$`C
+[ASCII] D$p;
+[ASCII] D$pA
+[ASCII] D$pf
+[ASCII] D$x3
+[ASCII] D$x;
+[ASCII] D$||
+[ASCII] D?$?
+[ASCII] DOMAIN error
+[ASCII] D[]^_
+[ASCII] Data error
+[ASCII] December
+[ASCII] DeleteCriticalSection
+[ASCII] E WW
+[ASCII] EnterCriticalSection
+[ASCII] Error COMP
+[ASCII] Error DNL
+[ASCII] Error EOF
+[ASCII] Error SOF
+[ASCII] Error access to jpeg_comment buffer
+[ASCII] Error close file
+[ASCII] Exception detected
+[ASCII] ExitProcess
+[ASCII] FGQPS
+[ASCII] February
+[ASCII] File error
+[ASCII] FlushFileBuffers
+[ASCII] FreeEnvironmentStringsA
+[ASCII] FreeEnvironmentStringsW
+[ASCII] FreeLibrary
+[ASCII] Friday
+[ASCII] F|B;
+[ASCII] F|H;
+[ASCII] G ;F|u
+[ASCII] G;=`S
+[ASCII] GAIsProcessorFeaturePresent
+[ASCII] GE;k0|
+[ASCII] GIt%
+[ASCII] GetACP
+[ASCII] GetActiveWindow
+[ASCII] GetCPInfo
+[ASCII] GetCommandLineA
+[ASCII] GetCurrentProcess
+[ASCII] GetCurrentThreadId
+[ASCII] GetEnvironmentStrings
+[ASCII] GetEnvironmentStringsW
+[ASCII] GetEnvironmentVariableA
+[ASCII] GetFileType
+[ASCII] GetLastError
+[ASCII] GetModuleFileNameA
+[ASCII] GetModuleHandleA
+[ASCII] GetOEMCP
+[ASCII] GetProcAddress
+[ASCII] GetStartupInfoA
+[ASCII] GetStdHandle
+[ASCII] GetStringTypeA
+[ASCII] GetStringTypeW
+[ASCII] GetVersion
+[ASCII] GetVersionExA
+[ASCII] G|C;
+[ASCII] G|E;
+[ASCII] G|H;
+[ASCII] H1T1`1l1
+[ASCII] H:mm:ss
+[ASCII] HHtpHHtl
+[ASCII] HMXB
+[ASCII] HSVWh
+[ASCII] HeapAlloc
+[ASCII] HeapCreate
+[ASCII] HeapDestroy
+[ASCII] HeapFree
+[ASCII] HeapReAlloc
+[ASCII] HrFf
+[ASCII] InitializeCriticalSection
+[ASCII] Intel(R) JPEG Library
+[ASCII] Intel(R) JPEG Library, version %s
+[ASCII] InterlockedDecrement
+[ASCII] InterlockedIncrement
+[ASCII] Internal error
+[ASCII] Interrupt Success
+[ASCII] Invalid Encoder
+[ASCII] Invalid JPEG_PROPERTIES
+[ASCII] Invalid file name
+[ASCII] JanFebMarAprMayJunJulAugSepOctNovDec
+[ASCII] January
+[ASCII] July
+[ASCII] June
+[ASCII] KERNEL32
+[ASCII] KERNEL32.dll
+[ASCII] L$ f
+[ASCII] L$$f
+[ASCII] L$$i
+[ASCII] L$(+
+[ASCII] L$,+
+[ASCII] L$0+
+[ASCII] L$03
+[ASCII] L$0;
+[ASCII] L$4+
+[ASCII] L$8+
+[ASCII] L$8A
+[ASCII] L$<+
+[ASCII] L$<F;
+[ASCII] L$<i
+[ASCII] L$@+
+[ASCII] L$@;
+[ASCII] L$H;
+[ASCII] L$HE
+[ASCII] L$Hi
+[ASCII] L$Pf
+[ASCII] L$dk
+[ASCII] L$h;
+[ASCII] L$lk
+[ASCII] L$p+
+[ASCII] L$xi
+[ASCII] L$|3
+[ASCII] L$|;
+[ASCII] LCMapStringA
+[ASCII] LCMapStringW
+[ASCII] LeaveCriticalSection
+[ASCII] LoadLibraryA
+[ASCII] M/d/yy
+[ASCII] March
+[ASCII] Memory error
+[ASCII] MessageBoxA
+[ASCII] Microsoft Visual C++ Runtime Library
+[ASCII] Microsoft*
+[ASCII] Module: %s
+[ASCII] Monday
+[ASCII] MultiByteToWideChar
+[ASCII] Multiply frame
+[ASCII] NKeb
+[ASCII] NWVS
+[ASCII] No Huffman table
+[ASCII] No Quantization table
+[ASCII] No frame
+[ASCII] No image
+[ASCII] Not JPEG
+[ASCII] Not supported
+[ASCII] November
+[ASCII] NxJI
+[ASCII] O0+G
+[ASCII] O1Z1b1u1{1
+[ASCII] October
+[ASCII] Output buffer too small
+[ASCII] OutputDebugStringA
+[ASCII] PPPP
+[ASCII] PPPPPPPP
+[ASCII] PRSQ
+[ASCII] PSSW
+[ASCII] PVh\
+[ASCII] PeekMessageA
+[ASCII] PostQuitMessage
+[ASCII] Program: 
+[ASCII] QQS3
+[ASCII] QQSV
+[ASCII] R0l0
+[ASCII] R6002
+[ASCII] R6008
+[ASCII] R6009
+[ASCII] R6016
+[ASCII] R6017
+[ASCII] R6018
+[ASCII] R6019
+[ASCII] R6024
+[ASCII] R6025
+[ASCII] R6026
+[ASCII] R6027
+[ASCII] R6028
+[ASCII] ROI Success
+[ASCII] RPWV
+[ASCII] ReadFile
+[ASCII] Reason: %s
+[ASCII] RegCloseKey
+[ASCII] RegOpenKeyExA
+[ASCII] RegQueryValueExA
+[ASCII] Reserved
+[ASCII] Rich.
+[ASCII] RtlUnwind
+[ASCII] Runtime Error!
+[ASCII] S23>
+[ASCII] S;uD
+[ASCII] S@+s
+[ASCII] SA-a
+[ASCII] SING error
+[ASCII] SQRVW
+[ASCII] SQRW
+[ASCII] SS@SSPVSS
+[ASCII] SUVWu
+[ASCII] SVW3
+[ASCII] SVWU
+[ASCII] SVWUj
+[ASCII] SVWf
+[ASCII] SVWj
+[ASCII] SVWj 
+[ASCII] SVWu
+[ASCII] Saturday
+[ASCII] Sep 15 2000
+[ASCII] September
+[ASCII] SetFilePointer
+[ASCII] SetHandleCount
+[ASCII] SetLastError
+[ASCII] SetStdHandle
+[ASCII] Software\Intel Corporation\PLSuite\IJLib
+[ASCII] Success
+[ASCII] SunMonTueWedThuFriSat
+[ASCII] Sunday
+[ASCII] T$$+
+[ASCII] T$$t
+[ASCII] T$$u
+[ASCII] T$03
+[ASCII] T$0f
+[ASCII] T$0u
+[ASCII] T$4u
+[ASCII] T$8;
+[ASCII] T$8@
+[ASCII] T$8f
+[ASCII] T$<@
+[ASCII] T$@+
+[ASCII] T$D;
+[ASCII] T$H;
+[ASCII] T$LF
+[ASCII] T$L~
+[ASCII] T$T;
+[ASCII] T$X3
+[ASCII] T$X~
+[ASCII] T$`;
+[ASCII] T$du5
+[ASCII] T$d~
+[ASCII] T$h;AT
+[ASCII] T$h;BT
+[ASCII] T$h@B
+[ASCII] T$p3
+[ASCII] T$pG
+[ASCII] T$x3
+[ASCII] T$xG
+[ASCII] T$|F
+[ASCII] T$|f
+[ASCII] TA f
+[ASCII] TA0f
+[ASCII] TA@f
+[ASCII] TLOSS error
+[ASCII] TRACE
+[ASCII] T[]^_
+[ASCII] TbA-
+[ASCII] TbBKF
+[ASCII] TbTb
+[ASCII] TerminateProcess
+[ASCII] Thumbnail has wrong color
+[ASCII] Thumbnail too small
+[ASCII] Thursday
+[ASCII] TlsAlloc
+[ASCII] TlsFree
+[ASCII] TlsGetValue
+[ASCII] TlsSetValue
+[ASCII] Tuesday
+[ASCII] U>c{
+[ASCII] USECPU
+[ASCII] Unknown error code
+[ASCII] Unsupported bytes per pixel
+[ASCII] Unsupported frame was found
+[ASCII] Unsupported subsampling
+[ASCII] VC20XC00U
+[ASCII] VSh 
+[ASCII] VirtualAlloc
+[ASCII] VirtualFree
+[ASCII] Vp_^
+[ASCII] Vx_^
+[ASCII] WVUS
+[ASCII] Wednesday
+[ASCII] WideCharToMultiByte
+[ASCII] Wj@Y3
+[ASCII] WriteFile
+[ASCII] WufS3
+[ASCII] X!{bh
+[ASCII] XBKBKX
+[ASCII] XBK]
+[ASCII] XI2BK;
+[ASCII] X[]^_
+[ASCII] XrBf
+[ASCII] Y95`S
+[ASCII] Y;5d
+[ASCII] YYF;5`S
+[ASCII] YYh(
+[ASCII] Y[ZY
+[ASCII] Yt&V
+[ASCII] Yt)V
+[ASCII] Yt0@
+[ASCII] Yu!j
+[ASCII] [%02X] 
+[ASCII] [Sh`
+[ASCII] []^_
+[ASCII] \$ f
+[ASCII] \$03
+[ASCII] \$0;
+[ASCII] \$0f
+[ASCII] \$4f
+[ASCII] \$8;
+[ASCII] \$<;
+[ASCII] \$<G
+[ASCII] \$@i
+[ASCII] \$D3
+[ASCII] \$H3
+[ASCII] \$\;
+[ASCII] \$`C;
+[ASCII] \$`f
+[ASCII] \$|;
+[ASCII] \SVW
+[ASCII] ](t-
+[ASCII] ]1c1i1n1s1y1~1
+[ASCII] ]_^[
+[ASCII] ^5d5j5s5C6Z6
+[ASCII] ^Vh`
+[ASCII] ^[_3
+[ASCII] ^_[3
+[ASCII] ^}%95
+[ASCII] _9=`S
+[ASCII] _WPS
+[ASCII] _ZY[
+[ASCII] _^ZY[
+[ASCII] _^[]
+[ASCII] _^][
+[ASCII] _^][YY
+[ASCII] __GLOBAL_HEAP_SELECTED
+[ASCII] __MSVCRT_HEAP_SELECT
+[ASCII] `.rdata
+[ASCII] `0d0h0l0
+[ASCII] `1#QNAN
+[ASCII] `GetLastActivePopup
+[ASCII] `VW3
+[ASCII] `VWsr
+[ASCII] `VWu
+[ASCII] `VWuBhP
+[ASCII] `WsX
+[ASCII] `[]^_
+[ASCII] `_^[
+[ASCII] `hPz
+[ASCII] `h````
+[ASCII] `t:jtj
+[ASCII] `tPh4
+[ASCII] `u>Wj
+[ASCII] `uFWWj
+[ASCII] `w.j
+[ASCII] `w9j
+[ASCII] `w|j
+[ASCII] `~]V
+[ASCII] abnormal program termination
+[ASCII] advapi32
+[ASCII] bh!;~X
+[ASCII] bhbh
+[ASCII] bh~X~X=
+[ASCII] d0k0
+[ASCII] d[]^_
+[ASCII] dddd, MMMM dd, yyyy
+[ASCII] e+000
+[ASCII] eYt,F
+[ASCII] h[]^_
+[ASCII] ijl15.dll
+[ASCII] ijl15l.lib
+[ASCII] ijlErrorStr
+[ASCII] ijlFree
+[ASCII] ijlGetLibVersion
+[ASCII] ijlInit
+[ASCII] ijlRead
+[ASCII] ijlWrite
+[ASCII] j #M
+[ASCII] j?^;
+[ASCII] j@Y3
+[ASCII] k1o1w1{1
+[ASCII] kU'9
+[ASCII] l$ k
+[ASCII] l$ ~K
+[ASCII] l$ ~O
+[ASCII] l$$k
+[ASCII] l$@+
+[ASCII] l$Df
+[ASCII] l$PA
+[ASCII] l$\i
+[ASCII] l$\k
+[ASCII] l$\~
+[ASCII] l$pf
+[ASCII] l$pk
+[ASCII] l$p~
+[ASCII] l$t~
+[ASCII] l$x@
+[ASCII] l$x~
+[ASCII] l$|3
+[ASCII] lstrlenA
+[ASCII] n7t7z7
+[ASCII] n|@;
+[ASCII] o%(d
+[ASCII] o%@d
+[ASCII] o%Hc
+[ASCII] o%hb
+[ASCII] o%xe
+[ASCII] o- d
+[ASCII] o-(b
+[ASCII] o-0b
+[ASCII] o-0e
+[ASCII] o-@c
+[ASCII] o-@e
+[ASCII] o-He
+[ASCII] o-Xd
+[ASCII] o-`b
+[ASCII] o-pd
+[ASCII] o4$f
+[ASCII] o5(b
+[ASCII] o50b
+[ASCII] o58e
+[ASCII] o5hd
+[ASCII] o5xb
+[ASCII] o= c
+[ASCII] o=0e
+[ASCII] o=He
+[ASCII] o=`d
+[ASCII] o=pe
+[ASCII] oA f
+[ASCII] oA0f
+[ASCII] oApf
+[ASCII] oB f
+[ASCII] oB0f
+[ASCII] oBPf
+[ASCII] oD$ f
+[ASCII] oD$0f
+[ASCII] oD$Pf
+[ASCII] oF f
+[ASCII] oF@f
+[ASCII] oF`f
+[ASCII] oI0f
+[ASCII] oIPf
+[ASCII] oI`f
+[ASCII] oJ@f
+[ASCII] oJPf
+[ASCII] oJ`f
+[ASCII] oJpf
+[ASCII] oL$@f
+[ASCII] oL$Pf
+[ASCII] oL$`f
+[ASCII] oL$pf
+[ASCII] oO f
+[ASCII] oO@f
+[ASCII] oO`f
+[ASCII] oV0f
+[ASCII] oVPf
+[ASCII] oVpf
+[ASCII] oY f
+[ASCII] oZ0f
+[ASCII] o\$0f
+[ASCII] o_0f
+[ASCII] o_Pf
+[ASCII] o_pf
+[ASCII] oa@f
+[ASCII] oaPf
+[ASCII] obpf
+[ASCII] od$pf
+[ASCII] oj@f
+[ASCII] ol$@f
+[ASCII] oq@f
+[ASCII] oqpf
+[ASCII] or0f
+[ASCII] ot$0f
+[ASCII] oy0f
+[ASCII] oz`f
+[ASCII] ozpf
+[ASCII] o|$`f
+[ASCII] o|$pf
+[ASCII] pD#U
+[ASCII] p[]^
+[ASCII] ppxxxx
+[ASCII] q6w6}6
+[ASCII] runtime error 
+[ASCII] sN;E
+[ASCII] sTbTb
+[ASCII] t!CS
+[ASCII] t#SSUP
+[ASCII] t$ i
+[ASCII] t$$VSS
+[ASCII] t$,k
+[ASCII] t$03
+[ASCII] t$0;
+[ASCII] t$0f
+[ASCII] t$0k
+[ASCII] t$4f
+[ASCII] t$8;
+[ASCII] t$8k
+[ASCII] t$<i
+[ASCII] t$<k
+[ASCII] t$@f
+[ASCII] t$@k
+[ASCII] t$Hf
+[ASCII] t$LB
+[ASCII] t$\F
+[ASCII] t$`f
+[ASCII] t$`~
+[ASCII] t$pf
+[ASCII] t$pi
+[ASCII] t$pk
+[ASCII] t$tk
+[ASCII] t$x3
+[ASCII] t$xk
+[ASCII] t$x~
+[ASCII] t$|3
+[ASCII] t$|@
+[ASCII] t%WV
+[ASCII] t&:a
+[ASCII] t.;t$$t(
+[ASCII] t/Ku
+[ASCII] t3x<
+[ASCII] t7SW
+[ASCII] t9UW
+[ASCII] t>j,P
+[ASCII] t@9}
+[ASCII] tAVW
+[ASCII] tC;n0}>
+[ASCII] tEVU
+[ASCII] tJ;u0}E
+[ASCII] tMWWS
+[ASCII] tYPV
+[ASCII] t[]^_
+[ASCII] tzVS
+[ASCII] u%C@
+[ASCII] u&WVS
+[ASCII] u,9u
+[ASCII] u7WPS
+[ASCII] u>Vj
+[ASCII] u?jtj
+[ASCII] uA;5
+[ASCII] uAQR
+[ASCII] uY;]
+[ASCII] uiSj
+[ASCII] user32
+[ASCII] user32.dll
+[ASCII] wsprintfA
+[ASCII] x[]^_
+[ASCII] z?aUY
+[ASCII] zc%C1
+[ASCII] |$ f
+[ASCII] |$4;
+[ASCII] |$8|
+[ASCII] |$<i
+[ASCII] |$D+
+[ASCII] |$Pk
+[ASCII] |$X3
+[ASCII] ~&WP
+[ASCII] ~31]
+[ASCII] ~X~X
+[UTF16]          (((((                  H
+[UTF16]  Intel Corporation 1998 - 2000
+[UTF16]  JPEG Library
+[UTF16]  JPEG Library - Retail Version
+[UTF16] (null)
+[UTF16] 040904b0
+[UTF16] 1,5,4,36
+[UTF16] CompanyName
+[UTF16] Copyright 
+[UTF16] Ebbb
+[UTF16] FileDescription
+[UTF16] FileVersion
+[UTF16] Intel
+[UTF16] Intel Corporation
+[UTF16] InternalName
+[UTF16] LegalCopyright
+[UTF16] OriginalFilename
+[UTF16] ProductName
+[UTF16] ProductVersion
+[UTF16] StringFileInfo
+[UTF16] Translation
+[UTF16] VS_VERSION_INFO
+[UTF16] VarFileInfo
+[UTF16] XXXX
+[UTF16] Z@@@
+[UTF16] ijl15
+[UTF16] ijl15.dll

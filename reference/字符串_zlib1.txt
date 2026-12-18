@@ -1,0 +1,457 @@
+# zlib1.dll 字符串（读取前 8388608 字节）
+# 总计 454 条（ASCII + UTF-16LE，长度>=4）
+
+[ASCII]  SU3
+[ASCII]  deflate 1.2.2 Copyright 1995-2004 Jean-loup Gailly 
+[ASCII]  inflate 1.2.2 Copyright 1995-2004 Mark Adler 
+[ASCII]  n;^
+[ASCII] !AxU
+[ASCII] !This program cannot be run in DOS mode.
+[ASCII] #.zf
+[ASCII] #bML"
+[ASCII] #jT$
+[ASCII] $/o|
+[ASCII] %c%c%c%c%c%c%c%c%c%c
+[ASCII] &]|v
+[ASCII] '<hu
+[ASCII] )T`D
+[ASCII] )\ZEo^m/
+[ASCII] *5KS
+[ASCII] +K(;
+[ASCII] +o*7
+[ASCII] .rsrc
+[ASCII] .text
+[ASCII] /P8i
+[ASCII] /yQA
+[ASCII] 0$0(0<0
+[ASCII] 0)0b0
+[ASCII] 0*2g2
+[ASCII] 0;1H2L2P2T2X2\2`2x2|2
+[ASCII] 1.2.2
+[ASCII] 132s2_3n3C4J4
+[ASCII] 192A2G2R2_2g2u2z2
+[ASCII] 1A26b
+[ASCII] 1wsHp
+[ASCII] 2%k_
+[ASCII] 243O3
+[ASCII] 2W5g5{5
+[ASCII] 3.3B3L3^3p3
+[ASCII] 384K4
+[ASCII] 3]3z3
+[ASCII] 4"434I4S4a4r4
+[ASCII] 52F*
+[ASCII] 5<fu
+[ASCII] 5A5N5
+[ASCII] 6~_'
+[ASCII] 7~8A
+[ASCII] 9$=.=|=P?t?
+[ASCII] 9*949#<
+[ASCII] 9C<v
+[ASCII] 9N|][t5
+[ASCII] 9^Dt
+[ASCII] 9a&g
+[ASCII] 9c94:H:g:y:
+[ASCII] 9t$$v
+[ASCII] 9{ u
+[ASCII] 9{4s
+[ASCII] :);p;
+[ASCII] :1X:
+[ASCII] ;CLuV
+[ASCII] ;L$$
+[ASCII] ;T$$f
+[ASCII] ;T$0sQ;t$4
+[ASCII] ;Vxsb
+[ASCII] ;l$H
+[ASCII] <SUVW
+[ASCII] <fd:%d>
+[ASCII] ='=M=T=y=
+[ASCII] ?(3w
+[ASCII] @.data
+[ASCII] @.reloc
+[ASCII] @0WVP
+[ASCII] @PAQ
+[ASCII] B<SV3
+[ASCII] BGHu
+[ASCII] C$]3
+[ASCII] C,WP
+[ASCII] C-Yn
+[ASCII] C4r!
+[ASCII] C@F;
+[ASCII] C@to;
+[ASCII] CDRh
+[ASCII] CLPQ
+[ASCII] CLPQj
+[ASCII] CPPQ
+[ASCII] CXWP
+[ASCII] ChPj
+[ASCII] D$ #
+[ASCII] D$ ;
+[ASCII] D$ f
+[ASCII] D$$#
+[ASCII] D$$;
+[ASCII] D$$sQ
+[ASCII] D$(+
+[ASCII] D$(v_
+[ASCII] D$(va
+[ASCII] D$(ve
+[ASCII] D$(vt
+[ASCII] D$(w
+[ASCII] D$,+D$ 
+[ASCII] D$,Pt
+[ASCII] D$,Q
+[ASCII] D$0+
+[ASCII] D$0H
+[ASCII] D$4+
+[ASCII] D$4_^][
+[ASCII] D$4t
+[ASCII] D$4t 
+[ASCII] D$4t8
+[ASCII] D$<#
+[ASCII] D$@v<
+[ASCII] D$@w
+[ASCII] D$DS
+[ASCII] D$HRP
+[ASCII] D$LP
+[ASCII] D$LU
+[ASCII] D$T;
+[ASCII] D$XV
+[ASCII] D$`v
+[ASCII] D$p;
+[ASCII] DisableThreadLibraryCalls
+[ASCII] E$VW
+[ASCII] E(RP
+[ASCII] EP_^[]
+[ASCII] Edf+Eh
+[ASCII] F*.f
+[ASCII] F8^[
+[ASCII] FDPV
+[ASCII] FDWWW
+[ASCII] FHPV
+[ASCII] FHQh
+[ASCII] F\<wu
+[ASCII] Fd[_^
+[ASCII] Fdf+F\
+[ASCII] Fh_^
+[ASCII] FlAH
+[ASCII] FpBO
+[ASCII] G(RP
+[ASCII] G(Vh
+[ASCII] H$6t
+[ASCII] H*0"ZOW
+[ASCII] IiGM>nw
+[ASCII] K ^]_
+[ASCII] K _^]
+[ASCII] K0UPQ
+[ASCII] K8)D$
+[ASCII] K8H#
+[ASCII] K8J#
+[ASCII] K8uO
+[ASCII] K<H#
+[ASCII] K<J#
+[ASCII] KDH#
+[ASCII] KERNEL32.dll
+[ASCII] KHH#
+[ASCII] K`;KTr
+[ASCII] K`;KTsY
+[ASCII] Kh@EJ
+[ASCII] Khu]
+[ASCII] L$ +
+[ASCII] L$ ;
+[ASCII] L$$B
+[ASCII] L$$u
+[ASCII] L$(+
+[ASCII] L$*f
+[ASCII] L$,+
+[ASCII] L$,9K<v
+[ASCII] L$,f
+[ASCII] L$0@A
+[ASCII] L$0O
+[ASCII] L$0t
+[ASCII] L$8+
+[ASCII] L$8v
+[ASCII] L$@v<
+[ASCII] L$@w
+[ASCII] L$DWPQ
+[ASCII] L$L3
+[ASCII] L$PH#
+[ASCII] L$TM#
+[ASCII] L$ThX
+[ASCII] L$Tt6;
+[ASCII] L$Tw
+[ASCII] LLD@;
+[ASCII] LTHf
+[ASCII] M8MF
+[ASCII] MGiI
+[ASCII] MSVCRT.dll
+[ASCII] Mlr 
+[ASCII] Mlwj
+[ASCII] N(PQ
+[ASCII] N(UQ
+[ASCII] N(Uh
+[ASCII] NDPh
+[ASCII] NHPWj
+[ASCII] NJ2"v
+[ASCII] NLSPQ
+[ASCII] NWVS
+[ASCII] NdwH
+[ASCII] NlBI
+[ASCII] O(PQ
+[ASCII] O*9y]
+[ASCII] O1!2T2~2
+[ASCII] OZw3(?
+[ASCII] P;D$
+[ASCII] Pe6^
+[ASCII] QRPS
+[ASCII] QSUVW
+[ASCII] QhJW
+[ASCII] Qkkbal
+[ASCII] R1h58
+[ASCII] S$_^]3
+[ASCII] S0UQR
+[ASCII] S8t!
+[ASCII] SKyu
+[ASCII] SSSSSSj
+[ASCII] SUVW
+[ASCII] S`B;
+[ASCII] ShRj
+[ASCII] T$ +
+[ASCII] T$ u
+[ASCII] T$(W
+[ASCII] T$(u
+[ASCII] T$,*
+[ASCII] T$,;P
+[ASCII] T$,RP
+[ASCII] T$4f
+[ASCII] T$8+
+[ASCII] T$<3
+[ASCII] T$<W
+[ASCII] T$<f
+[ASCII] T$@u
+[ASCII] T$DPWR
+[ASCII] T$Tu
+[ASCII] T$h;
+[ASCII] T$pR
+[ASCII] TKhRj
+[ASCII] TTh@;
+[ASCII] U(QR
+[ASCII] V(PR
+[ASCII] V(QR
+[ASCII] V@WQR
+[ASCII] VW~g
+[ASCII] V_:X1:
+[ASCII] Vc0a
+[ASCII] Vd+Vh
+[ASCII] VdSU
+[ASCII] Vl9T$
+[ASCII] W(9W$u
+[ASCII] W(UR
+[ASCII] XsBI
+[ASCII] Z"0*
+[ASCII] Z* ,
+[ASCII] [-&LMb#{'
+[ASCII] [h1R
+[ASCII] \$ A
+[ASCII] \$ B
+[ASCII] \$ f
+[ASCII] \$Dj8
+[ASCII] \$TJ
+[ASCII] ]4][
+[ASCII] ]_^3
+[ASCII] ^(9^$u
+[ASCII] ^6o}
+[ASCII] ^GP~
+[ASCII] ^[_]
+[ASCII] ^_]3
+[ASCII] ^_][
+[ASCII] ^oEZ_
+[ASCII] _9^ 
+[ASCII] _]^+
+[ASCII] _]^[Y
+[ASCII] _]t"
+[ASCII] _^[]
+[ASCII] _^]3
+[ASCII] _^][
+[ASCII] _^][H
+[ASCII] _^][Y
+[ASCII] _adjust_fdiv
+[ASCII] _errno
+[ASCII] _fdopen
+[ASCII] _initterm
+[ASCII] _vsnprintf
+[ASCII] `.rdata
+[ASCII] `F(>
+[ASCII] aU|M}[|
+[ASCII] aU|Rich
+[ASCII] adler32
+[ASCII] b;!l
+[ASCII] buffer error
+[ASCII] clearerr
+[ASCII] compress
+[ASCII] compress2
+[ASCII] compressBound
+[ASCII] crc32
+[ASCII] dQy/
+[ASCII] data error
+[ASCII] deflate
+[ASCII] deflateBound
+[ASCII] deflateCopy
+[ASCII] deflateEnd
+[ASCII] deflateInit2_
+[ASCII] deflateInit_
+[ASCII] deflateParams
+[ASCII] deflatePrime
+[ASCII] deflateReset
+[ASCII] deflateSetDictionary
+[ASCII] ewh/?y
+[ASCII] f-=v
+[ASCII] fP~V
+[ASCII] fclose
+[ASCII] fflush
+[ASCII] file error
+[ASCII] fopen
+[ASCII] fprintf
+[ASCII] fputc
+[ASCII] fread
+[ASCII] free
+[ASCII] fseek
+[ASCII] ftell
+[ASCII] fu`z
+[ASCII] fwrite
+[ASCII] get_crc_table
+[ASCII] gqr<
+[ASCII] gzclearerr
+[ASCII] gzclose
+[ASCII] gzdopen
+[ASCII] gzeof
+[ASCII] gzerror
+[ASCII] gzflush
+[ASCII] gzgetc
+[ASCII] gzgets
+[ASCII] gzopen
+[ASCII] gzprintf
+[ASCII] gzputc
+[ASCII] gzputs
+[ASCII] gzread
+[ASCII] gzrewind
+[ASCII] gzseek
+[ASCII] gzsetparams
+[ASCII] gztell
+[ASCII] gzungetc
+[ASCII] gzwrite
+[ASCII] hPU3
+[ASCII] header crc mismatch
+[ASCII] i8P/
+[ASCII] i91k
+[ASCII] i]Wb
+[ASCII] incompatible version
+[ASCII] incorrect data check
+[ASCII] incorrect header check
+[ASCII] incorrect length check
+[ASCII] inflate
+[ASCII] inflateBack
+[ASCII] inflateBackEnd
+[ASCII] inflateBackInit_
+[ASCII] inflateCopy
+[ASCII] inflateEnd
+[ASCII] inflateInit2_
+[ASCII] inflateInit_
+[ASCII] inflateReset
+[ASCII] inflateSetDictionary
+[ASCII] inflateSync
+[ASCII] inflateSyncPoint
+[ASCII] insufficient memory
+[ASCII] invalid bit length repeat
+[ASCII] invalid block type
+[ASCII] invalid code lengths set
+[ASCII] invalid distance code
+[ASCII] invalid distance too far back
+[ASCII] invalid distances set
+[ASCII] invalid literal/length code
+[ASCII] invalid literal/lengths set
+[ASCII] invalid stored block lengths
+[ASCII] invalid window size
+[ASCII] j8hX
+[ASCII] k$]_
+[ASCII] kM`~
+[ASCII] l!;b
+[ASCII] l$TI;
+[ASCII] l6qnk
+[ASCII] lDa>
+[ASCII] malloc
+[ASCII] mj>zjZ
+[ASCII] need dictionary
+[ASCII] ru&o
+[ASCII] sprintf
+[ASCII] stream end
+[ASCII] stream error
+[ASCII] t$ J
+[ASCII] t$ u
+[ASCII] t$ }
+[ASCII] t$$9|$$v
+[ASCII] t$$UVP
+[ASCII] t$$f
+[ASCII] t$$u
+[ASCII] t$4PV
+[ASCII] t;<wuF
+[ASCII] t;Ht
+[ASCII] too many length or distance symbols
+[ASCII] tt9_ to9_$tj
+[ASCII] u&WVS
+[ASCII] u7WPS
+[ASCII] uncompress
+[ASCII] unknown compression method
+[ASCII] unknown header flags set
+[ASCII] vCSU
+[ASCII] vQO+t
+[ASCII] w+OQvr
+[ASCII] w3Xc
+[ASCII] wn>Jj
+[ASCII] x\ru
+[ASCII] y9*O
+[ASCII] y\ru<
+[ASCII] zError
+[ASCII] zlib1.dll
+[ASCII] zlibCompileFlags
+[ASCII] zlibVersion
+[ASCII] {,v&+
+[ASCII] {`GH
+[ASCII] {hWj
+[ASCII] {kHw
+[ASCII] |$ +
+[ASCII] |$ ;
+[ASCII] |$ WUSV
+[ASCII] |$$8
+[ASCII] |$(f
+[ASCII] |$Dj8
+[ASCII] }0_^
+[ASCII] ~(9~$u
+[ASCII] ~7f9
+[ASCII] ~Xti
+[ASCII] ~\ruN
+[ASCII] ~\wWut
+[ASCII] ~\wu+j
+[ASCII] ~\wu1j
+[ASCII] ~\wuL
+[ASCII] ~jSV
+[UTF16]  !"#$%&'()*+,-./012
+[UTF16] !1Aa
+[UTF16] #+3;CScs
+[UTF16] (C) 1995-2004 Jean-loup Gailly & Mark Adler
+[UTF16] 040904E4
+[UTF16] 1.2.2
+[UTF16] Comments
+[UTF16] DLL support by Alessandro Iacopetti & Gilles Vollant
+[UTF16] FileDescription
+[UTF16] FileVersion
+[UTF16] InternalName
+[UTF16] LegalCopyright
+[UTF16] OriginalFilename
+[UTF16] ProductName
+[UTF16] ProductVersion
+[UTF16] StringFileInfo
+[UTF16] Translation
+[UTF16] VS_VERSION_INFO
+[UTF16] VarFileInfo
+[UTF16] zlib
+[UTF16] zlib data compression library
+[UTF16] zlib1.dll

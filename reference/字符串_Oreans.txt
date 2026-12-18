@@ -1,0 +1,10 @@
+# Oreans.vxd 字符串（读取前 8388608 字节）
+# 总计 7 条（ASCII + UTF-16LE，长度>=4）
+
+[ASCII] !This program cannot be run in DOS mode.
+[ASCII] 1vsR2vsR3vsR
+[ASCII] LCOD
+[ASCII] Rich
+[ASCII] XPROTVXD
+[ASCII] XPROTVXD_DDB
+[ASCII] verPP

@@ -1,0 +1,9 @@
+# 构建产物
+target/
+*.exe
+*.pdb
+*.obj
+__pycache__/
+*.pyc
+# 大型二进制中间产物（用 tools/unpack 可复现）
+*.bin

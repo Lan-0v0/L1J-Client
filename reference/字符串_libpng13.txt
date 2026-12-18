@@ -1,0 +1,1415 @@
+# libpng13.dll 字符串（读取前 8388608 字节）
+# 总计 1412 条（ASCII + UTF-16LE，长度>=4）
+
+[ASCII]     
+[ASCII]    Copyright (c) 1995-1996 Guy Eric Schalnat, Group 42, Inc.
+[ASCII]    Copyright (c) 1996-1997 Andreas Dilger
+[ASCII]    Copyright (c) 1998-2004 Glenn Randers-Pehrson
+[ASCII]  %Yg
+[ASCII]  *Xg
+[ASCII]  0@P`p
+[ASCII]  LYg
+[ASCII]  ]Yg
+[ASCII]  _Xg
+[ASCII]  dXg
+[ASCII]  iXg
+[ASCII]  libpng version 1.2.8 - December 3, 2004
+[ASCII]  libpng version 1.2.8 - December 3, 2004 (header)
+[ASCII]  qYg
+[ASCII] !1AQaq
+[ASCII] !This program cannot be run in DOS mode.
+[ASCII] !Xgf
+[ASCII] "0T0
+[ASCII] "2BRbr
+[ASCII] "D$G
+[ASCII] #3CScs
+[ASCII] $4DTdt
+[ASCII] $9,$s
+[ASCII] $bZg
+[ASCII] % 1[g
+[ASCII] %$1[g
+[ASCII] %01[g
+[ASCII] %12.12e
+[ASCII] %41[g
+[ASCII] %5EUeu
+[ASCII] %81[g
+[ASCII] %<1[g
+[ASCII] %@1[g
+[ASCII] %D1[g
+[ASCII] %H1[g
+[ASCII] %L1[g
+[ASCII] %P1[g
+[ASCII] %T1[g
+[ASCII] %X1[g
+[ASCII] %\1[g
+[ASCII] %\Xg
+[ASCII] %`1[g
+[ASCII] %d %s %d %02d:%02d:%02d +0000
+[ASCII] %d1[g
+[ASCII] %h1[g
+[ASCII] %l1[g
+[ASCII] %p1[g
+[ASCII] %t1[g
+[ASCII] %x1[g
+[ASCII] %|1[g
+[ASCII] &6FVfv
+[ASCII] &Xgf
+[ASCII] '7GWgw
+[ASCII] 'MXg
+[ASCII] (8HXhx
+[ASCII] )9IYiy
+[ASCII] )A:T$
+[ASCII] )D$(
+[ASCII] )|$h
+[ASCII] )|$h1
+[ASCII] *:JZjz
+[ASCII] +;K[k{
+[ASCII] +t$H
+[ASCII] ,<L\l|
+[ASCII] ,A<9w
+[ASCII] ,[^_]
+[ASCII] -=M]m}
+[ASCII] -LIBGCCW32-EH-SJLJ-GTHR-MINGW32
+[ASCII] .;D$
+[ASCII] .>N^n~
+[ASCII] .bss
+[ASCII] .edata
+[ASCII] .idata
+[ASCII] .reloc
+[ASCII] .rsrc
+[ASCII] .text
+[ASCII] /?O_o
+[ASCII] /Yg,/Yg
+[ASCII] /yXg
+[ASCII] 0"0G0Y0d0z0
+[ASCII] 0.1y1
+[ASCII] 0123456789ABCDEF
+[ASCII] 090l0$2
+[ASCII] 0B0j0
+[ASCII] 0V0d0s0
+[ASCII] 0W1*2X>j>|>
+[ASCII] 1%1J1U1F3
+[ASCII] 1(1S1i1
+[ASCII] 1*1B1H1Z1`1
+[ASCII] 1.0.6 or earlier
+[ASCII] 1.1.4
+[ASCII] 1.2.8
+[ASCII] 10!1S1
+[ASCII] 141X1d1
+[ASCII] 1<1a1o1~1
+[ASCII] 1F2e2
+[ASCII] 1S4s4
+[ASCII] 1v2|2
+[ASCII] 2 3C3
+[ASCII] 2#2~2
+[ASCII] 2&3N3v3
+[ASCII] 2*292}2
+[ASCII] 2+3:4]4e4
+[ASCII] 283J3{4
+[ASCII] 2:2X2q2
+[ASCII] 2N2Z2m2
+[ASCII] 2U3,494F4
+[ASCII] 2X3z3
+[ASCII] 2d3t3
+[ASCII] 2f;t$
+[ASCII] 2f;u
+[ASCII] 2sXg
+[ASCII] 3!4^4
+[ASCII] 3"323B3R3b3r3
+[ASCII] 3686<6@6D6H6L6P6T6X6\6`6d6h6l6p6t6x6
+[ASCII] 3TZg
+[ASCII] 3Yg93Yg[3Ygm3Yg
+[ASCII] 4 4$4(4,40484
+[ASCII] 4 4$4(4,4X4\4`4d4h4l4p4
+[ASCII] 4!5.5O5d5t5
+[ASCII] 4"424B4d4
+[ASCII] 4(4,4044484<4@4D4H4L4P4T4X4\4`4d4h4l4t4
+[ASCII] 4(5l5
+[ASCII] 4,4A4
+[ASCII] 4/969
+[ASCII] 405<617=7M8Y8
+[ASCII] 4B4H4L4P4T4X4\4`4d4h4l4p4t4x4|4
+[ASCII] 4R)t$h
+[ASCII] 4R8%979N92:
+[ASCII] 4o5{5
+[ASCII] 5 5$5(5,5054585<5@5D5H5;9B9I9%:,:3:
+[ASCII] 5)6S6
+[ASCII] 526m6
+[ASCII] 548$9
+[ASCII] 5><Q<q=
+[ASCII] 5K6Z7}7
+[ASCII] 6$6Y6
+[ASCII] 6)666H7D8T8i8v8
+[ASCII] 6)8B8[8n8
+[ASCII] 627e7}7
+[ASCII] 677T7y7
+[ASCII] 6C6X6b6
+[ASCII] 6_6~6
+[ASCII] 7"808?8
+[ASCII] 7&8O8k8
+[ASCII] 7'8M8
+[ASCII] 7'Yg
+[ASCII] 727v7
+[ASCII] 738f9
+[ASCII] 7C7H7L7P7T7X7
+[ASCII] 7f;t$
+[ASCII] 7f;u
+[ASCII] 8#t4
+[ASCII] 838{8
+[ASCII] 858b8h8
+[ASCII] 8<8h8
+[ASCII] 8D8V8&9
+[ASCII] 8H9N9
+[ASCII] 8\$'u
+[ASCII] 9 ;4;O;
+[ASCII] 9!969K9`9u9
+[ASCII] 9!:<:
+[ASCII] 9"9d9
+[ASCII] 9%:3:F:
+[ASCII] 9)9M9g9
+[ASCII] 9+9\9
+[ASCII] 9,$r
+[ASCII] 9,$s
+[ASCII] 9,$sg
+[ASCII] 95:L:
+[ASCII] 9<$s
+[ASCII] 9@:4<
+[ASCII] 9A:T$'
+[ASCII] 9D$ w
+[ASCII] 9D$$~
+[ASCII] 9D$8~
+[ASCII] 9D$<
+[ASCII] 9D$L~
+[ASCII] 9D$\r
+[ASCII] 9D$`~
+[ASCII] 9D$t~
+[ASCII] 9G<k<
+[ASCII] 9H:U:
+[ASCII] 9L$4
+[ASCII] 9L$<
+[ASCII] 9L$|~&
+[ASCII] 9T$ 
+[ASCII] 9T$<
+[ASCII] 9T$H~
+[ASCII] 9T$Xr
+[ASCII] 9T$\
+[ASCII] 9T$h
+[ASCII] 9\$4
+[ASCII] 9\$H
+[ASCII] 9\$Hr
+[ASCII] 9\$\
+[ASCII] 9\$\r
+[ASCII] 9\$h
+[ASCII] 9\$|
+[ASCII] 9l$<
+[ASCII] 9t$H
+[ASCII] 9t$\
+[ASCII] 9|$,
+[ASCII] 9|$X
+[ASCII] 9|$Xr
+[ASCII] 9|$\
+[ASCII] 9|$\r
+[ASCII] : :*:0:>:F:T:\:l:
+[ASCII] :-;k;
+[ASCII] :.:?:h<}<A=f=
+[ASCII] :0}0
+[ASCII] :3:V:k:
+[ASCII] :;;$?
+[ASCII] :?:k:
+[ASCII] :?:~:
+[ASCII] :I:V:d:
+[ASCII] :f;~
+[ASCII] :h;t;
+[ASCII] ;#tL
+[ASCII] ;(;=;R;g;|;
+[ASCII] ;,$r
+[ASCII] ;4;>;`;h;
+[ASCII] ;D$4
+[ASCII] ;D$4|d
+[ASCII] ;D$T
+[ASCII] ;D$|
+[ASCII] ;L$(r_
+[ASCII] ;MXg
+[ASCII] ;T$|
+[ASCII] ;Z;"<]<
+[ASCII] ;\$ f
+[ASCII] ;\$(r
+[ASCII] ;\$,r
+[ASCII] ;\$,s
+[ASCII] ;\$8}J
+[ASCII] ;\$8}M
+[ASCII] ;\$<r
+[ASCII] ;\$@r
+[ASCII] ;\$Pr
+[ASCII] ;\$Tr
+[ASCII] ;\$dr
+[ASCII] ;\$hr
+[ASCII] ;\$t
+[ASCII] ;\$ttP
+[ASCII] ;\$xr
+[ASCII] ;\$|
+[ASCII] ;^0|
+[ASCII] ;l$,
+[ASCII] ;l$,r
+[ASCII] ;l$<|
+[ASCII] ;l$<}(
+[ASCII] ;l$@
+[ASCII] ;l$@|
+[ASCII] ;l$D
+[ASCII] ;l$t
+[ASCII] ;t$|
+[ASCII] ;|$H
+[ASCII] <!=g=
+[ASCII] <)=k=X>
+[ASCII] <,<Z<
+[ASCII] <-<T?
+[ASCII] <0d0
+[ASCII] <3=N=X=d=
+[ASCII] <[^_]
+[ASCII] <{=:>t>
+[ASCII] = =T=a=
+[ASCII] =/>=>L>
+[ASCII] =1=a=
+[ASCII] =8>F>U>
+[ASCII] =I>c>
+[ASCII] =U=c=v=
+[ASCII] >$?4?I?V?
+[ASCII] >$?\?
+[ASCII] >)?f?
+[ASCII] >8>t?
+[ASCII] ><?D?
+[ASCII] ? ?$?(?B?
+[ASCII] ?'*6
+[ASCII] ?)TH
+[ASCII] ?3OP
+[ASCII] ?8Xg
+[ASCII] ?8bunz8
+[ASCII] ?UWVS
+[ASCII] ?{Q}<
+[ASCII] @!Xg
+[ASCII] @#Yg
+[ASCII] @+Xg
+[ASCII] @@  
+[ASCII] @@@  
+[ASCII] @@@@
+[ASCII] @@@@    
+[ASCII] @BYg
+[ASCII] @GYg
+[ASCII] @IYg
+[ASCII] @SYg
+[ASCII] @UUUUUU
+[ASCII] @VXg
+[ASCII] @WXg
+[ASCII] @XYg
+[ASCII] @[^_]
+[ASCII] @\Xg
+[ASCII] @cYg
+[ASCII] @rXg
+[ASCII] @|Xg
+[ASCII] AAAA
+[ASCII] ActiveMask
+[ASCII] ActiveMask2
+[ASCII] ActiveMaskEnd
+[ASCII] AdXg
+[ASCII] AddAtomA
+[ASCII] Application  is  running with png.c from libpng-%.20s
+[ASCII] Application must supply a known background gamma
+[ASCII] Application uses deprecated png_read_init() and should be recompiled.
+[ASCII] Application uses deprecated png_write_init() and should be recompiled.
+[ASCII] Application was compiled with png.h from libpng-%.20s
+[ASCII] Attempted to set both read_data_fn and write_data_fn in
+[ASCII] B;\$
+[ASCII] Bl@t
+[ASCII] Bp;Btu
+[ASCII] Buffer error in compressed datastream in %s chunk
+[ASCII] C;\$8|
+[ASCII] C;l$
+[ASCII] CAB;
+[ASCII] CRC error
+[ASCII] CTtb
+[ASCII] Call to NULL read function
+[ASCII] Call to NULL write function
+[ASCII] Can't add Average filter after starting
+[ASCII] Can't add Paeth filter after starting
+[ASCII] Can't add Up filter after starting
+[ASCII] Can't discard critical data on CRC error.
+[ASCII] Can't write tRNS with an alpha channel
+[ASCII] Cl t
+[ASCII] Cl@u'
+[ASCII] Cn@t
+[ASCII] Compression window is being reset to 512
+[ASCII] D$ 1
+[ASCII] D$$'SZg
+[ASCII] D$$9D$,
+[ASCII] D$$E
+[ASCII] D$$p
+[ASCII] D$$wFYg
+[ASCII] D$$wHYg
+[ASCII] D$,)
+[ASCII] D$,1
+[ASCII] D$,9
+[ASCII] D$,9D$8
+[ASCII] D$,~
+[ASCII] D$01
+[ASCII] D$0~
+[ASCII] D$4 ?Xg
+[ASCII] D$4)
+[ASCII] D$49l$4
+[ASCII] D$4@
+[ASCII] D$4@6Xg
+[ASCII] D$4`fYg
+[ASCII] D$4~
+[ASCII] D$8 
+[ASCII] D$81
+[ASCII] D$89D$<
+[ASCII] D$8@
+[ASCII] D$8C
+[ASCII] D$8s{
+[ASCII] D$<1
+[ASCII] D$<9D$<r
+[ASCII] D$<9T$<
+[ASCII] D$<9T$<s
+[ASCII] D$<9t$<r
+[ASCII] D$<F
+[ASCII] D$@)
+[ASCII] D$@1
+[ASCII] D$@9
+[ASCII] D$@9D$H
+[ASCII] D$D9
+[ASCII] D$DQ
+[ASCII] D$FtH
+[ASCII] D$GU
+[ASCII] D$Gu
+[ASCII] D$H9D$H
+[ASCII] D$H9\$HsS
+[ASCII] D$HC
+[ASCII] D$L9D$X
+[ASCII] D$T)
+[ASCII] D$T@/Xg
+[ASCII] D$X9D$\
+[ASCII] D$X9D$\r
+[ASCII] D$X9D$\sh
+[ASCII] D$X9|$XsH
+[ASCII] D$\9D$\
+[ASCII] D$\9\$\s~
+[ASCII] D$\E9D$\
+[ASCII] D$\G
+[ASCII] D$\Gf
+[ASCII] D$`)
+[ASCII] D$d)
+[ASCII] D$d\
+[ASCII] D$h)
+[ASCII] D$h1
+[ASCII] D$h9
+[ASCII] D$hB
+[ASCII] D$t9
+[ASCII] D$t9D$|
+[ASCII] D$t9D$|t
+[ASCII] D$tJ
+[ASCII] D$x)
+[ASCII] Data error in compressed datastream in %s chunk
+[ASCII] DdYg
+[ASCII] Decompression Error
+[ASCII] Decompression error
+[ASCII] DllGetVersion
+[ASCII] Duplicate PLTE chunk
+[ASCII] Duplicate bKGD chunk
+[ASCII] Duplicate cHRM chunk
+[ASCII] Duplicate gAMA chunk
+[ASCII] Duplicate hIST chunk
+[ASCII] Duplicate iCCP chunk
+[ASCII] Duplicate oFFs chunk
+[ASCII] Duplicate pCAL chunk
+[ASCII] Duplicate pHYs chunk
+[ASCII] Duplicate sBIT chunk
+[ASCII] Duplicate sCAL chunk
+[ASCII] Duplicate sRGB chunk
+[ASCII] Duplicate tIME chunk
+[ASCII] Duplicate tRNS chunk
+[ASCII] E.Yg
+[ASCII] E;l$t
+[ASCII] ECAF
+[ASCII] ECAF;
+[ASCII] ECF;
+[ASCII] EF;,$sz
+[ASCII] El th)
+[ASCII] Empty keyword in iCCP chunk
+[ASCII] Empty keyword in sPLT chunk
+[ASCII] Empty keyword in tEXt chunk
+[ASCII] Empty keyword in zTXt chunk
+[ASCII] Error decoding compressed text
+[ASCII] Extra compressed data
+[ASCII] Extra compressed data.
+[ASCII] Extra compression data
+[ASCII] F;l$
+[ASCII] Fd8D$
+[ASCII] FindAtomA
+[ASCII] Fn@t
+[ASCII] G*Xg
+[ASCII] G;|$
+[ASCII] GetAtomNameA
+[ASCII] GfXg
+[ASCII] GyXg
+[ASCII] HBClearMask
+[ASCII] HtZg
+[ASCII] I;T$
+[ASCII] IDAT
+[ASCII] IEND
+[ASCII] IHDR
+[ASCII] Ignoring PLTE chunk in grayscale PNG
+[ASCII] Ignoring attempt to set chromaticity value exceeding 21474.83
+[ASCII] Ignoring attempt to set negative chromaticity value
+[ASCII] Ignoring attempt to write 16-bit bKGD chunk when bit_depth is 8
+[ASCII] Ignoring attempt to write 16-bit tRNS chunk when bit_depth is 8
+[ASCII] Ignoring attempt to write bKGD chunk out-of-range for bit_depth
+[ASCII] Ignoring attempt to write tRNS chunk out-of-range for bit_depth
+[ASCII] Ignoring bad row-filter type
+[ASCII] Ignoring extra png_read_update_info() call; row buffer not reallocated
+[ASCII] Ignoring gAMA chunk with gamma=0
+[ASCII] Ignoring incorrect cHRM value when sRGB is also present
+[ASCII] Ignoring incorrect gAMA value when sRGB is also present
+[ASCII] Ignoring nonzero compression type in iCCP chunk
+[ASCII] Ignoring request to write a PLTE chunk in grayscale PNG
+[ASCII] Ignoring truncated iCCP profile.
+[ASCII] Image is too high to process with png_read_png()
+[ASCII] Image width or height is zero in IHDR
+[ASCII] Incompatible libpng version in application and library
+[ASCII] Incomplete compressed datastream in %s chunk
+[ASCII] Incorrect IEND chunk length
+[ASCII] Incorrect bKGD chunk index value
+[ASCII] Incorrect bKGD chunk length
+[ASCII] Incorrect cHRM chunk length
+[ASCII] Incorrect gAMA chunk length
+[ASCII] Incorrect hIST chunk length
+[ASCII] Incorrect oFFs chunk length
+[ASCII] Incorrect pHYs chunk length
+[ASCII] Incorrect sBIT chunk length
+[ASCII] Incorrect sRGB chunk length
+[ASCII] Incorrect tIME chunk length
+[ASCII] Incorrect tRNS chunk length
+[ASCII] Insufficient memory for hIST chunk data.
+[ASCII] Insufficient memory for pCAL parameter.
+[ASCII] Insufficient memory for pCAL params.
+[ASCII] Insufficient memory for pCAL purpose.
+[ASCII] Insufficient memory for pCAL units.
+[ASCII] Insufficient memory to process iCCP chunk.
+[ASCII] Insufficient memory to process iCCP profile.
+[ASCII] Insufficient memory to process text chunk.
+[ASCII] Insufficient memory to store text
+[ASCII] Insufficient memory to store text chunk.
+[ASCII] Insufficient memory to store zTXt chunk.
+[ASCII] Invalid IHDR chunk
+[ASCII] Invalid PLTE after IDAT
+[ASCII] Invalid attempt to read row data
+[ASCII] Invalid bKGD after IDAT
+[ASCII] Invalid background palette index
+[ASCII] Invalid bit depth
+[ASCII] Invalid bit depth for RGB image
+[ASCII] Invalid bit depth for RGBA image
+[ASCII] Invalid bit depth for grayscale image
+[ASCII] Invalid bit depth for grayscale+alpha image
+[ASCII] Invalid bit depth for paletted image
+[ASCII] Invalid bit depth in IHDR
+[ASCII] Invalid cHRM after IDAT
+[ASCII] Invalid cHRM blue point
+[ASCII] Invalid cHRM blue point specified
+[ASCII] Invalid cHRM fixed red point specified
+[ASCII] Invalid cHRM green point
+[ASCII] Invalid cHRM green point specified
+[ASCII] Invalid cHRM red point
+[ASCII] Invalid cHRM red point specified
+[ASCII] Invalid cHRM white point
+[ASCII] Invalid cHRM white point specified
+[ASCII] Invalid color type
+[ASCII] Invalid color type in IHDR
+[ASCII] Invalid color type/bit depth combination in IHDR
+[ASCII] Invalid compression type specified
+[ASCII] Invalid filter method in IHDR
+[ASCII] Invalid filter type specified
+[ASCII] Invalid fixed cHRM blue point specified
+[ASCII] Invalid fixed cHRM green point specified
+[ASCII] Invalid fixed cHRM white point specified
+[ASCII] Invalid gAMA after IDAT
+[ASCII] Invalid hIST after IDAT
+[ASCII] Invalid iCCP after IDAT
+[ASCII] Invalid image color type specified
+[ASCII] Invalid image height
+[ASCII] Invalid image size in IHDR
+[ASCII] Invalid image width
+[ASCII] Invalid interlace type specified
+[ASCII] Invalid number of colors in palette
+[ASCII] Invalid number of histogram entries specified
+[ASCII] Invalid number of transparent colors specified
+[ASCII] Invalid oFFs after IDAT
+[ASCII] Invalid pCAL after IDAT
+[ASCII] Invalid pCAL data
+[ASCII] Invalid pCAL parameters for equation type
+[ASCII] Invalid pHYs after IDAT
+[ASCII] Invalid palette chunk
+[ASCII] Invalid row_info.pixel_depth in pnggccrd
+[ASCII] Invalid sBIT after IDAT
+[ASCII] Invalid sBIT depth specified
+[ASCII] Invalid sCAL after IDAT
+[ASCII] Invalid sCAL data
+[ASCII] Invalid sPLT after IDAT
+[ASCII] Invalid sRGB after IDAT
+[ASCII] Invalid sRGB rendering intent specified
+[ASCII] Invalid tRNS after IDAT
+[ASCII] Invalid time specified for tIME chunk
+[ASCII] Invalid zlib compression method or flags in IDAT
+[ASCII] It's an error to set both read_data_fn and write_data_fn in the 
+[ASCII] J9t$
+[ASCII] JsXg
+[ASCII] K9l$
+[ASCII] KERNEL32.dll
+[ASCII] KTtF
+[ASCII] L$ @
+[ASCII] L$ A
+[ASCII] L$ KJ
+[ASCII] L$ KJE
+[ASCII] L$ } 
+[ASCII] L$$1
+[ASCII] L$$9L$,
+[ASCII] L$$w
+[ASCII] L$(@f
+[ASCII] L$,f;q
+[ASCII] L$.f
+[ASCII] L$0I
+[ASCII] L$0f
+[ASCII] L$0} 
+[ASCII] L$4f
+[ASCII] L$8} 
+[ASCII] L$@} 
+[ASCII] L$F9L$8
+[ASCII] L$Lsq
+[ASCII] L$Pf
+[ASCII] L$Ww:
+[ASCII] L$X9L$\
+[ASCII] L$XE9L$\
+[ASCII] L$\9D$<
+[ASCII] L$\9L$d
+[ASCII] L$\9l$<
+[ASCII] L$\9|$4
+[ASCII] L$_wF
+[ASCII] L$`)
+[ASCII] L$d1
+[ASCII] L$h1
+[ASCII] L$x9
+[ASCII] L$|1
+[ASCII] L$|;\$
+[ASCII] L$|A
+[ASCII] LBCarryMask
+[ASCII] LTZg
+[ASCII] L[^_]
+[ASCII] Limiting gamma to 21474.83
+[ASCII] Ll E
+[ASCII] Ll E;l$
+[ASCII] MNG features are not allowed in a PNG datastream
+[ASCII] Malformed iCCP chunk
+[ASCII] MbP?
+[ASCII] Missing IHDR before IDAT
+[ASCII] Missing IHDR before PLTE
+[ASCII] Missing IHDR before bKGD
+[ASCII] Missing IHDR before cHRM
+[ASCII] Missing IHDR before gAMA
+[ASCII] Missing IHDR before hIST
+[ASCII] Missing IHDR before iCCP
+[ASCII] Missing IHDR before oFFs
+[ASCII] Missing IHDR before pCAL
+[ASCII] Missing IHDR before pHYs
+[ASCII] Missing IHDR before sBIT
+[ASCII] Missing IHDR before sCAL
+[ASCII] Missing IHDR before sPLT
+[ASCII] Missing IHDR before sRGB
+[ASCII] Missing IHDR before tEXt
+[ASCII] Missing IHDR before tRNS
+[ASCII] Missing IHDR before zTXt
+[ASCII] Missing PLTE before IDAT
+[ASCII] Missing PLTE before bKGD
+[ASCII] Missing PLTE before cHRM
+[ASCII] Missing PLTE before hIST
+[ASCII] Missing PLTE before tRNS
+[ASCII] Ml 1
+[ASCII] N0G9
+[ASCII] N9|$
+[ASCII] NMXg
+[ASCII] NULL row buffer for row %ld, pass %d
+[ASCII] No IDATs written into file
+[ASCII] No image in file
+[ASCII] No memory for pCAL params.
+[ASCII] No memory for pCAL purpose.
+[ASCII] No memory for sPLT palettes.
+[ASCII] No memory to process text chunk.
+[ASCII] Not a PNG file
+[ASCII] Not enough compressed data
+[ASCII] Not enough image data
+[ASCII] Not enough memory for text.
+[ASCII] Not enough memory to decompress chunk
+[ASCII] Not enough memory to decompress chunk.
+[ASCII] Not enough memory to decompress chunk..
+[ASCII] Not enough memory to process text chunk.
+[ASCII] Not enough memory to process zTXt chunk.
+[ASCII] O!|$(
+[ASCII] O0F9
+[ASCII] OZgC
+[ASCII] Only compression method 8 is supported by PNG
+[ASCII] Only compression windows <= 32k supported by PNG
+[ASCII] Only compression windows >= 256 supported by PNG
+[ASCII] Out of Memory!
+[ASCII] Out of memory processing unknown chunk.
+[ASCII] Out of memory processing zTXt chunk.
+[ASCII] Out of memory while procesing keyword
+[ASCII] Out of memory while processing sCAL chunk
+[ASCII] Out of memory while processing unknown chunk.
+[ASCII] Out of place IHDR
+[ASCII] Out of place gAMA chunk
+[ASCII] Out of place iCCP chunk
+[ASCII] Out of place sBIT chunk
+[ASCII] Out of place sRGB chunk
+[ASCII] Out of place tEXt
+[ASCII] Out of place tIME chunk
+[ASCII] Out of place zTXt
+[ASCII] PLTE
+[ASCII] PNG file corrupted by ASCII conversion
+[ASCII] PNG unsigned integer out of range.
+[ASCII] Palette size 0, hIST allocation skipped.
+[ASCII] Potential overflow in png_zalloc()
+[ASCII] Potential overflow of save_buffer
+[ASCII] Profile size field missing from iCCP chunk
+[ASCII] Read Error
+[ASCII] Row has too many bytes to allocate in memory.
+[ASCII] Setting gamma=0
+[ASCII] Setting negative gamma to zero
+[ASCII] ShiftBpp
+[ASCII] ShiftRem
+[ASCII] SlZg
+[ASCII] T$ )
+[ASCII] T$ @
+[ASCII] T$ f
+[ASCII] T$ } 
+[ASCII] T$"O
+[ASCII] T$(@f
+[ASCII] T$,1
+[ASCII] T$,9T$ 
+[ASCII] T$,;
+[ASCII] T$,f;B
+[ASCII] T$,uq
+[ASCII] T$0} 
+[ASCII] T$8C
+[ASCII] T$8F
+[ASCII] T$8} 
+[ASCII] T$@} 
+[ASCII] T$D9
+[ASCII] T$DB
+[ASCII] T$Fu)
+[ASCII] T$H1
+[ASCII] T$L}
+[ASCII] T$Of
+[ASCII] T$Pf
+[ASCII] T$Pw
+[ASCII] T$X9T$\
+[ASCII] T$X9T$\si
+[ASCII] T$X9T$`
+[ASCII] T$Xw
+[ASCII] T$`w
+[ASCII] T$hI
+[ASCII] T$p1
+[ASCII] T$t~
+[ASCII] T$x1
+[ASCII] T$x@
+[ASCII] T$|1
+[ASCII] T$|@
+[ASCII] T$|v
+[ASCII] T1c1
+[ASCII] The info struct allocated by application for reading is too small.
+[ASCII] The info struct allocated by the application for writing is too small.
+[ASCII] The png struct allocated by the application for reading is too small.
+[ASCII] The png struct allocated by the application for writing is too small.
+[ASCII] Too many IDAT's found
+[ASCII] Too many bytes for PNG signature.
+[ASCII] Too much data in IDAT chunks
+[ASCII] Truncating incorrect info tRNS chunk length
+[ASCII] Truncating incorrect tRNS chunk length
+[ASCII] UWV1
+[ASCII] UWVS
+[ASCII] Unable to write international text
+[ASCII] Unknown compression method in IHDR
+[ASCII] Unknown compression type %d
+[ASCII] Unknown compression type in iCCP chunk
+[ASCII] Unknown compression type in zTXt chunk
+[ASCII] Unknown custom filter method
+[ASCII] Unknown filter heuristic method
+[ASCII] Unknown filter method in IHDR
+[ASCII] Unknown freer parameter in png_data_freer.
+[ASCII] Unknown interlace method in IHDR
+[ASCII] Unknown row filter for method 0
+[ASCII] Unknown sRGB intent
+[ASCII] Unknown zTXt compression type %d
+[ASCII] Unknown zlib error
+[ASCII] Unrecognized equation type for pCAL chunk
+[ASCII] Unrecognized unit type for oFFs chunk
+[ASCII] Unrecognized unit type for pHYs chunk
+[ASCII] VUUU
+[ASCII] Valid palette required for paletted images
+[ASCII] VdXg
+[ASCII] W_Yg
+[ASCII] Width is too large for libpng to process pixels
+[ASCII] Width too large for libpng to process image data.
+[ASCII] Write Error
+[ASCII] Xg8Y
+[ASCII] Xg|g)|$h
+[ASCII] Xg|v)|$h
+[ASCII] XiXg
+[ASCII] Y.Yg
+[ASCII] Zero length keyword
+[ASCII] Zero length tRNS chunk
+[ASCII] Zero length zTXt chunk
+[ASCII] ZgKu
+[ASCII] ZgZY[
+[ASCII] Zgt&<
+[ASCII] [^_]
+[ASCII] \$ )
+[ASCII] \$$1
+[ASCII] \$$9
+[ASCII] \$$9\$,
+[ASCII] \$$G
+[ASCII] \$&f
+[ASCII] \$(f;\$<r
+[ASCII] \$,9\$ 
+[ASCII] \$0)
+[ASCII] \$0w=
+[ASCII] \$49
+[ASCII] \$81
+[ASCII] \$<)
+[ASCII] \$HfC
+[ASCII] \$XG
+[ASCII] \$\9l$<
+[ASCII] \$`S
+[ASCII] \$p9L$,
+[ASCII] \$xO
+[ASCII] \$|9\$t
+[ASCII] \$|A
+[ASCII] \[^_]
+[ASCII] \tYg
+[ASCII] ]XgH^Xg
+[ASCII] ]XgT^Xg
+[ASCII] ]Xg`^Xg
+[ASCII] ^[^_]
+[ASCII] _[^_]
+[ASCII] __dllonexit
+[ASCII] _errno
+[ASCII] _setjmp
+[ASCII] `'Yg
+[ASCII] `.data
+[ASCII] `EYg
+[ASCII] `VYg
+[ASCII] `\Yg
+[ASCII] `_Xg
+[ASCII] a*Xg
+[ASCII] a=k=
+[ASCII] abort
+[ASCII] asm_flags may not have been initialized
+[ASCII] a|Xg
+[ASCII] bKGD
+[ASCII] cHRM
+[ASCII] cfXg
+[ASCII] crc32
+[ASCII] d2t2
+[ASCII] d\Xg
+[ASCII] deflate
+[ASCII] deflateEnd
+[ASCII] deflateInit2_
+[ASCII] deflateReset
+[ASCII] extra interior spaces removed from keyword
+[ASCII] f;L$
+[ASCII] f;T$
+[ASCII] f;\$<s
+[ASCII] f;t$
+[ASCII] fYg1
+[ASCII] fYg4dYg4dYg4dYg
+[ASCII] fZgPgZg
+[ASCII] fflush
+[ASCII] floor
+[ASCII] fread
+[ASCII] free
+[ASCII] frexp
+[ASCII] fwrite
+[ASCII] gAMA
+[ASCII] gmtime
+[ASCII] goXg
+[ASCII] hIST
+[ASCII] hZg1
+[ASCII] iCCP
+[ASCII] iTXt
+[ASCII] iTXt chunk not supported.
+[ASCII] ignoring out of range rgb_to_gray coefficients
+[ASCII] image size exceeds user limits in IHDR
+[ASCII] inflate
+[ASCII] inflateEnd
+[ASCII] inflateInit_
+[ASCII] inflateReset
+[ASCII] invalid chunk type
+[ASCII] invalid keyword character 0x%02X
+[ASCII] k0p0t0x0|0
+[ASCII] k9l$
+[ASCII] keyword length must be 1 - 79 characters
+[ASCII] l$ @
+[ASCII] l$$1
+[ASCII] l$$9l$,
+[ASCII] l$(@f
+[ASCII] l$,9
+[ASCII] l$,t
+[ASCII] l$,t.
+[ASCII] l$0F
+[ASCII] l$0t
+[ASCII] l$0} 
+[ASCII] l$8} 
+[ASCII] l$@9l$H
+[ASCII] l$@} 
+[ASCII] l$DE
+[ASCII] l$H1
+[ASCII] l$HuLzJ
+[ASCII] l$H}!
+[ASCII] l$P1
+[ASCII] l$P}!
+[ASCII] l$T9T$X
+[ASCII] l$X1
+[ASCII] l$X}!
+[ASCII] l$hB
+[ASCII] l$x1
+[ASCII] l$|9
+[ASCII] l[^_]
+[ASCII] ldexp
+[ASCII] leading spaces removed from keyword
+[ASCII] libpng13.dll
+[ASCII] longjmp
+[ASCII] malformed height string in sCAL chunk
+[ASCII] malformed sPLT chunk
+[ASCII] malformed width string in sCAL chunk
+[ASCII] malloc
+[ASCII] memcpy
+[ASCII] memset
+[ASCII] miXg
+[ASCII] msvcrt.dll
+[ASCII] ndXg
+[ASCII] o.Yg
+[ASCII] oFFs
+[ASCII] ooooooooo
+[ASCII] oooooppppppppp
+[ASCII] oooop
+[ASCII] ooooppppp
+[ASCII] oooopppppooooooooo
+[ASCII] oopoooooo
+[ASCII] oppooppppppppp
+[ASCII] pCAL
+[ASCII] pHYs
+[ASCII] png_IDAT
+[ASCII] png_IEND
+[ASCII] png_IHDR
+[ASCII] png_PLTE
+[ASCII] png_access_version_number
+[ASCII] png_bKGD
+[ASCII] png_build_gamma_table
+[ASCII] png_build_grayscale_palette
+[ASCII] png_cHRM
+[ASCII] png_calculate_crc
+[ASCII] png_check_chunk_name
+[ASCII] png_check_keyword
+[ASCII] png_check_sig
+[ASCII] png_chunk_error
+[ASCII] png_chunk_warning
+[ASCII] png_combine_row
+[ASCII] png_convert_from_struct_tm
+[ASCII] png_convert_from_time_t
+[ASCII] png_convert_to_rfc1123
+[ASCII] png_crc_error
+[ASCII] png_crc_finish
+[ASCII] png_crc_read
+[ASCII] png_create_info_struct
+[ASCII] png_create_read_struct
+[ASCII] png_create_read_struct_2
+[ASCII] png_create_struct
+[ASCII] png_create_struct_2
+[ASCII] png_create_write_struct
+[ASCII] png_create_write_struct_2
+[ASCII] png_data_freer
+[ASCII] png_decompress_chunk
+[ASCII] png_default_flush
+[ASCII] png_default_read_data
+[ASCII] png_default_write_data
+[ASCII] png_destroy_info_struct
+[ASCII] png_destroy_read_struct
+[ASCII] png_destroy_struct
+[ASCII] png_destroy_struct_2
+[ASCII] png_destroy_write_struct
+[ASCII] png_do_background
+[ASCII] png_do_bgr
+[ASCII] png_do_chop
+[ASCII] png_do_dither
+[ASCII] png_do_dither returned rowbytes=0
+[ASCII] png_do_expand
+[ASCII] png_do_expand_palette
+[ASCII] png_do_gamma
+[ASCII] png_do_gray_to_rgb
+[ASCII] png_do_invert
+[ASCII] png_do_pack
+[ASCII] png_do_packswap
+[ASCII] png_do_read_filler
+[ASCII] png_do_read_interlace
+[ASCII] png_do_read_intrapixel
+[ASCII] png_do_read_invert_alpha
+[ASCII] png_do_read_swap_alpha
+[ASCII] png_do_read_transformations
+[ASCII] png_do_rgb_to_gray
+[ASCII] png_do_rgb_to_gray found nongray pixel
+[ASCII] png_do_shift
+[ASCII] png_do_strip_filler
+[ASCII] png_do_swap
+[ASCII] png_do_unpack
+[ASCII] png_do_unshift
+[ASCII] png_do_write_interlace
+[ASCII] png_do_write_intrapixel
+[ASCII] png_do_write_invert_alpha
+[ASCII] png_do_write_swap_alpha
+[ASCII] png_do_write_transformations
+[ASCII] png_error
+[ASCII] png_flush
+[ASCII] png_free
+[ASCII] png_free_data
+[ASCII] png_free_default
+[ASCII] png_gAMA
+[ASCII] png_get_IHDR
+[ASCII] png_get_PLTE
+[ASCII] png_get_asm_flagmask
+[ASCII] png_get_asm_flags
+[ASCII] png_get_bKGD
+[ASCII] png_get_bit_depth
+[ASCII] png_get_cHRM
+[ASCII] png_get_cHRM_fixed
+[ASCII] png_get_channels
+[ASCII] png_get_color_type
+[ASCII] png_get_compression_buffer_size
+[ASCII] png_get_compression_type
+[ASCII] png_get_copyright
+[ASCII] png_get_error_ptr
+[ASCII] png_get_filter_type
+[ASCII] png_get_gAMA
+[ASCII] png_get_gAMA_fixed
+[ASCII] png_get_hIST
+[ASCII] png_get_header_ver
+[ASCII] png_get_header_version
+[ASCII] png_get_iCCP
+[ASCII] png_get_image_height
+[ASCII] png_get_image_width
+[ASCII] png_get_int_32
+[ASCII] png_get_interlace_type
+[ASCII] png_get_io_ptr
+[ASCII] png_get_libpng_ver
+[ASCII] png_get_mem_ptr
+[ASCII] png_get_mmx_bitdepth_threshold
+[ASCII] png_get_mmx_flagmask
+[ASCII] png_get_mmx_rowbytes_threshold
+[ASCII] png_get_oFFs
+[ASCII] png_get_pCAL
+[ASCII] png_get_pHYs
+[ASCII] png_get_pixel_aspect_ratio
+[ASCII] png_get_pixels_per_meter
+[ASCII] png_get_progressive_ptr
+[ASCII] png_get_rgb_to_gray_status
+[ASCII] png_get_rowbytes
+[ASCII] png_get_rows
+[ASCII] png_get_sBIT
+[ASCII] png_get_sCAL
+[ASCII] png_get_sPLT
+[ASCII] png_get_sRGB
+[ASCII] png_get_signature
+[ASCII] png_get_tIME
+[ASCII] png_get_tRNS
+[ASCII] png_get_text
+[ASCII] png_get_uint_16
+[ASCII] png_get_uint_31
+[ASCII] png_get_uint_32
+[ASCII] png_get_unknown_chunks
+[ASCII] png_get_user_chunk_ptr
+[ASCII] png_get_user_height_max
+[ASCII] png_get_user_transform_ptr
+[ASCII] png_get_user_width_max
+[ASCII] png_get_valid
+[ASCII] png_get_x_offset_microns
+[ASCII] png_get_x_offset_pixels
+[ASCII] png_get_x_pixels_per_meter
+[ASCII] png_get_y_offset_microns
+[ASCII] png_get_y_offset_pixels
+[ASCII] png_get_y_pixels_per_meter
+[ASCII] png_hIST
+[ASCII] png_handle_IEND
+[ASCII] png_handle_IHDR
+[ASCII] png_handle_PLTE
+[ASCII] png_handle_as_unknown
+[ASCII] png_handle_bKGD
+[ASCII] png_handle_cHRM
+[ASCII] png_handle_gAMA
+[ASCII] png_handle_hIST
+[ASCII] png_handle_iCCP
+[ASCII] png_handle_oFFs
+[ASCII] png_handle_pCAL
+[ASCII] png_handle_pHYs
+[ASCII] png_handle_sBIT
+[ASCII] png_handle_sCAL
+[ASCII] png_handle_sPLT
+[ASCII] png_handle_sRGB
+[ASCII] png_handle_tEXt
+[ASCII] png_handle_tIME
+[ASCII] png_handle_tRNS
+[ASCII] png_handle_unknown
+[ASCII] png_handle_zTXt
+[ASCII] png_iCCP
+[ASCII] png_iTXt
+[ASCII] png_info_destroy
+[ASCII] png_info_init
+[ASCII] png_info_init_3
+[ASCII] png_init_io
+[ASCII] png_init_mmx_flags
+[ASCII] png_init_read_transformations
+[ASCII] png_libpng_ver
+[ASCII] png_malloc
+[ASCII] png_malloc_default
+[ASCII] png_malloc_warn
+[ASCII] png_memcpy_check
+[ASCII] png_memset_check
+[ASCII] png_mmx_support
+[ASCII] png_oFFs
+[ASCII] png_pCAL
+[ASCII] png_pHYs
+[ASCII] png_pass_dsp_mask
+[ASCII] png_pass_inc
+[ASCII] png_pass_mask
+[ASCII] png_pass_start
+[ASCII] png_pass_width
+[ASCII] png_pass_yinc
+[ASCII] png_pass_ystart
+[ASCII] png_permit_empty_plte
+[ASCII] png_permit_mng_features
+[ASCII] png_process_IDAT_data
+[ASCII] png_process_data
+[ASCII] png_process_some_data
+[ASCII] png_progressive_combine_row
+[ASCII] png_push_crc_finish
+[ASCII] png_push_crc_skip
+[ASCII] png_push_fill_buffer
+[ASCII] png_push_handle_tEXt
+[ASCII] png_push_handle_unknown
+[ASCII] png_push_handle_zTXt
+[ASCII] png_push_have_end
+[ASCII] png_push_have_info
+[ASCII] png_push_have_row
+[ASCII] png_push_process_row
+[ASCII] png_push_read_IDAT
+[ASCII] png_push_read_chunk
+[ASCII] png_push_read_sig
+[ASCII] png_push_read_tEXt
+[ASCII] png_push_read_zTXt
+[ASCII] png_push_restore_buffer
+[ASCII] png_push_save_buffer
+[ASCII] png_read_data
+[ASCII] png_read_destroy
+[ASCII] png_read_end
+[ASCII] png_read_filter_row
+[ASCII] png_read_finish_row
+[ASCII] png_read_image
+[ASCII] png_read_info
+[ASCII] png_read_init
+[ASCII] png_read_init_2
+[ASCII] png_read_init_3
+[ASCII] png_read_png
+[ASCII] png_read_push_finish_row
+[ASCII] png_read_row
+[ASCII] png_read_rows
+[ASCII] png_read_start_row
+[ASCII] png_read_transform_info
+[ASCII] png_read_update_info
+[ASCII] png_reset_crc
+[ASCII] png_reset_zstream
+[ASCII] png_sBIT
+[ASCII] png_sCAL
+[ASCII] png_sPLT
+[ASCII] png_sRGB
+[ASCII] png_save_int_32
+[ASCII] png_save_uint_16
+[ASCII] png_save_uint_32
+[ASCII] png_set_IHDR
+[ASCII] png_set_PLTE
+[ASCII] png_set_add_alpha
+[ASCII] png_set_asm_flags
+[ASCII] png_set_bKGD
+[ASCII] png_set_background
+[ASCII] png_set_bgr
+[ASCII] png_set_cHRM
+[ASCII] png_set_cHRM_fixed
+[ASCII] png_set_compression_buffer_size
+[ASCII] png_set_compression_level
+[ASCII] png_set_compression_mem_level
+[ASCII] png_set_compression_method
+[ASCII] png_set_compression_strategy
+[ASCII] png_set_compression_window_bits
+[ASCII] png_set_crc_action
+[ASCII] png_set_dither
+[ASCII] png_set_error_fn
+[ASCII] png_set_expand
+[ASCII] png_set_filler
+[ASCII] png_set_filter
+[ASCII] png_set_filter_heuristics
+[ASCII] png_set_flush
+[ASCII] png_set_gAMA
+[ASCII] png_set_gAMA_fixed
+[ASCII] png_set_gamma
+[ASCII] png_set_gray_1_2_4_to_8
+[ASCII] png_set_gray_to_rgb
+[ASCII] png_set_hIST
+[ASCII] png_set_iCCP
+[ASCII] png_set_interlace_handling
+[ASCII] png_set_invalid
+[ASCII] png_set_invert_alpha
+[ASCII] png_set_invert_mono
+[ASCII] png_set_keep_unknown_chunks
+[ASCII] png_set_mem_fn
+[ASCII] png_set_mmx_thresholds
+[ASCII] png_set_oFFs
+[ASCII] png_set_pCAL
+[ASCII] png_set_pHYs
+[ASCII] png_set_packing
+[ASCII] png_set_packswap
+[ASCII] png_set_palette_to_rgb
+[ASCII] png_set_progressive_read_fn
+[ASCII] png_set_read_fn
+[ASCII] png_set_read_status_fn
+[ASCII] png_set_read_user_chunk_fn
+[ASCII] png_set_read_user_transform_fn
+[ASCII] png_set_rgb_to_gray
+[ASCII] png_set_rgb_to_gray_fixed
+[ASCII] png_set_rows
+[ASCII] png_set_sBIT
+[ASCII] png_set_sCAL
+[ASCII] png_set_sPLT
+[ASCII] png_set_sRGB
+[ASCII] png_set_sRGB_gAMA_and_cHRM
+[ASCII] png_set_shift
+[ASCII] png_set_sig_bytes
+[ASCII] png_set_strip_16
+[ASCII] png_set_strip_alpha
+[ASCII] png_set_strip_error_numbers
+[ASCII] png_set_swap
+[ASCII] png_set_swap_alpha
+[ASCII] png_set_tIME
+[ASCII] png_set_tRNS
+[ASCII] png_set_tRNS_to_alpha
+[ASCII] png_set_text
+[ASCII] png_set_text_2
+[ASCII] png_set_unknown_chunk_location
+[ASCII] png_set_unknown_chunks
+[ASCII] png_set_user_limits
+[ASCII] png_set_user_transform_info
+[ASCII] png_set_write_fn
+[ASCII] png_set_write_status_fn
+[ASCII] png_set_write_user_transform_fn
+[ASCII] png_sig
+[ASCII] png_sig_cmp
+[ASCII] png_squelch_warnings
+[ASCII] png_start_read_image
+[ASCII] png_tEXt
+[ASCII] png_tIME
+[ASCII] png_tRNS
+[ASCII] png_warning
+[ASCII] png_write_IDAT
+[ASCII] png_write_IEND
+[ASCII] png_write_IHDR
+[ASCII] png_write_PLTE
+[ASCII] png_write_bKGD
+[ASCII] png_write_cHRM
+[ASCII] png_write_cHRM_fixed
+[ASCII] png_write_chunk
+[ASCII] png_write_chunk_data
+[ASCII] png_write_chunk_end
+[ASCII] png_write_chunk_start
+[ASCII] png_write_data
+[ASCII] png_write_destroy
+[ASCII] png_write_end
+[ASCII] png_write_filtered_row
+[ASCII] png_write_find_filter
+[ASCII] png_write_finish_row
+[ASCII] png_write_flush
+[ASCII] png_write_gAMA
+[ASCII] png_write_gAMA_fixed
+[ASCII] png_write_hIST
+[ASCII] png_write_iCCP
+[ASCII] png_write_image
+[ASCII] png_write_info
+[ASCII] png_write_info was never called before png_write_row.
+[ASCII] png_write_info_before_PLTE
+[ASCII] png_write_init
+[ASCII] png_write_init_2
+[ASCII] png_write_init_3
+[ASCII] png_write_oFFs
+[ASCII] png_write_pCAL
+[ASCII] png_write_pHYs
+[ASCII] png_write_png
+[ASCII] png_write_row
+[ASCII] png_write_rows
+[ASCII] png_write_sBIT
+[ASCII] png_write_sCAL
+[ASCII] png_write_sPLT
+[ASCII] png_write_sRGB
+[ASCII] png_write_sig
+[ASCII] png_write_start_row
+[ASCII] png_write_tEXt
+[ASCII] png_write_tIME
+[ASCII] png_write_tRNS
+[ASCII] png_write_zTXt
+[ASCII] png_zTXt
+[ASCII] png_zalloc
+[ASCII] png_zfree
+[ASCII] pooop
+[ASCII] ppooopp
+[ASCII] ppppp
+[ASCII] pppppoooo
+[ASCII] pppppooooppppp
+[ASCII] ppppppp
+[ASCII] ppppppppm
+[ASCII] ppppppppp
+[ASCII] pppppppppoopop
+[ASCII] ppppppppppppppooooppppp
+[ASCII] pppppppppppppppppp
+[ASCII] sBIT
+[ASCII] sCAL
+[ASCII] sPLT
+[ASCII] sPLT chunk has bad length
+[ASCII] sPLT chunk requires too much memory
+[ASCII] sPLT chunk too long
+[ASCII] sRGB
+[ASCII] same structure.  Resetting write_data_fn to NULL.
+[ASCII] sprintf
+[ASCII] strcpy
+[ASCII] strlen
+[ASCII] strncpy
+[ASCII] strtod
+[ASCII] t$ t
+[ASCII] t$ } 
+[ASCII] t$()
+[ASCII] t$(1
+[ASCII] t$(@f
+[ASCII] t$(tF
+[ASCII] t$,9
+[ASCII] t$,Kf
+[ASCII] t$89t$<
+[ASCII] t$89t$H
+[ASCII] t$8G
+[ASCII] t$H9
+[ASCII] t$H}!
+[ASCII] t$Lf
+[ASCII] t$X9t$\
+[ASCII] t$X9t$\r
+[ASCII] t$X9t$\s@
+[ASCII] t$\9|$4
+[ASCII] t$h1
+[ASCII] t$hB
+[ASCII] t?Ku
+[ASCII] tEXt
+[ASCII] tIME
+[ASCII] tRNS
+[ASCII] tRNS chunk not allowed with alpha channel
+[ASCII] tYg0tYg
+[ASCII] tYgPtYg
+[ASCII] tYgttYg
+[ASCII] t`:\$
+[ASCII] the same structure.  Resetting read_data_fn to NULL.
+[ASCII] tp:D$
+[ASCII] trailing spaces removed from keyword
+[ASCII] u3z1
+[ASCII] unknown critical chunk
+[ASCII] v|Xg
+[ASCII] w EC
+[ASCII] w)D$h
+[ASCII] w1HB
+[ASCII] w:HB
+[ASCII] w;CG
+[ASCII] wDHB
+[ASCII] wHCFE
+[ASCII] wgIJE
+[ASCII] wkIKF
+[ASCII] wpCFE
+[ASCII] wqJNG
+[ASCII] x$Xg
+[ASCII] xfXg
+[ASCII] zTXt
+[ASCII] zero length keyword
+[ASCII] zlib error
+[ASCII] zlib memory
+[ASCII] zlib memory error
+[ASCII] zlib version
+[ASCII] zlib version error
+[ASCII] zlib1.dll
+[ASCII] |$ t
+[ASCII] |$ t8
+[ASCII] |$$1
+[ASCII] |$$9D$
+[ASCII] |$$9L$
+[ASCII] |$$9\$
+[ASCII] |$$t
+[ASCII] |$(1
+[ASCII] |$(}#
+[ASCII] |$(}$
+[ASCII] |$,1
+[ASCII] |$2f
+[ASCII] |$@@
+[ASCII] |$Vf
+[ASCII] |$X9|$\r
+[ASCII] |$\9\$<
+[ASCII] |$` 
+[ASCII] |$d 
+[ASCII] |$d)
+[ASCII] |$h1
+[ASCII] |$hB
+[ASCII] |$p)
+[ASCII] |$xk
+[ASCII] |*Xg
+[ASCII] |RZg
+[ASCII] |[^_]
+[ASCII] }Zg+yZg
+[ASCII] }ZgLuZg
+[ASCII] ~ KJ
+[ASCII] ~"IJ
+[ASCII] ~9|$
+[UTF16]  !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+[UTF16]  2004 Glenn Randers-Pehrson
+[UTF16] , LibPng
+[UTF16] , libpng13
+[UTF16] 040904E4
+[UTF16] 1.2.8.1799
+[UTF16] 13:0:0
+[UTF16] 1s%P
+[UTF16] CompanyName
+[UTF16] FileDescription
+[UTF16] FileVersion
+[UTF16] GNU for Win32 <gnuwin32.sourceforge.net>
+[UTF16] InternalName
+[UTF16] Js2P
+[UTF16] LegalCopyright
+[UTF16] LegalTrademarks
+[UTF16] LibPng
+[UTF16] LibPng: PNG image compression library
+[UTF16] LibToolFileVersion
+[UTF16] License
+[UTF16] OriginalFilename
+[UTF16] ProductName
+[UTF16] ProductVersion
+[UTF16] SpecialBuild
+[UTF16] StringFileInfo
+[UTF16] Translation
+[UTF16] VS_VERSION_INFO
+[UTF16] VarFileInfo
+[UTF16] bsJP2
+[UTF16] http://www.libpng.org/pub/png
+[UTF16] libpng13
+[UTF16] libpng13.dll
+[UTF16] see contrib/License 
+[UTF16] ssPP

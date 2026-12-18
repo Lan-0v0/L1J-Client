@@ -1,0 +1,273 @@
+# RegLin.exe 字符串（读取前 8388608 字节）
+# 总计 270 条（ASCII + UTF-16LE，长度>=4）
+
+[ASCII]     
+[ASCII]  (8PX
+[ASCII] !This program cannot be run in DOS mode.
+[ASCII] "%s" "%%1"
+[ASCII] "%s" /f "%%1"
+[ASCII] "WWShp
+[ASCII] (null)
+[ASCII] - floating point not loaded
+[ASCII] - not enough space for _onexit/atexit table
+[ASCII] - not enough space for arguments
+[ASCII] - not enough space for environment
+[ASCII] - not enough space for lowio initialization
+[ASCII] - not enough space for stdio initialization
+[ASCII] - not enough space for thread data
+[ASCII] - pure virtual function call
+[ASCII] - unable to initialize heap
+[ASCII] - unable to open console device
+[ASCII] - unexpected heap error
+[ASCII] - unexpected multithread lock error
+[ASCII] .lin
+[ASCII] .lineage
+[ASCII] .rsrc
+[ASCII] .text
+[ASCII] /s %s
+[ASCII] 4SVW
+[ASCII] 700WP
+[ASCII] 8"u,
+[ASCII] 8"uD
+[ASCII] 8"uF@
+[ASCII] 8MZu
+[ASCII] 8csm
+[ASCII] 90tr
+[ASCII] 9} u
+[ASCII] <"u%
+[ASCII] <program name unknown>
+[ASCII] ?=t"U
+[ASCII] ?csm
+[ASCII] @.data
+[ASCII] @@f9
+[ASCII] @AA;
+[ASCII] ADVAPI32.dll
+[ASCII] AppDir
+[ASCII] Bin\MAGICEXT.INI
+[ASCII] CholSetupTmp
+[ASCII] CloseHandle
+[ASCII] Content Type
+[ASCII] CopyFileA
+[ASCII] D$,R
+[ASCII] D$PRPQ
+[ASCII] DOMAIN error
+[ASCII] DSUVWh
+[ASCII] DialogBoxParamA
+[ASCII] E WW
+[ASCII] EditFlags
+[ASCII] EndDialog
+[ASCII] ExeName
+[ASCII] ExecutePath
+[ASCII] ExitProcess
+[ASCII] F<"t
+[ASCII] FlushFileBuffers
+[ASCII] FreeEnvironmentStringsA
+[ASCII] FreeEnvironmentStringsW
+[ASCII] GIt%
+[ASCII] GetACP
+[ASCII] GetActiveWindow
+[ASCII] GetCPInfo
+[ASCII] GetCommandLineA
+[ASCII] GetCurrentDirectoryA
+[ASCII] GetCurrentProcess
+[ASCII] GetDriveTypeA
+[ASCII] GetEnvironmentStrings
+[ASCII] GetEnvironmentStringsW
+[ASCII] GetEnvironmentVariableA
+[ASCII] GetFileAttributesA
+[ASCII] GetFileType
+[ASCII] GetFullPathNameA
+[ASCII] GetLastActivePopup
+[ASCII] GetLastError
+[ASCII] GetModuleFileNameA
+[ASCII] GetModuleHandleA
+[ASCII] GetOEMCP
+[ASCII] GetProcAddress
+[ASCII] GetProfileStringA
+[ASCII] GetShortPathNameA
+[ASCII] GetStartupInfoA
+[ASCII] GetStdHandle
+[ASCII] GetStringTypeA
+[ASCII] GetStringTypeW
+[ASCII] GetSystemDirectoryA
+[ASCII] GetVersion
+[ASCII] GetVersionExA
+[ASCII] HHtYHHtF
+[ASCII] HHtpHHtl
+[ASCII] HeapAlloc
+[ASCII] HeapCreate
+[ASCII] HeapDestroy
+[ASCII] HeapFree
+[ASCII] HeapReAlloc
+[ASCII] IsBadCodePtr
+[ASCII] IsBadReadPtr
+[ASCII] IsBadWritePtr
+[ASCII] KERNEL32.dll
+[ASCII] KRich
+[ASCII] L$ P
+[ASCII] L$ PQ
+[ASCII] L$(P
+[ASCII] LCMapStringA
+[ASCII] LCMapStringW
+[ASCII] Lineage
+[ASCII] Lineage.exe
+[ASCII] LoadLibraryA
+[ASCII] MessageBoxA
+[ASCII] Microsoft Visual C++ Runtime Library
+[ASCII] MultiByteToWideChar
+[ASCII] PSSW
+[ASCII] PVhp
+[ASCII] Path
+[ASCII] Program: 
+[ASCII] QQS3
+[ASCII] QQSV
+[ASCII] QQSVW
+[ASCII] QQSVWd
+[ASCII] QSVW
+[ASCII] R6002
+[ASCII] R6008
+[ASCII] R6009
+[ASCII] R6016
+[ASCII] R6017
+[ASCII] R6018
+[ASCII] R6019
+[ASCII] R6024
+[ASCII] R6025
+[ASCII] R6026
+[ASCII] R6027
+[ASCII] R6028
+[ASCII] RPWV
+[ASCII] RegCloseKey
+[ASCII] RegCreateKeyExA
+[ASCII] RegQueryInfoKeyA
+[ASCII] RegSetValueExA
+[ASCII] Registery 
+[ASCII] Release
+[ASCII] RtlUnwind
+[ASCII] Runtime Error!
+[ASCII] SHELL32.dll
+[ASCII] SING error
+[ASCII] SOFTWARE\ExciteGame\LINEA
+[ASCII] SOFTWARE\HITEL\H2K\Extern\LINEAGE
+[ASCII] SOFTWARE\Mihosoft\Lineage for Mihosoft cj.serviceset 2.0
+[ASCII] SOFTWARE\SK Telecom\NETSGO\Executable
+[ASCII] SS@SSPVSS
+[ASCII] SUVW
+[ASCII] SUVWu
+[ASCII] SUWP
+[ASCII] SVW3
+[ASCII] SVWU
+[ASCII] SVWUj
+[ASCII] SendDlgItemMessageA
+[ASCII] SetFilePointer
+[ASCII] SetHandleCount
+[ASCII] SetStdHandle
+[ASCII] SetUnhandledExceptionFilter
+[ASCII] ShellExecuteA
+[ASCII] Software\NC Soft\Lineage
+[ASCII] Software\Unitel\Application
+[ASCII] T$ Q
+[ASCII] T$$j
+[ASCII] TLOSS error
+[ASCII] TerminateProcess
+[ASCII] USER32.dll
+[ASCII] UnhandledExceptionFilter
+[ASCII] VC20XC00U
+[ASCII] VSh 
+[ASCII] VWss
+[ASCII] VWt!
+[ASCII] VWuBhd
+[ASCII] VirtualAlloc
+[ASCII] VirtualFree
+[ASCII] Vt6P
+[ASCII] WideCharToMultiByte
+[ASCII] Wj@Y3
+[ASCII] WriteFile
+[ASCII] WritePrivateProfileStringA
+[ASCII] WriteProfileStringA
+[ASCII] XSVW
+[ASCII] X_^[]
+[ASCII] X_^]
+[ASCII] YYPW
+[ASCII] YY_^[
+[ASCII] YYh0
+[ASCII] Yt0@
+[ASCII] Yt4^
+[ASCII] Yu!j
+[ASCII] [Sht
+[ASCII] [_^]
+[ASCII] \dll
+[ASCII] ]_^[
+[ASCII] ^Vht
+[ASCII] ^[_3
+[ASCII] ^_[3
+[ASCII] _9=4
+[ASCII] _WPS
+[ASCII] _][u5
+[ASCII] _^[]
+[ASCII] _^][
+[ASCII] _^][YY
+[ASCII] __GLOBAL_HEAP_SELECTED
+[ASCII] __MSVCRT_HEAP_SELECT
+[ASCII] `.rdata
+[ASCII] `h````
+[ASCII] abnormal program termination
+[ASCII] application/lineage
+[ASCII] h4W@
+[ASCII] h8y@
+[ASCII] h@F@
+[ASCII] h[y@
+[ASCII] hxy@
+[ASCII] j #M
+[ASCII] j?^;
+[ASCII] lineage
+[ASCII] lineage.exe
+[ASCII] lineagefile
+[ASCII] lineagefile\Shell
+[ASCII] lineagefile\Shell\open
+[ASCII] lineagefile\Shell\open\command
+[ASCII] linfile
+[ASCII] linfile\Shell
+[ASCII] linfile\Shell\open
+[ASCII] linfile\Shell\open\command
+[ASCII] msvbvm60.dll
+[ASCII] open
+[ASCII] pD#U
+[ASCII] path
+[ASCII] ppxxxx
+[ASCII] regsvr32.exe
+[ASCII] runtime error 
+[ASCII] sN;E
+[ASCII] sO;>|C;~
+[ASCII] t#SSUP
+[ASCII] t$$VSS
+[ASCII] t&:a
+[ASCII] t.;t$$t(
+[ASCII] t/Ku
+[ASCII] t3x<
+[ASCII] t7SW
+[ASCII] t9UW
+[ASCII] t>j,P
+[ASCII] t@9}
+[ASCII] tEVU
+[ASCII] tMWWS
+[ASCII] tPhH
+[ASCII] thidchk.dll
+[ASCII] tzVS
+[ASCII] u SW
+[ASCII] u Vj
+[ASCII] u!;E
+[ASCII] u%C@
+[ASCII] u,9E
+[ASCII] u,9x
+[ASCII] u?Vj
+[ASCII] uFWWj
+[ASCII] uV9~
+[ASCII] uY;]
+[ASCII] uiSj
+[ASCII] user32.dll
+[ASCII] vb6ko.dll
+[ASCII] ~&WP
+[UTF16]          (((((                  H
+[UTF16]  1.0
+[UTF16] (null)

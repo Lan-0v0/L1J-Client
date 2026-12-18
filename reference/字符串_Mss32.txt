@@ -1,0 +1,3818 @@
+# Mss32.dll 字符串（读取前 8388608 字节）
+# 总计 3815 条（ASCII + UTF-16LE，长度>=4）
+
+[ASCII]     
+[ASCII]         
+[ASCII]                
+[ASCII]               *** ILLEGAL LOOP COUNT: %d ***
+[ASCII]               Attenuation 
+[ASCII]               Channel placement %d
+[ASCII]               Fine tune %d cents
+[ASCII]               Length %d (%d bytes)
+[ASCII]               Option(s): %X
+[ASCII]               Phase group %d
+[ASCII]               Pool table index %d
+[ASCII]               Roland MT-32 / LAPC-1 Programmer's Reference Guide
+[ASCII]               Start %d (Offset %d)
+[ASCII]            (Hex dump not displayed.)
+[ASCII]         WAVE: %d bytes, %d Hz %d-bit %s
+[ASCII]        WLOOP: Type %d (%s)
+[ASCII]        WSMPL: Unity note %d
+[ASCII]     # of tracks: %u
+[ASCII]     %s
+[ASCII]     *** ILLEGAL SCALAR *** S=%Xh C=%Xh D=%Xh T=%Xh
+[ASCII]     CID ??: %s %s %s %s = %X
+[ASCII]     DTime %.4lu: 
+[ASCII]     MIDI division: %u delta-time ticks per quarter-note
+[ASCII]     MIDI file format: %u
+[ASCII]     SMPTE division: %u frames per second, %u ticks per frame
+[ASCII]     WAVELINK: Option(s): %X 
+[ASCII]    %s
+[ASCII]   Key region %d - %d, key group %d, option(s) %X
+[ASCII]  !"#$%H&HHHHHHHHHH'()*HHHHHHH+,-./012345HHHHHHHH6789:;<=>?@ABCDEFG
+[ASCII]  "$&
+[ASCII]  %.2X %.2X %.2X (%.3u %.3u %.3u)
+[ASCII]  '%c'
+[ASCII]  (8PX
+[ASCII]  (No compression)
+[ASCII]  (No truncation)
+[ASCII]  (Not self-exclusive)
+[ASCII]  = %u
+[ASCII]  @X94< 
+[ASCII]  Pj@
+[ASCII]  Samples
+[ASCII]  _^[Y
+[ASCII]  t6S
+[ASCII] !           
+[ASCII] !#%'
+[ASCII] !0.0;0I0
+[ASCII] !1+131F1S1\1m1
+[ASCII] !98t
+[ASCII] !9D$
+[ASCII] !9\$
+[ASCII] !9^@u
+[ASCII] !9l$
+[ASCII] !9v?
+[ASCII] !9|$
+[ASCII] !;5X@
+[ASCII] !;D$
+[ASCII] !<a|
+[ASCII] !@Nu
+[ASCII] !AuthenticAMD
+[ASCII] !BRhxZ
+[ASCII] !CorExitProcess
+[ASCII] !GetProcessWindowStation
+[ASCII] !PQh
+[ASCII] !PSUWVh
+[ASCII] !PVPWW
+[ASCII] !PVVWV
+[ASCII] !PVh
+[ASCII] !PWU
+[ASCII] !Ph08
+[ASCII] !Ph4>
+[ASCII] !Ph4U
+[ASCII] !Ph4V
+[ASCII] !PhDY
+[ASCII] !PhHL
+[ASCII] !PhHT
+[ASCII] !PhPS
+[ASCII] !Ph`B
+[ASCII] !Ph`Y
+[ASCII] !PhdN
+[ASCII] !PhpQ
+[ASCII] !PhxS
+[ASCII] !Pu%
+[ASCII] !Q@h
+[ASCII] !QRP
+[ASCII] !QRPW
+[ASCII] !QRSP
+[ASCII] !QRVh
+[ASCII] !QRh
+[ASCII] !QRhH
+[ASCII] !Qh$
+[ASCII] !Qh4>
+[ASCII] !QhLC
+[ASCII] !Qh\D
+[ASCII] !QhxZ
+[ASCII] !RPQ
+[ASCII] !Rh$D
+[ASCII] !Rh@B
+[ASCII] !SSS
+[ASCII] !SSS+
+[ASCII] !SUV3
+[ASCII] !SUVPh<
+[ASCII] !SUVW
+[ASCII] !SUVh
+[ASCII] !SUWh 
+[ASCII] !SUWh<
+[ASCII] !SVW
+[ASCII] !SVWh
+[ASCII] !SVWse
+[ASCII] !SVh
+[ASCII] !SVh(
+[ASCII] !SVhl
+[ASCII] !SWVh
+[ASCII] !SWVh$
+[ASCII] !SWh
+[ASCII] !SWh$
+[ASCII] !SWh<
+[ASCII] !SWh@
+[ASCII] !SWhD
+[ASCII] !SWhH
+[ASCII] !SWhL
+[ASCII] !SWh`
+[ASCII] !SWhl
+[ASCII] !SWhp
+[ASCII] !SWh|
+[ASCII] !Sh@ 
+[ASCII] !ShP
+[ASCII] !Shd 
+[ASCII] !Shl
+[ASCII] !This program cannot be run in DOS mode.
+[ASCII] !UPSWVh
+[ASCII] !UPSh`
+[ASCII] !UPVh
+[ASCII] !UPWh
+[ASCII] !UQRh@
+[ASCII] !USVh
+[ASCII] !USWVh
+[ASCII] !USWVhH
+[ASCII] !USWh
+[ASCII] !USWh 
+[ASCII] !USh
+[ASCII] !UVPShT
+[ASCII] !UWSh
+[ASCII] !VPWQRj
+[ASCII] !VSUWPhP
+[ASCII] !VSUh
+[ASCII] !VSWUPh
+[ASCII] !VSWh
+[ASCII] !VSWh4
+[ASCII] !VSh
+[ASCII] !VSh$
+[ASCII] !VVVVj
+[ASCII] !VWSUPQh
+[ASCII] !VWSUPhT
+[ASCII] !VWSUhT
+[ASCII] !VWSh
+[ASCII] !VWSh,
+[ASCII] !VWSh4
+[ASCII] !VWShD
+[ASCII] !VWSh\
+[ASCII] !VWShh
+[ASCII] !VWh
+[ASCII] !VWhT
+[ASCII] !VWsR
+[ASCII] !VWsU
+[ASCII] !VWsr
+[ASCII] !VWt
+[ASCII] !VWu
+[ASCII] !VWumh
+[ASCII] !Vh 
+[ASCII] !Vh$
+[ASCII] !Vh0
+[ASCII] !Vh@
+[ASCII] !Vh@ 
+[ASCII] !VhD
+[ASCII] !VhDO
+[ASCII] !VhH
+[ASCII] !VhL
+[ASCII] !VhP
+[ASCII] !VhX
+[ASCII] !Vh`
+[ASCII] !Vhd 
+[ASCII] !Vhh
+[ASCII] !Vhl
+[ASCII] !Vhp
+[ASCII] !Vh|
+[ASCII] !Vsf
+[ASCII] !WSU
+[ASCII] !WSUPQh
+[ASCII] !WSUPh
+[ASCII] !WSUPhD
+[ASCII] !WSUVh
+[ASCII] !WSUVh,
+[ASCII] !WSUVhx
+[ASCII] !WSUh
+[ASCII] !WSUh,
+[ASCII] !WSUh0
+[ASCII] !WSUh@
+[ASCII] !WSUhX
+[ASCII] !WSUht
+[ASCII] !WSVh
+[ASCII] !WSVh8
+[ASCII] !WSh
+[ASCII] !WSh$
+[ASCII] !WSh\
+[ASCII] !WShx
+[ASCII] !WUSPhh
+[ASCII] !WUSh
+[ASCII] !WUVh0
+[ASCII] !WUh
+[ASCII] !WVSh
+[ASCII] !WVShX
+[ASCII] !WVh
+[ASCII] !WVh@
+[ASCII] !WVhT
+[ASCII] !WVht
+[ASCII] !Wh 
+[ASCII] !Wh$
+[ASCII] !Wh,
+[ASCII] !Wh0
+[ASCII] !Wh<
+[ASCII] !Wh@
+[ASCII] !WhH
+[ASCII] !WhH]
+[ASCII] !WhL
+[ASCII] !WhT
+[ASCII] !Wh`
+[ASCII] !Whp
+[ASCII] !Whx
+[ASCII] ![_3
+[ASCII] ![_^
+[ASCII] ![_^3
+[ASCII] ![t6
+[ASCII] !^[]
+[ASCII] !^[_]Y
+[ASCII] !^]3
+[ASCII] !^][
+[ASCII] !^][t
+[ASCII] !^]_
+[ASCII] !_[^3
+[ASCII] !_]Y
+[ASCII] !_][^
+[ASCII] !_^3
+[ASCII] !_^[
+[ASCII] !_^[Y
+[ASCII] !_^]
+[ASCII] !_^][
+[ASCII] !f9-$
+[ASCII] !f9=$
+[ASCII] !h g
+[ASCII] !h$C
+[ASCII] !h$T
+[ASCII] !h(S
+[ASCII] !h(\
+[ASCII] !h(v
+[ASCII] !h08
+[ASCII] !h0F
+[ASCII] !h0N
+[ASCII] !h0W
+[ASCII] !h4X
+[ASCII] !h@ 
+[ASCII] !h@-
+[ASCII] !h@B
+[ASCII] !h@D
+[ASCII] !hD>
+[ASCII] !hD\
+[ASCII] !hH~
+[ASCII] !hLQ
+[ASCII] !hPE
+[ASCII] !hPX
+[ASCII] !hXN
+[ASCII] !hXW
+[ASCII] !h`Z
+[ASCII] !hlN
+[ASCII] !hlP
+[ASCII] !hlR
+[ASCII] !hlX
+[ASCII] !hl\
+[ASCII] !hxN
+[ASCII] !hxr
+[ASCII] !h|O
+[ASCII] !j2SS
+[ASCII] !runtime error 
+[ASCII] !s!3
+[ASCII] !s#3
+[ASCII] !s$3
+[ASCII] !s$F;5X@
+[ASCII] !s%3
+[ASCII] !s&3
+[ASCII] !s*3
+[ASCII] !s,3
+[ASCII] !s-3
+[ASCII] !s.3
+[ASCII] !s/3
+[ASCII] !s03
+[ASCII] !s13
+[ASCII] !s23
+[ASCII] !s53
+[ASCII] !s83
+[ASCII] !s93
+[ASCII] !s:3
+[ASCII] !s;3
+[ASCII] !s<3
+[ASCII] !s=3
+[ASCII] !sB3
+[ASCII] !sJ3
+[ASCII] !sK3
+[ASCII] !sT3
+[ASCII] !sW3
+[ASCII] !sY3
+[ASCII] !sZ3
+[ASCII] !sd3
+[ASCII] !se3
+[ASCII] !sf3
+[ASCII] !sg3
+[ASCII] !t%9
+[ASCII] !t%9-
+[ASCII] !t%9=
+[ASCII] !t&f
+[ASCII] !t)9
+[ASCII] !t)9-
+[ASCII] !t*9
+[ASCII] !t,j
+[ASCII] !t59-
+[ASCII] !t8f
+[ASCII] !t|h
+[ASCII] !u&f;
+[ASCII] !u*f
+[ASCII] !u2V
+[ASCII] !u8SS3
+[ASCII] !uC3
+[ASCII] !uPB
+[ASCII] !uWh
+[ASCII] !u^3
+[ASCII] !wHVSU
+[ASCII] !y##
+[ASCII] !|(;
+[ASCII] !|);5X@
+[ASCII] !|.4
+[ASCII] !|>;5X@
+[ASCII] !|?;5X@
+[ASCII] !~EV
+[ASCII] "$&(
+[ASCII] "$&(    #%')    #%')!!!!$&(*!!!!$&(*""""%')+""""%')+####&(*,####&(*,$$$$')+-$$$$')+-%%%%(*,.%%%%(*,.&&&&)+-/&&&&)+-/''''*,.0''''*,.0((((+-/1((((+-/1)))),.02)))),.02****-/13****-/13++++.024++++.024,,,,/135,,,,/135----0246----0246....1357....1357////2468////246800003579000035791111468:1111468:2222579;2222579;333368:<333368:<444479;=444479;=55558:<>55558:<>66669;=?66669;=?7777:<>@7777:<>@8888;=?A8888;=?A9999<>@B9999<>@B::::=?AC::::=?AC;;;;>@BD;;;;>@BD<<<<?ACE<<<<?ACE====@BDF====@BDF>>>>ACEG>>>>ACEG????BDFH????BDFH@@@@CEGI@@@@CEGIAAAADFHJAAAADFHJBBBBEGIKBBBBEGIKCCCCFHJLCCCCFHJLDDDDGIKMDDDDGIKMEEEEHJLNEEEEHJLNFFFFIKMOFFFFIKMOGGGGJLNPGGGGJLNPHHHHKMOQHHHHKMOQIIIILNPRIIIILNPRJJJJMOQSJJJJMOQSKKKKNPRTKKKKNPRTLLLLOQSULLLLOQSUMMMMPRTVMMMMPRTVNNNNQSUWNNNNQSUWOOOORTVXOOOORTVXPPPPSUWXPPPPSUWXQQQQTVXXQQQQTVXXRRRRUWXXRRRRUWXXSSSSVXXXSSSSVXXXTTTTWXXXTTTTWXXXUUUUXXXXUUUUXXXXVVVVXXXXVVVVXXXXWWWWXXXXWWWWXXXXK
+[ASCII] "()}/
+[ASCII] "='c
+[ASCII] #D5p
+[ASCII] #w_j
+[ASCII] $;L$
+[ASCII] $O1=
+[ASCII] $QWP
+[ASCII] $RWP
+[ASCII] $SUVWP
+[ASCII] $SVW3
+[ASCII] $UVWj
+[ASCII] $Vh,
+[ASCII] $VhX
+[ASCII] $Vhl
+[ASCII] $Vh|
+[ASCII] $Wh(
+[ASCII] $Wh@
+[ASCII] $WhP
+[ASCII] $Whl
+[ASCII] $Whp
+[ASCII] $Wht
+[ASCII] $Whx
+[ASCII] $f95
+[ASCII] $uJ9\
+[ASCII] $x<e
+[ASCII] %.1f Hz
+[ASCII] %.1f cents
+[ASCII] %.1f dB
+[ASCII] %.1f ms
+[ASCII] %.1f%%
+[ASCII] %.2X 
+[ASCII] %3.1f%%
+[ASCII] %?\9
+[ASCII] %?uY
+[ASCII] %lu bytes of sequencer-specific meta-event data
+[ASCII] %s   %s
+[ASCII] %s   All parameters reset
+[ASCII] %s%s
+[ASCII] %s(Undocumented address -- cannot parse message)
+[ASCII] %sAddress $%.2X $%.2X $%.2X: %s
+[ASCII] %sChecksum = $%.2X
+[ASCII] %sCommand = $%.2X 
+[ASCII] %sDevice ID = $10
+[ASCII] %sManufacturer ID = $41
+[ASCII] %sModel ID = $16
+[ASCII] %sUnrecognized manufacturer/device code
+[ASCII] %sUnrecognized message format
+[ASCII] %s\%d.wav
+[ASCII] %s\%s.wav
+[ASCII] &131L1Y1*2:2J2Z2j2
+[ASCII] &?~YK|
+[ASCII] (%X)
+[ASCII] (+E 
+[ASCII] (2e3k3
+[ASCII] (Acknowledge: ACK)
+[ASCII] (Communications error: ERR)
+[ASCII] (Data set 1: DT1)
+[ASCII] (Data set: DAT)
+[ASCII] (End of data: EOD)
+[ASCII] (End of list)
+[ASCII] (Internal) (Offset $01)
+[ASCII] (Internal) (Offset $03)
+[ASCII] (Internal) (Offset $05)
+[ASCII] (Internal) (Offset $07)
+[ASCII] (Internal) (Offset $09)
+[ASCII] (Internal) (Offset $0B)
+[ASCII] (Internal) (Offset $0D)
+[ASCII] (Internal) (Offset $0F)
+[ASCII] (Memory file)
+[ASCII] (Partial #1) END LEVEL
+[ASCII] (Partial #1) P-ENV DEPTH
+[ASCII] (Partial #1) P-ENV LEVEL 0
+[ASCII] (Partial #1) P-ENV LEVEL 1
+[ASCII] (Partial #1) P-ENV LEVEL 2
+[ASCII] (Partial #1) P-ENV SUSTAIN LEVEL
+[ASCII] (Partial #1) P-ENV TIME 1
+[ASCII] (Partial #1) P-ENV TIME 2
+[ASCII] (Partial #1) P-ENV TIME 3
+[ASCII] (Partial #1) P-ENV TIME 4
+[ASCII] (Partial #1) P-ENV TIME KEYF
+[ASCII] (Partial #1) P-ENV VELO SENS
+[ASCII] (Partial #1) P-LFO DEPTH
+[ASCII] (Partial #1) P-LFO MOD SENS
+[ASCII] (Partial #1) P-LFO RATE
+[ASCII] (Partial #1) TVA BIAS LEVEL 1
+[ASCII] (Partial #1) TVA BIAS LEVEL 2
+[ASCII] (Partial #1) TVA BIAS POINT 1
+[ASCII] (Partial #1) TVA BIAS POINT 2
+[ASCII] (Partial #1) TVA ENV LEVEL 1
+[ASCII] (Partial #1) TVA ENV LEVEL 2
+[ASCII] (Partial #1) TVA ENV LEVEL 3
+[ASCII] (Partial #1) TVA ENV SUSTAIN LEVEL
+[ASCII] (Partial #1) TVA ENV TIME 1
+[ASCII] (Partial #1) TVA ENV TIME 2
+[ASCII] (Partial #1) TVA ENV TIME 3
+[ASCII] (Partial #1) TVA ENV TIME 4
+[ASCII] (Partial #1) TVA ENV TIME 5
+[ASCII] (Partial #1) TVA ENV TIME KEYF
+[ASCII] (Partial #1) TVA ENV TIME V_FOLLOW
+[ASCII] (Partial #1) TVA LEVEL
+[ASCII] (Partial #1) TVA VELO SENS
+[ASCII] (Partial #1) TVF BIAS LEVEL
+[ASCII] (Partial #1) TVF BIAS POINT/DIR
+[ASCII] (Partial #1) TVF CUTOFF FREQ
+[ASCII] (Partial #1) TVF ENV DEPTH
+[ASCII] (Partial #1) TVF ENV DEPTH KEYF
+[ASCII] (Partial #1) TVF ENV LEVEL 1
+[ASCII] (Partial #1) TVF ENV LEVEL 2
+[ASCII] (Partial #1) TVF ENV LEVEL 3
+[ASCII] (Partial #1) TVF ENV SUSTAIN LEVEL
+[ASCII] (Partial #1) TVF ENV TIME 1
+[ASCII] (Partial #1) TVF ENV TIME 2
+[ASCII] (Partial #1) TVF ENV TIME 3
+[ASCII] (Partial #1) TVF ENV TIME 4
+[ASCII] (Partial #1) TVF ENV TIME 5
+[ASCII] (Partial #1) TVF ENV TIME KEYF
+[ASCII] (Partial #1) TVF ENV VELO SENS
+[ASCII] (Partial #1) TVF KEYFOLLOW
+[ASCII] (Partial #1) TVF RESONANCE
+[ASCII] (Partial #1) WG PCM WAVE #
+[ASCII] (Partial #1) WG PITCH BENDER SW
+[ASCII] (Partial #1) WG PITCH COARSE
+[ASCII] (Partial #1) WG PITCH FINE
+[ASCII] (Partial #1) WG PITCH KEYFOLLOW
+[ASCII] (Partial #1) WG PULSE WIDTH
+[ASCII] (Partial #1) WG PW VELO SENS
+[ASCII] (Partial #1) WG WAVEFORM/PCM BANK
+[ASCII] (Partial #2) END LEVEL
+[ASCII] (Partial #2) P-ENV DEPTH
+[ASCII] (Partial #2) P-ENV LEVEL 0
+[ASCII] (Partial #2) P-ENV LEVEL 1
+[ASCII] (Partial #2) P-ENV LEVEL 2
+[ASCII] (Partial #2) P-ENV SUSTAIN LEVEL
+[ASCII] (Partial #2) P-ENV TIME 1
+[ASCII] (Partial #2) P-ENV TIME 2
+[ASCII] (Partial #2) P-ENV TIME 3
+[ASCII] (Partial #2) P-ENV TIME 4
+[ASCII] (Partial #2) P-ENV TIME KEYF
+[ASCII] (Partial #2) P-ENV VELO SENS
+[ASCII] (Partial #2) P-LFO DEPTH
+[ASCII] (Partial #2) P-LFO MOD SENS
+[ASCII] (Partial #2) P-LFO RATE
+[ASCII] (Partial #2) TVA BIAS LEVEL 1
+[ASCII] (Partial #2) TVA BIAS LEVEL 2
+[ASCII] (Partial #2) TVA BIAS POINT 1
+[ASCII] (Partial #2) TVA BIAS POINT 2
+[ASCII] (Partial #2) TVA ENV LEVEL 1
+[ASCII] (Partial #2) TVA ENV LEVEL 2
+[ASCII] (Partial #2) TVA ENV LEVEL 3
+[ASCII] (Partial #2) TVA ENV SUSTAIN LEVEL
+[ASCII] (Partial #2) TVA ENV TIME 1
+[ASCII] (Partial #2) TVA ENV TIME 2
+[ASCII] (Partial #2) TVA ENV TIME 3
+[ASCII] (Partial #2) TVA ENV TIME 4
+[ASCII] (Partial #2) TVA ENV TIME 5
+[ASCII] (Partial #2) TVA ENV TIME KEYF
+[ASCII] (Partial #2) TVA ENV TIME V_FOLLOW
+[ASCII] (Partial #2) TVA LEVEL
+[ASCII] (Partial #2) TVA VELO SENS
+[ASCII] (Partial #2) TVF BIAS LEVEL
+[ASCII] (Partial #2) TVF BIAS POINT/DIR
+[ASCII] (Partial #2) TVF CUTOFF FREQ
+[ASCII] (Partial #2) TVF ENV DEPTH
+[ASCII] (Partial #2) TVF ENV DEPTH KEYF
+[ASCII] (Partial #2) TVF ENV LEVEL 1
+[ASCII] (Partial #2) TVF ENV LEVEL 2
+[ASCII] (Partial #2) TVF ENV LEVEL 3
+[ASCII] (Partial #2) TVF ENV SUSTAIN LEVEL
+[ASCII] (Partial #2) TVF ENV TIME 1
+[ASCII] (Partial #2) TVF ENV TIME 2
+[ASCII] (Partial #2) TVF ENV TIME 3
+[ASCII] (Partial #2) TVF ENV TIME 4
+[ASCII] (Partial #2) TVF ENV TIME 5
+[ASCII] (Partial #2) TVF ENV TIME KEYF
+[ASCII] (Partial #2) TVF ENV VELO SENS
+[ASCII] (Partial #2) TVF KEYFOLLOW
+[ASCII] (Partial #2) TVF RESONANCE
+[ASCII] (Partial #2) WG PCM WAVE #
+[ASCII] (Partial #2) WG PITCH BENDER SW
+[ASCII] (Partial #2) WG PITCH COARSE
+[ASCII] (Partial #2) WG PITCH FINE
+[ASCII] (Partial #2) WG PITCH KEYFOLLOW
+[ASCII] (Partial #2) WG PULSE WIDTH
+[ASCII] (Partial #2) WG PW VELO SENS
+[ASCII] (Partial #2) WG WAVEFORM/PCM BANK
+[ASCII] (Partial #3) END LEVEL
+[ASCII] (Partial #3) P-ENV DEPTH
+[ASCII] (Partial #3) P-ENV LEVEL 0
+[ASCII] (Partial #3) P-ENV LEVEL 1
+[ASCII] (Partial #3) P-ENV LEVEL 2
+[ASCII] (Partial #3) P-ENV SUSTAIN LEVEL
+[ASCII] (Partial #3) P-ENV TIME 1
+[ASCII] (Partial #3) P-ENV TIME 2
+[ASCII] (Partial #3) P-ENV TIME 3
+[ASCII] (Partial #3) P-ENV TIME 4
+[ASCII] (Partial #3) P-ENV TIME KEYF
+[ASCII] (Partial #3) P-ENV VELO SENS
+[ASCII] (Partial #3) P-LFO DEPTH
+[ASCII] (Partial #3) P-LFO MOD SENS
+[ASCII] (Partial #3) P-LFO RATE
+[ASCII] (Partial #3) TVA BIAS LEVEL 1
+[ASCII] (Partial #3) TVA BIAS LEVEL 2
+[ASCII] (Partial #3) TVA BIAS POINT 1
+[ASCII] (Partial #3) TVA BIAS POINT 2
+[ASCII] (Partial #3) TVA ENV LEVEL 1
+[ASCII] (Partial #3) TVA ENV LEVEL 2
+[ASCII] (Partial #3) TVA ENV LEVEL 3
+[ASCII] (Partial #3) TVA ENV SUSTAIN LEVEL
+[ASCII] (Partial #3) TVA ENV TIME 1
+[ASCII] (Partial #3) TVA ENV TIME 2
+[ASCII] (Partial #3) TVA ENV TIME 3
+[ASCII] (Partial #3) TVA ENV TIME 4
+[ASCII] (Partial #3) TVA ENV TIME 5
+[ASCII] (Partial #3) TVA ENV TIME KEYF
+[ASCII] (Partial #3) TVA ENV TIME V_FOLLOW
+[ASCII] (Partial #3) TVA LEVEL
+[ASCII] (Partial #3) TVA VELO SENS
+[ASCII] (Partial #3) TVF BIAS LEVEL
+[ASCII] (Partial #3) TVF BIAS POINT/DIR
+[ASCII] (Partial #3) TVF CUTOFF FREQ
+[ASCII] (Partial #3) TVF ENV DEPTH
+[ASCII] (Partial #3) TVF ENV DEPTH KEYF
+[ASCII] (Partial #3) TVF ENV LEVEL 1
+[ASCII] (Partial #3) TVF ENV LEVEL 2
+[ASCII] (Partial #3) TVF ENV LEVEL 3
+[ASCII] (Partial #3) TVF ENV SUSTAIN LEVEL
+[ASCII] (Partial #3) TVF ENV TIME 1
+[ASCII] (Partial #3) TVF ENV TIME 2
+[ASCII] (Partial #3) TVF ENV TIME 3
+[ASCII] (Partial #3) TVF ENV TIME 4
+[ASCII] (Partial #3) TVF ENV TIME 5
+[ASCII] (Partial #3) TVF ENV TIME KEYF
+[ASCII] (Partial #3) TVF ENV VELO SENS
+[ASCII] (Partial #3) TVF KEYFOLLOW
+[ASCII] (Partial #3) TVF RESONANCE
+[ASCII] (Partial #3) WG PCM WAVE #
+[ASCII] (Partial #3) WG PITCH BENDER SW
+[ASCII] (Partial #3) WG PITCH COARSE
+[ASCII] (Partial #3) WG PITCH FINE
+[ASCII] (Partial #3) WG PITCH KEYFOLLOW
+[ASCII] (Partial #3) WG PULSE WIDTH
+[ASCII] (Partial #3) WG PW VELO SENS
+[ASCII] (Partial #3) WG WAVEFORM/PCM BANK
+[ASCII] (Partial #4) END LEVEL
+[ASCII] (Partial #4) P-ENV DEPTH
+[ASCII] (Partial #4) P-ENV LEVEL 0
+[ASCII] (Partial #4) P-ENV LEVEL 1
+[ASCII] (Partial #4) P-ENV LEVEL 2
+[ASCII] (Partial #4) P-ENV SUSTAIN LEVEL
+[ASCII] (Partial #4) P-ENV TIME 1
+[ASCII] (Partial #4) P-ENV TIME 2
+[ASCII] (Partial #4) P-ENV TIME 3
+[ASCII] (Partial #4) P-ENV TIME 4
+[ASCII] (Partial #4) P-ENV TIME KEYF
+[ASCII] (Partial #4) P-ENV VELO SENS
+[ASCII] (Partial #4) P-LFO DEPTH
+[ASCII] (Partial #4) P-LFO MOD SENS
+[ASCII] (Partial #4) P-LFO RATE
+[ASCII] (Partial #4) TVA BIAS LEVEL 1
+[ASCII] (Partial #4) TVA BIAS LEVEL 2
+[ASCII] (Partial #4) TVA BIAS POINT 1
+[ASCII] (Partial #4) TVA BIAS POINT 2
+[ASCII] (Partial #4) TVA ENV LEVEL 1
+[ASCII] (Partial #4) TVA ENV LEVEL 2
+[ASCII] (Partial #4) TVA ENV LEVEL 3
+[ASCII] (Partial #4) TVA ENV SUSTAIN LEVEL
+[ASCII] (Partial #4) TVA ENV TIME 1
+[ASCII] (Partial #4) TVA ENV TIME 2
+[ASCII] (Partial #4) TVA ENV TIME 3
+[ASCII] (Partial #4) TVA ENV TIME 4
+[ASCII] (Partial #4) TVA ENV TIME 5
+[ASCII] (Partial #4) TVA ENV TIME KEYF
+[ASCII] (Partial #4) TVA ENV TIME V_FOLLOW
+[ASCII] (Partial #4) TVA LEVEL
+[ASCII] (Partial #4) TVA VELO SENS
+[ASCII] (Partial #4) TVF BIAS LEVEL
+[ASCII] (Partial #4) TVF BIAS POINT/DIR
+[ASCII] (Partial #4) TVF CUTOFF FREQ
+[ASCII] (Partial #4) TVF ENV DEPTH
+[ASCII] (Partial #4) TVF ENV DEPTH KEYF
+[ASCII] (Partial #4) TVF ENV LEVEL 1
+[ASCII] (Partial #4) TVF ENV LEVEL 2
+[ASCII] (Partial #4) TVF ENV LEVEL 3
+[ASCII] (Partial #4) TVF ENV SUSTAIN LEVEL
+[ASCII] (Partial #4) TVF ENV TIME 1
+[ASCII] (Partial #4) TVF ENV TIME 2
+[ASCII] (Partial #4) TVF ENV TIME 3
+[ASCII] (Partial #4) TVF ENV TIME 4
+[ASCII] (Partial #4) TVF ENV TIME 5
+[ASCII] (Partial #4) TVF ENV TIME KEYF
+[ASCII] (Partial #4) TVF ENV VELO SENS
+[ASCII] (Partial #4) TVF KEYFOLLOW
+[ASCII] (Partial #4) TVF RESONANCE
+[ASCII] (Partial #4) WG PCM WAVE #
+[ASCII] (Partial #4) WG PITCH BENDER SW
+[ASCII] (Partial #4) WG PITCH COARSE
+[ASCII] (Partial #4) WG PITCH FINE
+[ASCII] (Partial #4) WG PITCH KEYFOLLOW
+[ASCII] (Partial #4) WG PULSE WIDTH
+[ASCII] (Partial #4) WG PW VELO SENS
+[ASCII] (Partial #4) WG WAVEFORM/PCM BANK
+[ASCII] (Phase master)
+[ASCII] (Rejection: RJC)
+[ASCII] (Request data 1: RQ1)
+[ASCII] (Request data: RQD)
+[ASCII] (Unknown or invalid command ID)
+[ASCII] (Unused -- timbre offset $F6)
+[ASCII] (Unused -- timbre offset $F7)
+[ASCII] (Unused -- timbre offset $F8)
+[ASCII] (Unused -- timbre offset $F9)
+[ASCII] (Unused -- timbre offset $FA)
+[ASCII] (Unused -- timbre offset $FB)
+[ASCII] (Unused -- timbre offset $FC)
+[ASCII] (Unused -- timbre offset $FD)
+[ASCII] (Unused -- timbre offset $FE)
+[ASCII] (Unused -- timbre offset $FF)
+[ASCII] (Want to send data: WSD)
+[ASCII] (null)
+[ASCII] )(q?
+[ASCII] )>X94<
+[ASCII] *** ILLEGAL ***
+[ASCII] *-;?LQ]cnu
+[ASCII] *.asi
+[ASCII] *.flt
+[ASCII] *.m3d
+[ASCII] *.mix
+[ASCII] +34?
+[ASCII] +5tq
+[ASCII] +D$H
+[ASCII] +D$T
+[ASCII] +L$(
+[ASCII] +NB=
+[ASCII] +tzHHtj
+[ASCII] , %d region(s)
+[ASCII] ,[1K6
+[ASCII] - This application cannot run using the active version of the Microsoft .NET Runtime
+[ASCII] - floating point not loaded
+[ASCII] - not enough space for _onexit/atexit table
+[ASCII] - not enough space for arguments
+[ASCII] - not enough space for environment
+[ASCII] - not enough space for lowio initialization
+[ASCII] - not enough space for stdio initialization
+[ASCII] - not enough space for thread data
+[ASCII] - pure virtual function call
+[ASCII] - unable to initialize heap
+[ASCII] - unable to open console device
+[ASCII] - unexpected heap error
+[ASCII] - unexpected multithread lock error
+[ASCII] -------------------------------------------------------------------------------
+[ASCII] -0Q0
+[ASCII] -64OS
+[ASCII] -8 ?
+[ASCII] .:3q
+[ASCII] .K="=
+[ASCII] .MP3
+[ASCII] .VOC
+[ASCII] .WAV
+[ASCII] .h ?
+[ASCII] .mp3
+[ASCII] .raw
+[ASCII] .rsrc
+[ASCII] .text
+[ASCII] /t(;
+[ASCII] 0 0(00080@0H0P0X0`0h0p0x0
+[ASCII] 0 0Z0c0
+[ASCII] 0!0.050H0O0j0r0{0
+[ASCII] 0!050C0L0W0k0w0
+[ASCII] 0!121@1E1Z1`152F2h2p2
+[ASCII] 0!1=1X2p2w2
+[ASCII] 0"11171>1c1i1q1y1
+[ASCII] 0#0*080A0K0[0f0
+[ASCII] 0#0*090C0K0]0c0q0z0
+[ASCII] 0#0*0C0M0U0g0o0
+[ASCII] 0#0-050G0O0f0r0|0
+[ASCII] 0#010:0E0[0g0q0|0
+[ASCII] 0#0>0F0Q0c0h0s0{0
+[ASCII] 0#1u1|1024282<2@2D2H2L2P2T2X2\2`2d2h2l2p2t2x2|2X3_3p4t4x4|4
+[ASCII] 0%0,020?0L0X0]0j0t0x0|0
+[ASCII] 0%030:0N0X0`0r0y0
+[ASCII] 0%1,1014181<1@1D1H1
+[ASCII] 0&0+0;0A0S0Y0^0f0k0{0
+[ASCII] 0&0,0B0J0l0s0
+[ASCII] 0'0,0>0M0R0`0e0q0
+[ASCII] 0'0;0G0Z0g0n0u0
+[ASCII] 0(0`0z0
+[ASCII] 0)0.0C0S0Y0f0m0x0
+[ASCII] 0)090I0_0x0
+[ASCII] 0)0=0C0\0i0p0w0
+[ASCII] 0+030|0
+[ASCII] 0+070B0X0c0j0q0
+[ASCII] 0+070C0O0V0]0s0z0
+[ASCII] 0-1]1
+[ASCII] 000k0
+[ASCII] 0060;0A0E0K0O0U0Y0_0c0h0}0B1
+[ASCII] 010<0B0G0M0Z0w0}0
+[ASCII] 010=0K0T0_0n0z0
+[ASCII] 010A0Y0n0
+[ASCII] 014181
+[ASCII] 021F1L1R1]1l1
+[ASCII] 030:0T0^0f0x0
+[ASCII] 060C0g0n0
+[ASCII] 091L1m1
+[ASCII] 0969<9B9H9N9T9Z9`9f9l9r9x9~9
+[ASCII] 0;0D0g0o0x0~0
+[ASCII] 0;0F0P0X0v0
+[ASCII] 0<=t
+[ASCII] 0C0S0Z0x0
+[ASCII] 0G2`2}2
+[ASCII] 0K1]1
+[ASCII] 0SU3
+[ASCII] 0f1p1
+[ASCII] 0h?[
+[ASCII] 0n0y0
+[ASCII] 0x%X
+[ASCII] 0| W
+[ASCII] 1 1(10181@1H1P1X1`1h1p1x1
+[ASCII] 1!1+131G1c1j1y1
+[ASCII] 1"1)171@1K1[1g1x1
+[ASCII] 1"1*1L1T1n1
+[ASCII] 1"2r2
+[ASCII] 1#1(1P1U1Z1f1k1p1{1
+[ASCII] 1#1*191C1K1]1c1q1z1
+[ASCII] 1#1-12181B1L1R1\1a1g1q1{1
+[ASCII] 1#1-151G1O1h1
+[ASCII] 1#1<1U1n1
+[ASCII] 1#IND
+[ASCII] 1#INF
+[ASCII] 1#QNAN
+[ASCII] 1#SNAN
+[ASCII] 1$1+121C1J1Y1c1k1}1
+[ASCII] 1$1/171=1C1T1d1i1s1
+[ASCII] 1$131:1I1S1[1m1s1
+[ASCII] 1$151;1L1
+[ASCII] 1%1,11191@1P1[1`1n1u1
+[ASCII] 1%10171<1
+[ASCII] 1%1:1B1K1Q1_1f1n1w1
+[ASCII] 1'1;1G1[1e1l1s1
+[ASCII] 1'3v3{3
+[ASCII] 1(121X1^1i1o1w1
+[ASCII] 1)131;1M1S1a1j1u1
+[ASCII] 1)131;1M1S1f1
+[ASCII] 1+161D1N1U1\1f1p1x1
+[ASCII] 1+1C1J1T1^1f1x1}1
+[ASCII] 1,141Y1m1
+[ASCII] 1-141B1J1T1p1
+[ASCII] 1-323S3h3
+[ASCII] 1.1O1c1j1
+[ASCII] 1.282E2L2o2
+[ASCII] 1/1P1^1e1l1
+[ASCII] 121R1r1
+[ASCII] 131:1I1S1[1q1
+[ASCII] 191>1S1Z1
+[ASCII] 191F1
+[ASCII] 1:2G2W2d2O3
+[ASCII] 1?1P1f1
+[ASCII] 1@B`e>X94<
+[ASCII] 1A1m1y1~1
+[ASCII] 1J5P5
+[ASCII] 1L4S4g4q4y4
+[ASCII] 1O2]2]3\4b4
+[ASCII] 1T2t2
+[ASCII] 1\2u2
+[ASCII] 1`2t2
+[ASCII] 1c5x5
+[ASCII] 1j1u1
+[ASCII] 1t9,
+[ASCII] 1w<=
+[ASCII] 1x25595=5A5E5I5M5Q5d5
+[ASCII] 2 !?
+[ASCII] 2 2(20282@2H2P2X2`2h2p2x2
+[ASCII] 2 2.262?2P2U2^2f2w2|2
+[ASCII] 2 2.2<2D2y2~2
+[ASCII] 2 232:2J2T2\2n2t2
+[ASCII] 2!222G2P2b2l2s2
+[ASCII] 2!232:2N2X2`2r2y2
+[ASCII] 2"232
+[ASCII] 2"2=2C2
+[ASCII] 2#2*242>2F2Z2s2z2
+[ASCII] 2#2+2=2C2a2h2w2
+[ASCII] 2#2K2W2
+[ASCII] 2$2.262H2M2[2e2o2~2
+[ASCII] 2$2F2c2k2x2
+[ASCII] 2%2*2/252J2Q2W2\2h2m2
+[ASCII] 2&2-242C2J2^2h2p2
+[ASCII] 2&2-2C2J2_2i2q2
+[ASCII] 2&2.2@2F2Y2h2
+[ASCII] 2'202;2K2W2a2
+[ASCII] 2'272D2f2q2x2
+[ASCII] 2)2C2J2Y2c2k2}2
+[ASCII] 2*202M2[2o2
+[ASCII] 2-232A2J2U2k2w2
+[ASCII] 2.2:2K2o2z2
+[ASCII] 2.4[4h445~5
+[ASCII] 212=2G2O2c2s2z2
+[ASCII] 213Z3
+[ASCII] 222B2V2f2
+[ASCII] 232=2E2W2_2m2v2
+[ASCII] 242?2U2\2n2{2
+[ASCII] 262m2
+[ASCII] 2=yX(=+
+[ASCII] 2L3P3\3`3|<
+[ASCII] 2W2a2
+[ASCII] 2\2u2z2
+[ASCII] 2a2r2
+[ASCII] 2c2j2q2
+[ASCII] 2ieO=
+[ASCII] 2q3x3
+[ASCII] 3 3(30383@3H3P3X3`3h3p3x3
+[ASCII] 3 3.363A3L3Q3\3d3t3{3
+[ASCII] 3 3.3;3a3x3
+[ASCII] 3!3*353K3W3b3q3|3
+[ASCII] 3!303;3L3V3]3d3n3x3
+[ASCII] 3!313
+[ASCII] 3!333:3O3Y3a3s3z3
+[ASCII] 3!353P3V3s3
+[ASCII] 3!3C3J3T3^3f3x3}3
+[ASCII] 3#3*393C3K3]3c3
+[ASCII] 3#3*3H3R3Z3q3{3
+[ASCII] 3#5)5:5C5R5Y5e5p5z5
+[ASCII] 3$3,30383
+[ASCII] 3$3.363H3P3^3g3q3
+[ASCII] 3&3,3A3I3O3Y3i3~3
+[ASCII] 3&3-3;3U3\3n3{3
+[ASCII] 3'3.3E3w3|3
+[ASCII] 3'3/3F3S3Z3n3x3
+[ASCII] 3'4O4h4
+[ASCII] 3(3/3=3W3_3q3
+[ASCII] 3(3H3S3Z3a3s3z3
+[ASCII] 3)313C3J3
+[ASCII] 3*343;3B3S3Z3i3s3{3
+[ASCII] 3*353C3J3V3]3~3
+[ASCII] 3*4[4
+[ASCII] 3+323A3J3V3t3
+[ASCII] 3,3D3U3e3
+[ASCII] 3,3}3!4+4M4
+[ASCII] 3-333N3X3b3j3~3
+[ASCII] 3-4;4S4e4k4
+[ASCII] 3.333B3I3z3
+[ASCII] 30363I3X3o3
+[ASCII] 303C3J3c3m3u3
+[ASCII] 303K3
+[ASCII] 32393I3T3
+[ASCII] 323R3r3
+[ASCII] 333:3I3S3[3m3s3
+[ASCII] 333@3O3Y3a3
+[ASCII] 37.=
+[ASCII] 3<L=
+[ASCII] 3B3w3
+[ASCII] 3Y3v3
+[ASCII] 3^4v4
+[ASCII] 3e4x4
+[ASCII] 3f3l3p3t3x3
+[ASCII] 3g4l4r4
+[ASCII] 4 4&494H4_4u4
+[ASCII] 4 4(40484@4H4P4X4`4h4p4x4
+[ASCII] 4!4)4/494I4^4d4w4}4
+[ASCII] 4!4*404@4E4O4V4^4d4l4r4y4
+[ASCII] 4!5;5s5
+[ASCII] 4"4,4;4F4_4i4p4w4
+[ASCII] 4"4;4P4
+[ASCII] 4#4*4?4I4Q4c4j4x4
+[ASCII] 4#4*4H4R4Z4u4
+[ASCII] 4$444O4q4
+[ASCII] 4$4K4U4\4c4s4z4
+[ASCII] 4%4+444A4F4[4a4
+[ASCII] 4%4;4B4T4b4p4x4
+[ASCII] 4%4G4N4c4j4w4
+[ASCII] 4%4L4|4
+[ASCII] 4&4.4@4H4[4b4{4
+[ASCII] 4&484@4N4W4a4p4{4
+[ASCII] 4';=
+[ASCII] 4)43494l4r4
+[ASCII] 4,4I4
+[ASCII] 4,4_4m4v4
+[ASCII] 4-434J4T4^4f4z4
+[ASCII] 4-444F4S4Z4g4n4v4
+[ASCII] 4/494@4G4Q4[4c4w4
+[ASCII] 4/494D4K4R4f4m4
+[ASCII] 404G4T4o4
+[ASCII] 40T1
+[ASCII] 424F4M4\4f4n4
+[ASCII] 434:4I4S4[4m4s4
+[ASCII] 434=4E4W4_4w4
+[ASCII] 454g4n4
+[ASCII] 474<4A4G4L4Z4b4h4n4
+[ASCII] 48tF
+[ASCII] 494c4
+[ASCII] 4@5G5
+[ASCII] 4F4M4c4h4w4|4
+[ASCII] 4I4S4]4e4y4
+[ASCII] 4Mx+
+[ASCII] 4P!?
+[ASCII] 4Q5X5
+[ASCII] 4Q5c5i5
+[ASCII] 4SUV
+[ASCII] 4Ux+
+[ASCII] 4V5[5w5
+[ASCII] 4]4g4
+[ASCII] 4d5r5
+[ASCII] 4g%6
+[ASCII] 4g4q4{4
+[ASCII] 4t5~5
+[ASCII] 5 5(50585@5H5P5X5`5h5p5x5
+[ASCII] 5!5)5<5B5V5]5m5v5~5
+[ASCII] 5!50575E5_5j5q5
+[ASCII] 5!5?5S5Z5i5s5{5
+[ASCII] 5!5K5S5Y5
+[ASCII] 5"5]5g5n5
+[ASCII] 5#5*5K5R5g5o5x5~5
+[ASCII] 5#515:5E5[5g5
+[ASCII] 5#5H5S5q5x5}5
+[ASCII] 5#6-646K6T6k6v6
+[ASCII] 5$5)51595K5
+[ASCII] 5%535<5B5H5S5
+[ASCII] 5%5?5u5
+[ASCII] 5%5F5X5
+[ASCII] 5'515@5K5[5e5l5s5}5
+[ASCII] 5'6b6l6y6
+[ASCII] 5(5.5D5M5z5
+[ASCII] 5(5.5I5O5i5n5s5
+[ASCII] 5(505B5I5W5`5k5{5
+[ASCII] 5(6E6Y6d6
+[ASCII] 5)5/5I5N5g5l5
+[ASCII] 5)535;5M5S5a5j5u5
+[ASCII] 5)5>5D5W5]5q5y5
+[ASCII] 5+5L5u5
+[ASCII] 5+656?6G6[6s6z6
+[ASCII] 5,51565;5B5I5\5a5f5u5
+[ASCII] 5.555T5v5
+[ASCII] 5.585@5R5Y5
+[ASCII] 5.585@5R5Y5n5z5
+[ASCII] 5.5c5q5
+[ASCII] 5/595@5G5Q5[5c5w5
+[ASCII] 5/595A5S5Z5h5q5{5
+[ASCII] 5/5@5Y5g5
+[ASCII] 50565I5y5
+[ASCII] 535:5S5]5e5w5
+[ASCII] 555C5t5z5
+[ASCII] 566>6
+[ASCII] 575R5
+[ASCII] 576>6H6R6Z6m6s6
+[ASCII] 585=5B5H5M5[5c5i5o5
+[ASCII] 585?5O5Z5_5
+[ASCII] 5>6I6W6d6n6w6
+[ASCII] 5?6F6
+[ASCII] 5A5H546
+[ASCII] 5L6P6T6X6\6`6d6h6l6f7m7
+[ASCII] 5N7W7d7p7
+[ASCII] 5R6b6l6
+[ASCII] 5h5{5
+[ASCII] 6 6$6(6,6
+[ASCII] 6 6&6+696A6G6M6g6l6q6w6|6
+[ASCII] 6 6(60686@6H6P6X6`6h6p6x6
+[ASCII] 6 6M7`7s7
+[ASCII] 6!6%60686<6G6O6S6_6e6j6r6v6
+[ASCII] 6!6*656K6W6c6n6u6|6
+[ASCII] 6!606;6N6X6_6f6p6z6
+[ASCII] 6!6C6J6R6[6q6x6
+[ASCII] 6!7+757=7Q7c7j7y7
+[ASCII] 6!7N7X7_7n7s7x7
+[ASCII] 6#6(606;6F6Q6\6g6r6}6
+[ASCII] 6#6)6L6Q6`6l6
+[ASCII] 6#636:6I6S6[6m6s6
+[ASCII] 6$6.666F6L6d6o6
+[ASCII] 6$6.6?6T6i6
+[ASCII] 6$6>6D6Z6`6l6q6
+[ASCII] 6$7:8X8a8h8s8
+[ASCII] 6%636:6N6X6`6r6y6
+[ASCII] 6'6,656<6
+[ASCII] 6'6.656@6E6M6a6k6v6}6
+[ASCII] 6'62696C6J6P6a6s6z6
+[ASCII] 6(616I6
+[ASCII] 6(`J
+[ASCII] 6)616C6J6X6a6k6{6
+[ASCII] 6)626K6
+[ASCII] 6)636;6K6Q6h6~6
+[ASCII] 6*626;6A6Q6Z6d6v6
+[ASCII] 6*6Y6^6
+[ASCII] 6-636A6J6U6k6w6
+[ASCII] 6.656E6Q6z6
+[ASCII] 6/696@6G6Q6[6c6w6
+[ASCII] 6/6E6U6d6n6v6
+[ASCII] 606?6O6k6t6
+[ASCII] 61686J6R6[6a6
+[ASCII] 62696]6j6v6
+[ASCII] 636=6E6W6_6z6
+[ASCII] 686?6S6Z6i6s6{6
+[ASCII] 686C6K6]6h6
+[ASCII] 6<6R6c6j6
+[ASCII] 6>6l6
+[ASCII] 6?6M6\6
+[ASCII] 6?7m7
+[ASCII] 6B8 9
+[ASCII] 6I6x6
+[ASCII] 6I7X7h7u7z7
+[ASCII] 6K{?
+[ASCII] 6PWS
+[ASCII] 6q6v6
+[ASCII] 7 7(70787@7H7P7X7`7h7x7|7
+[ASCII] 7 72797G7P7[7k7w7
+[ASCII] 7!7,767>7D7J7T7_7m7y7
+[ASCII] 7!707;7N7X7_7f7p7z7
+[ASCII] 7!727Z7`7t7
+[ASCII] 7!737:7H7Q7[7k7v7
+[ASCII] 7"7)717:7D7V7c7j7w7~7
+[ASCII] 7"7;7T7m7
+[ASCII] 7"7Q7o7
+[ASCII] 7#7*7D7N7V7m7v7
+[ASCII] 7#7+7;7C7d7
+[ASCII] 7#7+7=7C7h7o7~7
+[ASCII] 7#7+7=7C7j7}7
+[ASCII] 7#7.757<7S7Z7i7s7{7
+[ASCII] 7#7S7]7i7s7
+[ASCII] 7#7q8
+[ASCII] 7%777?7}7
+[ASCII] 7&7-787>7S7Z7d7n7v7
+[ASCII] 7&70777R7i7w7~7
+[ASCII] 7&7:7B7K7Q7b7i7q7z7
+[ASCII] 7(717;7K7V7k7
+[ASCII] 7(7>7]7
+[ASCII] 7)737;7Q7]7k7t7
+[ASCII] 7*7U7a7
+[ASCII] 7+7J7P7m7
+[ASCII] 7,7>7
+[ASCII] 7-777K7V7\7q7|7
+[ASCII] 7/797@7G7Q7[7c7w7
+[ASCII] 700WP
+[ASCII] 737:7I7S7[7m7s7
+[ASCII] 757<7N7\7d7
+[ASCII] 7=7R7o7t7
+[ASCII] 7>7K7c7i7u7
+[ASCII] 7@7`7
+[ASCII] 7B8K8f8{8
+[ASCII] 7K7P7c7~7
+[ASCII] 7P8f8
+[ASCII] 7^7f7u7}7
+[ASCII] 7i8u8
+[ASCII] 8 8&8=8
+[ASCII] 8 828;8F8L8T8|8
+[ASCII] 8!8+8
+[ASCII] 8!8/878i8}8
+[ASCII] 8!808;8K8U8\8c8m8w8
+[ASCII] 8!83888\8f8m8
+[ASCII] 8!838:8H8Q8[8k8v8
+[ASCII] 8!848
+[ASCII] 8!8Q8W8f8m8z8
+[ASCII] 8"8*8A8J8b8n8s8
+[ASCII] 8"u&
+[ASCII] 8#8)848H8\8d8o8
+[ASCII] 8#8*898C8K8]8c8z8
+[ASCII] 8#818:8E8[8g8q8z8
+[ASCII] 8#838:8F8P8X8l8
+[ASCII] 8#9S9
+[ASCII] 8&8;8B8a8
+[ASCII] 8'8/8?8c8j8~8
+[ASCII] 8'828V8b8
+[ASCII] 8'9.9L9R9
+[ASCII] 8)838;8O8c8j8y8
+[ASCII] 8*8C8J8Y8c8k8}8
+[ASCII] 8+8A8n8z8
+[ASCII] 8.848B8K8U8k8v8
+[ASCII] 8.888@8R8Y8t8~8
+[ASCII] 8/858A8F8T8Z8q8y8
+[ASCII] 808;8T8m8
+[ASCII] 80t.
+[ASCII] 82898I8i8r8{8
+[ASCII] 828=8O8e8z8
+[ASCII] 828C8U8\8
+[ASCII] 838:8S8]8e8w8
+[ASCII] 868=8L8V8^8p8v8
+[ASCII] 888=8B8L8d8i8p8
+[ASCII] 898d8
+[ASCII] 8>8a8n8
+[ASCII] 8>9N9l9~9
+[ASCII] 8E8b8
+[ASCII] 8E9N9
+[ASCII] 8HBzL
+[ASCII] 8K8f8s8z8
+[ASCII] 8b9l9
+[ASCII] 8colhu
+[ASCII] 8inshu.
+[ASCII] 8m8t8
+[ASCII] 8ptbl
+[ASCII] 8ptblt
+[ASCII] 8ptblt+
+[ASCII] 8ptbltw
+[ASCII] 8ptblu
+[ASCII] 8wlnku
+[ASCII] 8{9|:
+[ASCII] 9 9$9(9,9094989<9@9D9H9L9P9T9X9\9`9d9h9l9p9t9x9|9
+[ASCII] 9 9*939K9k:
+[ASCII] 9 9,9W9b9i9p9
+[ASCII] 9 9I9N9e9m9
+[ASCII] 9 :::@:E:R:\:c:
+[ASCII] 9 :D:U:h:v:~:
+[ASCII] 9!9-9G9j9
+[ASCII] 9!909<9L9Y9`9g9s9z9
+[ASCII] 9!93989C9K9d9i9n9t9y9
+[ASCII] 9!939:9H9Q9[9k9v9}9
+[ASCII] 9!9_9w9~9
+[ASCII] 9"9*919>9E9U9\9g9
+[ASCII] 9#9(949@9g9u9z9
+[ASCII] 9#9*999C9K9]9c9q9z9
+[ASCII] 9#9*9Y9`9i9s9
+[ASCII] 9#9+9=9C9]9
+[ASCII] 9#9,92989
+[ASCII] 9#919:9E9[9g9x9
+[ASCII] 9$9*9?9e9
+[ASCII] 9$9.959<9F9P9X9l9
+[ASCII] 9$9.969J9c9j9z9
+[ASCII] 9%9-9T9q9
+[ASCII] 9%979?9X9s9z9
+[ASCII] 9&9I9b9k9r9y9
+[ASCII] 9&9~9
+[ASCII] 9&:/:j:r:{:
+[ASCII] 9&\?
+[ASCII] 9':-:8:A:L:[:g:q:z:
+[ASCII] 9(909B9I9W9`9k9{9
+[ASCII] 9(9Y9m9w9|9
+[ASCII] 9)909N9W9a9h9
+[ASCII] 9):/:;:V:n:
+[ASCII] 9+969f9p9w9~9
+[ASCII] 9,:B:~:
+[ASCII] 9,u?
+[ASCII] 9-9F9M9\9f9n9
+[ASCII] 90:O:h:
+[ASCII] 90<8<@<H<P<X<`<h<p<x<
+[ASCII] 90t'G
+[ASCII] 919E9d9s9z9
+[ASCII] 939;9E9N9T9[9q9w9
+[ASCII] 95:?:L:
+[ASCII] 95<b
+[ASCII] 95<e
+[ASCII] 95TQ
+[ASCII] 95Tc
+[ASCII] 969B9L9T9^9d9l9v9
+[ASCII] 98"?
+[ASCII] 999M9q9
+[ASCII] 9<9p9
+[ASCII] 9<:E:V:e:
+[ASCII] 9=<b
+[ASCII] 9=Dq
+[ASCII] 9=Hq
+[ASCII] 9>9S9d9
+[ASCII] 9@<D<H<L<P<T<
+[ASCII] 9G9f9|9
+[ASCII] 9H$t
+[ASCII] 9H8u
+[ASCII] 9H<t-
+[ASCII] 9K:[:
+[ASCII] 9L$(v
+[ASCII] 9L9W9c9m9t9
+[ASCII] 9L:Q:
+[ASCII] 9LIST
+[ASCII] 9P u
+[ASCII] 9P:`:p:
+[ASCII] 9P<t
+[ASCII] 9Q u
+[ASCII] 9R:{:
+[ASCII] 9RIFF
+[ASCII] 9RIFFu3
+[ASCII] 9WDu
+[ASCII] 9] u
+[ASCII] 9_^[Y
+[ASCII] 9h8u
+[ASCII] 9j:o:
+[ASCII] 9npu
+[ASCII] 9o9~9
+[ASCII] 9p8u
+[ASCII] 9ptblt
+[ASCII] 9w8u
+[ASCII] 9wsmpuk
+[ASCII] 9x$t
+[ASCII] 9y$t&
+[ASCII] 9{Du
+[ASCII] 9|$(u
+[ASCII] 9|$4u
+[ASCII] 9} u
+[ASCII] 9~8u
+[ASCII] 9~Du
+[ASCII] 9~pt
+[ASCII] : :':/:Y:^:u:}:
+[ASCII] : :':3:::S:]:e:w:
+[ASCII] : :+:;:G:]:i:p:w:
+[ASCII] : :[:q:
+[ASCII] : ;$;(;,;0;4;8;<;@;D;H;L;P;T;X;\;`;d;h;l;p;t;x;|;
+[ASCII] :!:3:E:W:i:{:
+[ASCII] :#:*:D:N:V:h:p:~:
+[ASCII] :#:,:7:K:W:i:v:}:
+[ASCII] :#:/:T:Y:c:u:
+[ASCII] :#:::D:N:V:j:
+[ASCII] :#:::F:N:a:q:
+[ASCII] :$:+:M:R:W:]:b:s:y:
+[ASCII] :%:,:6:@:H:\:s:z:
+[ASCII] :%:;:F:R:\:c:j:t:~:
+[ASCII] :%:;:F:S:]:d:k:u:
+[ASCII] :%;S;
+[ASCII] :':/:A:N:U:b:i:q:
+[ASCII] :':\:{:
+[ASCII] :):3:;:Q:e:s:|:
+[ASCII] :):9:A:L:V:h:w:
+[ASCII] :);E?o?
+[ASCII] :*:0:5:I:O:T:h:m:r:
+[ASCII] :,:4:B:H:W:d:h:l:p:t:x:|:
+[ASCII] :-:7:A:I:R:a:f:s:z:
+[ASCII] :-:7:M:
+[ASCII] :.:8:@:R:Y:g:p:{:
+[ASCII] :/:=:R:Y:k:y:
+[ASCII] :8:B:J:\:e:~:
+[ASCII] :8:B:J:a:k:
+[ASCII] :8:Q:j:
+[ASCII] :9:D:K:R:c:j:~:
+[ASCII] :<;B;J;w;
+[ASCII] :<a|
+[ASCII] :A:K:U:]:q:
+[ASCII] :LIST
+[ASCII] :LISTu1
+[ASCII] :LISTu8
+[ASCII] :LISTu9
+[ASCII] :LISTu<
+[ASCII] :S:^:r:
+[ASCII] :]=O>
+[ASCII] :art1t"
+[ASCII] :art1t%
+[ASCII] :d;j;|;
+[ASCII] :h"?bC
+[ASCII] :inshug
+[ASCII] ; ;$;
+[ASCII] ; ;%;*;>;I;O;[;`;l;w;};
+[ASCII] ; ;';4;N;V;h;u;|;
+[ASCII] ; ;*;8;@;F;L;R;X;^;j;q;v;
+[ASCII] ; ;2;9;S;r;
+[ASCII] ;!;.;f;t;
+[ASCII] ;!;7;A;i;
+[ASCII] ;";);7;@;K;[;g;v;|;
+[ASCII] ;";5;;;O;V;f;o;w;
+[ASCII] ;";<;
+[ASCII] ;#;*;9;C;K;];c;q;z;
+[ASCII] ;#;*;9;C;K;];c;z;
+[ASCII] ;#<0<7<><S<Z<o<y<
+[ASCII] ;$;2;;;E;[;f;r;|;
+[ASCII] ;$;=;V;o;
+[ASCII] ;$<P<z<
+[ASCII] ;%;/;7;K;c;j;y;
+[ASCII] ;%;1;
+[ASCII] ;%;E;^;w;
+[ASCII] ;&;,;d;n;
+[ASCII] ;';7;=;P;W;a;r;w;
+[ASCII] ;'<Y<g<u<
+[ASCII] ;(;0;B;I;h;r;|;
+[ASCII] ;(;5;<;I;P;X;
+[ASCII] ;(;L;Y;c;n;
+[ASCII] ;);3;;;M;S;a;j;u;
+[ASCII] ;+;7;D;P;W;^;s;z;
+[ASCII] ;+;7;H;j;t;{;
+[ASCII] ;,;2;
+[ASCII] ;-;3;T;[;q;
+[ASCII] ;-;Q;
+[ASCII] ;.;5;;;A;L;w;
+[ASCII] ;0;7;Y;^;c;i;n;
+[ASCII] ;1;D;K;Z;d;l;
+[ASCII] ;4<8<<<@<
+[ASCII] ;5 h
+[ASCII] ;5X@
+[ASCII] ;6;=;L;V;^;p;v;
+[ASCII] ;7;C;M;U;i;
+[ASCII] ;7;U;`;q;v;
+[ASCII] ;9<C<J<Q<c<j<
+[ASCII] ;9<E<]<e<
+[ASCII] ;:;B;K;Q;i;r;|;
+[ASCII] ;<a|
+[ASCII] ;=\@
+[ASCII] ;@;H;X;
+[ASCII] ;E;r;
+[ASCII] ;L<e<~<
+[ASCII] ;LIST
+[ASCII] ;O;b;
+[ASCII] ;T$ u!
+[ASCII] ;T$$
+[ASCII] ;T$(~
+[ASCII] ;U<[<
+[ASCII] ;_<n<
+[ASCII] ;n\t
+[ASCII] ;t$(r
+[ASCII] ;t<f
+[ASCII] ;t<~<
+[ASCII] ;t=f
+[ASCII] ;|=2>N>o>
+[ASCII] < <$<(<,<0<4<8<<<@<
+[ASCII] <!<3<E<d<w<~<
+[ASCII] <"<+<5<K<V<`<
+[ASCII] <"<+<5<K<V<x<
+[ASCII] <"<+<;<B<M<h<q<x<
+[ASCII] <"=(=/=<=C=I=Q=W=b=j=
+[ASCII] <#<)<2<9<?<S<Y<b<n<
+[ASCII] <#<*<9<C<K<a<m<{<
+[ASCII] <#<*<:<D<L<^<d<r<{<
+[ASCII] <#<*<><H<P<b<i<w<
+[ASCII] <#<1<:<E<[<g<}<
+[ASCII] <#<P<
+[ASCII] <#=3=:=X=b=j=|=
+[ASCII] <$<*<0<J<O<T<Z<_<s<y<
+[ASCII] <$</<5<A<F<R<]<c<o<t<
+[ASCII] <$=.=5=?=D=M=`=k=
+[ASCII] <$=6=
+[ASCII] <%<+<8<><C<Q<X<_<n<s<{<
+[ASCII] <%<?<w<
+[ASCII] <&<0<8<J<R<
+[ASCII] <'*6
+[ASCII] <'<,<><H<O<V<`<j<r<
+[ASCII] <'=2=j=u=
+[ASCII] <'T4l?
+[ASCII] <(<5<E<_<k<}<
+[ASCII] <)<3<;<O<c<j<~<
+[ASCII] <)=E=r=
+[ASCII] <)TH
+[ASCII] <*<0<@<G<Y<t<
+[ASCII] <*<;<f<q<x<
+[ASCII] <+<2<M<X<b<q<|<
+[ASCII] <,<7<t<
+[ASCII] <-<6<A<P<\<~<
+[ASCII] <-<A<U<i<}<
+[ASCII] <0=:=o=
+[ASCII] <0=Q=r=
+[ASCII] <1<=<G<O<c<s<z<
+[ASCII] <3<:<N<X<`<r<y<
+[ASCII] <7=S=
+[ASCII] <8=u
+[ASCII] <8bunz8
+[ASCII] <;<A<P<W<e<
+[ASCII] <;=F=Z=l=
+[ASCII] <?=L=
+[ASCII] <@En[vP
+[ASCII] <F<Y<n<
+[ASCII] <G<_<p=t=x=|=
+[ASCII] <P<[<u<|<
+[ASCII] <P>j>}>
+[ASCII] <SUVW
+[ASCII] <T<`<i<p<
+[ASCII] <V/>
+[ASCII] <Yv"
+[ASCII] <]%>
+[ASCII] <_^][
+[ASCII] <f<u<j=
+[ASCII] <program name unknown>
+[ASCII] <t>^?
+[ASCII] <xudj
+[ASCII] <{Q}<
+[ASCII] = =(=0=8=@=H=P=X=`=h=p=x=
+[ASCII] = =+=;=G=R=^=e=l=
+[ASCII] = =M=T=i=t=
+[ASCII] =!=.=:=D=L=`=s=z=
+[ASCII] =!>*>E>T>Z>b>h>z>
+[ASCII] =!>0>:>D>L>`>s>z>
+[ASCII] ="=&=*=.=2=6=:=>=B=F=J=N=R=V=Z=^=b=f=j=n=r=v=z=~=
+[ASCII] =#=*=:=D=L=^=d=r={=
+[ASCII] =#=*=>=H=P=b=i=w=
+[ASCII] =#=-=5=G=O=i=}=
+[ASCII] =#=A=I=R=c=h=q=y=
+[ASCII] =#=O=b=l=v=~=
+[ASCII] =$=i=s=~=
+[ASCII] =%=1=6=B=M=S=_=d=p={=
+[ASCII] =%>0>7>>>S>Z>n>x>
+[ASCII] ='=,=1=7=<=C=I=T=h=o=v=
+[ASCII] ='=1=<=C=J=c=j=y=
+[ASCII] ='=P=Z=a=l=v=
+[ASCII] ='>e>l>u>
+[ASCII] =(=2=@=J=X=b=p=v=
+[ASCII] =(=7===
+[ASCII] =(=I=h=}=
+[ASCII] =)=3=;=Q=]=k=t=
+[ASCII] =+=1=Z=p=y=
+[ASCII] =+=7=H={=
+[ASCII] =.=8=@=R=Y=g=p={=
+[ASCII] =1===G=O=c=s=z=
+[ASCII] =2=;=E=[=f=
+[ASCII] =3=:=N=X=`=r=y=
+[ASCII] =3=C=J=c=m=u=
+[ASCII] =4=F=N=U=e=q=x=
+[ASCII] =4=M=f=
+[ASCII] =4=Q=
+[ASCII] =5=H=W=]=
+[ASCII] =A=Y=g=l=r=
+[ASCII] =CONN_DST_EG2_SUSTAINLEVEL
+[ASCII] =DLS t
+[ASCII] =DLS t =MLS t
+[ASCII] =DLS u
+[ASCII] =DLS u;_^
+[ASCII] =E>_>p>
+[ASCII] =LISTt
+[ASCII] =LISTt(=rgnh
+[ASCII] =LISTt0=RIFFt)
+[ASCII] =MLS t
+[ASCII] =MLS u
+[ASCII] =MLS ui
+[ASCII] =X94<
+[ASCII] =\uI=
+[ASCII] =colh
+[ASCII] =data
+[ASCII] =factu
+[ASCII] =fmt uKf
+[ASCII] =lrgnti=lart
+[ASCII] =pcm u
+[ASCII] =wlnk
+[ASCII] =wvplta=lins
+[ASCII] =x=~=
+[ASCII] =yX(=
+[ASCII] > >(>0>8>@>H>P>X>`>h>p>x>
+[ASCII] > >7>?>E>K>V>\>e>k>
+[ASCII] >!>C>J>Z>e>
+[ASCII] >">&>*>.>2>6>:>>>B>F>J>N>R>V>Z>^>b>f>j>n>r>v>z>~>
+[ASCII] >#>*>>>H>P>b>i>w>
+[ASCII] >#>*>C>M>U>g>o>
+[ASCII] >#>+>=>C>X>d>n>v>
+[ASCII] >#>+>A>M>[>d>o>~>
+[ASCII] >#>,>O>
+[ASCII] >#>->7>?>S>c>j>z>
+[ASCII] >$>;>A>m>
+[ASCII] >%>*>6>A>G>S>X>d>o>u>
+[ASCII] >%>>>q>
+[ASCII] >&>C>J>h>r>z>
+[ASCII] >'>O>^>
+[ASCII] >'eH
+[ASCII] >(>0>>>G>Q>`>k>{>
+[ASCII] >(>0>B>I>W>`>k>{>
+[ASCII] >*>4><>N>T>b>k>u>
+[ASCII] >+>3>9>C>H>R>\>k>v>{>
+[ASCII] >+>7>A>L>S>Z>s>z>
+[ASCII] >,'1D=
+[ASCII] >->B>H>P>W>b>
+[ASCII] >->X>z>
+[ASCII] >.>:>C>J>Q>[>e>m>
+[ASCII] >.>:>K>y>
+[ASCII] >/>S>[>f>q>v>
+[ASCII] >1>9>D>O>T>_>g>
+[ASCII] >1>E>l>
+[ASCII] >4>=>D>M>V>k>y>
+[ASCII] >:u>FV
+[ASCII] >=DLS u7
+[ASCII] >=Yt
+[ASCII] >INAMu
+[ASCII] >K?S?\?
+[ASCII] >L>W>x>
+[ASCII] >LIST
+[ASCII] >LISTut
+[ASCII] >LISTuu
+[ASCII] >RIFFW
+[ASCII] >RIFFu-
+[ASCII] >RIFFuC
+[ASCII] >T>\>d>l>t>|>
+[ASCII] >U>t>
+[ASCII] >rgnhuC
+[ASCII] >v>~>
+[ASCII] ? #?
+[ASCII] ? ?'?1?;?C?W?s?z?
+[ASCII] ? ?(?0?8?@?H?P?X?`?h?p?x?
+[ASCII] ? ???S?w?
+[ASCII] ? ?V?_?f?o?x?
+[ASCII] ?"?&?*?.?2?6?:?>?B?F?J?N?R?V?Z?^?b?f?j?n?r?v?z?~?
+[ASCII] ?#%X.y
+[ASCII] ?#?)?<?B?U?Z?f?l?
+[ASCII] ?#?*?C?M?U?g?o?
+[ASCII] ?#?,?7?K?W?
+[ASCII] ?#?-?7???S?c?j?y?
+[ASCII] ?#?.?V?s?
+[ASCII] ?#?3?:?I?S?[?m?s?
+[ASCII] ?#?<?U?n?
+[ASCII] ?$?,?4?
+[ASCII] ?%?-???\?{?
+[ASCII] ?%?6?=?w?
+[ASCII] ?'?0?;?K?W?
+[ASCII] ?'?1?@?K?[?e?l?s?}?
+[ASCII] ?(?4?A?H?R?Z?b?l?u?
+[ASCII] ?(?@?
+[ASCII] ?(FN\
+[ASCII] ?)?/?
+[ASCII] ?)?3?;?Q?e?
+[ASCII] ?)?3?;?Q?e?s?|?
+[ASCII] ?*?4?<?N?T?b?k?u?
+[ASCII] ?+?0?9?D?S?_?
+[ASCII] ?+?7?C?O?[?g?n?u?|?
+[ASCII] ?,?C?J?Z?d?l?~?
+[ASCII] ?-?6?D?M?W?k?v?
+[ASCII] ?.)T
+[ASCII] ?/L[
+[ASCII] ?1?B?O?Y?e?v?|?
+[ASCII] ?1?M?[?d?o?~?
+[ASCII] ?3xj
+[ASCII] ?5a1
+[ASCII] ?6?;?@?F?K?S?Y?d?x?
+[ASCII] ?7?I?U?e?~?
+[ASCII] ?7Tf(
+[ASCII] ??7;
+[ASCII] ?@?t?
+[ASCII] ?B?q?
+[ASCII] ?E?k?
+[ASCII] ?IT$7
+[ASCII] ?LISTu
+[ASCII] ?LISTu 
+[ASCII] ?LISTuV
+[ASCII] ?Ltm
+[ASCII] ?PiB
+[ASCII] ?X&eB
+[ASCII] ?X94<
+[ASCII] ?Zd;
+[ASCII] ?g)([|X>=
+[ASCII] ?h6_~
+[ASCII] ?l?v?
+[ASCII] ?pow
+[ASCII] ?|I7Z#
+[ASCII] ?|[{
+[ASCII] @.data
+[ASCII] @.reloc
+[ASCII] @DRQP
+[ASCII] @H#?43
+[ASCII] @PVSS
+[ASCII] @PWV
+[ASCII] @Ph8Y
+[ASCII] @VNQ
+[ASCII] @_^[
+[ASCII] @h(A
+[ASCII] @|#U
+[ASCII] @}>j
+[ASCII] A buffer overrun has been detected which has corrupted the program's
+[ASCII] A security error of unknown cause has been detected which has
+[ASCII] A'z2
+[ASCII] A0S0w0
+[ASCII] A;L$(r
+[ASCII] ADH~OqW/`
+[ASCII] AIL_3D_distance_factor(%lX)
+[ASCII] AIL_3D_doppler_factor(%lX)
+[ASCII] AIL_3D_orientation(%lX,%lX,%lX,%lX,%lX,%lX,%lX)
+[ASCII] AIL_3D_position(%lX,%lX,%lX,%lX)
+[ASCII] AIL_3D_provider_attribute(%lX,%s,%lX)
+[ASCII] AIL_3D_rolloff_factor(%lX)
+[ASCII] AIL_3D_room_type(%lX)
+[ASCII] AIL_3D_sample_attribute(%lX,%s,%lX)
+[ASCII] AIL_3D_sample_cone(%lX,%lX,%lX,%lX)
+[ASCII] AIL_3D_sample_distances(%lX,%lX,%lX)
+[ASCII] AIL_3D_sample_effects_level(%lX)
+[ASCII] AIL_3D_sample_exclusion(%lX)
+[ASCII] AIL_3D_sample_length(%lX)
+[ASCII] AIL_3D_sample_loop_count(%lX)
+[ASCII] AIL_3D_sample_obstruction(%lX)
+[ASCII] AIL_3D_sample_occlusion(%lX)
+[ASCII] AIL_3D_sample_offset(%lX)
+[ASCII] AIL_3D_sample_playback_rate(%lX)
+[ASCII] AIL_3D_sample_status(0x%lX)
+[ASCII] AIL_3D_sample_volume(%lX)
+[ASCII] AIL_3D_speaker_type(%lX)
+[ASCII] AIL_3D_user_data(%lX,%ld)
+[ASCII] AIL_3D_velocity(%lX,%lX,%lX,%lX)
+[ASCII] AIL_DLS_close(0x%lX,%ld)
+[ASCII] AIL_DLS_compact(0x%lX)
+[ASCII] AIL_DLS_extract_image(0x%lX,0x%lu,0x%lX,0x%lX,0x%lX,0x%lX,0x%lX)
+[ASCII] AIL_DLS_get_info(0x%lX,0x%lX,0x%lX)
+[ASCII] AIL_DLS_get_reverb_levels(0x%lX, 0x%lX, 0x%lX)
+[ASCII] AIL_DLS_load_file(0x%lX,%s,%lu)
+[ASCII] AIL_DLS_load_memory(0x%lX,0x%lX,%lu)
+[ASCII] AIL_DLS_open(0x%lX,0x%lX,%s,0x%lX,%lu,%lu,%lu)
+[ASCII] AIL_DLS_set_reverb_levels(0x%lX, %f, %f)
+[ASCII] AIL_DLS_unload(0x%lX,0x%lX)
+[ASCII] AIL_HWND()
+[ASCII] AIL_MIDI_handle_reacquire(0x%lX)
+[ASCII] AIL_MIDI_handle_release(0x%lX)
+[ASCII] AIL_MIDI_to_XMI(0x%lX,%lu,0x%lX,0x%lX,0x%lX)
+[ASCII] AIL_MMX_available()
+[ASCII] AIL_WAV_file_write(%s,0x%lX,%ld,%ld,%ld)
+[ASCII] AIL_WAV_info(0x%lX,0x%lX)
+[ASCII] AIL_XMIDI_master_volume(0x%X)
+[ASCII] AIL_active_3D_sample_count(%lX)
+[ASCII] AIL_active_sample_count(0x%lX)
+[ASCII] AIL_active_sequence_count(0x%lX)
+[ASCII] AIL_allocate_3D_sample_handle(%lX)
+[ASCII] AIL_allocate_file_sample(0x%lX,0x%lX,%ld)
+[ASCII] AIL_allocate_sample_handle(0x%lX)
+[ASCII] AIL_allocate_sequence_handle(0x%lX)
+[ASCII] AIL_auto_service_stream(0x%lX, %ld)
+[ASCII] AIL_auto_update_3D_position(%lX,%ld)
+[ASCII] AIL_branch_index(0x%lX,%lu)
+[ASCII] AIL_channel_notes(0x%lX,%ld)
+[ASCII] AIL_close_3D_listener(%lX)
+[ASCII] AIL_close_3D_object(%lX)
+[ASCII] AIL_close_3D_provider(%lX)
+[ASCII] AIL_close_XMIDI_driver(0x%lX)
+[ASCII] AIL_close_digital_driver(0x%lX)
+[ASCII] AIL_close_filter(%lX)
+[ASCII] AIL_close_input(0x%lX)
+[ASCII] AIL_close_stream(0x%lX)
+[ASCII] AIL_compress_ADPCM(0x%lX,0x%lX,0x%lX)
+[ASCII] AIL_controller_value(0x%lX,%ld,%ld)
+[ASCII] AIL_create_wave_synthesizer(0x%lX,0x%lX,0x%lX,%ld)
+[ASCII] AIL_debug_printf
+[ASCII] AIL_decompress_ADPCM(0x%lX,0x%lX,0x%lX)
+[ASCII] AIL_delay(%ld)
+[ASCII] AIL_destroy_wave_synthesizer(0x%lX)
+[ASCII] AIL_digital_CPU_percent(0x%lX)
+[ASCII] AIL_digital_configuration(0x%lX,0x%lX,0x%lX,0xlX)
+[ASCII] AIL_digital_handle_reacquire(0x%lX)
+[ASCII] AIL_digital_handle_release(0x%lX)
+[ASCII] AIL_digital_latency(0x%lX)
+[ASCII] AIL_digital_master_reverb(0x%lX,%lX,%lX,%lX)
+[ASCII] AIL_digital_master_reverb_levels(0x%lX,%lX,%lX)
+[ASCII] AIL_digital_master_volume_level(0x%X)
+[ASCII] AIL_end_3D_sample(%lX)
+[ASCII] AIL_end_sample(0x%lX)
+[ASCII] AIL_end_sequence(0x%lX)
+[ASCII] AIL_enumerate_3D_provider_attributes(%lX,%lX,%lX)
+[ASCII] AIL_enumerate_3D_providers(%lX,%lX,%lX)
+[ASCII] AIL_enumerate_3D_sample_attributes(%lX,%lX,%lX)
+[ASCII] AIL_enumerate_filter_attributes(%lX,%lX,%lX)
+[ASCII] AIL_enumerate_filter_sample_attributes(%lX,%lX,%lX)
+[ASCII] AIL_enumerate_filters(%lX,%lX,%lX)
+[ASCII] AIL_file_error()
+[ASCII] AIL_file_read(%s,0x%lX)
+[ASCII] AIL_file_size(%s)
+[ASCII] AIL_file_type(0x%lX,%lu)
+[ASCII] AIL_file_write(%s,0x%lX,%ld)
+[ASCII] AIL_filter_DLS_attribute(%lX,%s,%lX)
+[ASCII] AIL_filter_attribute(%lX,%s,%lX)
+[ASCII] AIL_filter_sample_attribute(%lX,%s,%lX)
+[ASCII] AIL_filter_stream_attribute(%lX,%s,%lX)
+[ASCII] AIL_find_DLS_in_XMI(0x%lX,%lu,0x%lX,0x%lX,0x%lX,0x%lX)
+[ASCII] AIL_get_DirectSound_info(0x%lX,0x%lX,0x%lX)
+[ASCII] AIL_get_input_info(0x%lX)
+[ASCII] AIL_init_sample(0x%lX)
+[ASCII] AIL_init_sequence(0x%lX,0x%lX,%ld)
+[ASCII] AIL_last_error()
+[ASCII] AIL_load_sample_buffer(0x%lX,%ld,0x%lX,%lu)
+[ASCII] AIL_lock_channel(0x%lX)
+[ASCII] AIL_map_sequence_channel(0x%lX,%ld,%ld)
+[ASCII] AIL_mem_alloc_lock(%li)
+[ASCII] AIL_mem_free_lock(0x%lX)
+[ASCII] AIL_midiOutClose(0x%lX)
+[ASCII] AIL_midiOutOpen(0x%lX, 0x%lX, %d)
+[ASCII] AIL_minimum_sample_buffer_size(0x%lX,%ld,%ld)
+[ASCII] AIL_open_3D_listener(%lX)
+[ASCII] AIL_open_3D_object(%lX)
+[ASCII] AIL_open_3D_provider(%lX)
+[ASCII] AIL_open_XMIDI_driver(0x%lX)
+[ASCII] AIL_open_digital_driver(%ld, %ld, %ld, 0x%lX)
+[ASCII] AIL_open_filter(%lX,%lX)
+[ASCII] AIL_open_input(0x%lX)
+[ASCII] AIL_open_stream(0x%lX, %s, %ld)
+[ASCII] AIL_pause_stream(0x%lX, %ld)
+[ASCII] AIL_primary_digital_driver(%lX)
+[ASCII] AIL_process_digital_audio(%lX,%li,%li,%li,%li,%lX)
+[ASCII] AIL_quick_copy(0x%lX)
+[ASCII] AIL_quick_halt(0x%lX)
+[ASCII] AIL_quick_handles( 0x%lX, 0x%lX , 0x%lX )
+[ASCII] AIL_quick_load(%s)
+[ASCII] AIL_quick_load_and_play(%s, %ld, %ld)
+[ASCII] AIL_quick_load_mem(0x%lX,%lu)
+[ASCII] AIL_quick_ms_length(0x%lX)
+[ASCII] AIL_quick_ms_position(0x%lX)
+[ASCII] AIL_quick_play(0x%lX, %ld)
+[ASCII] AIL_quick_set_low_pass_cut_off(0x%lX, %f)
+[ASCII] AIL_quick_set_ms_position(0x%lX,0x%lu)
+[ASCII] AIL_quick_set_reverb_levels(0x%lX, %f, %f)
+[ASCII] AIL_quick_set_speed(0x%lX, %ld)
+[ASCII] AIL_quick_set_volume(0x%lX, %f, %f)
+[ASCII] AIL_quick_shutdown()
+[ASCII] AIL_quick_startup(%ld, %ld, %ld, %ld, %ld )
+[ASCII] AIL_quick_status(0x%lX)
+[ASCII] AIL_quick_type(0x%lX)
+[ASCII] AIL_quick_unload(0x%lX)
+[ASCII] AIL_redbook_close(0x%lX)
+[ASCII] AIL_redbook_eject(0x%lX)
+[ASCII] AIL_redbook_id(0x%lX)
+[ASCII] AIL_redbook_open(%ld)
+[ASCII] AIL_redbook_open_drive(%c:)
+[ASCII] AIL_redbook_pause(0x%lX)
+[ASCII] AIL_redbook_play(0x%lX, %ld, %ld)
+[ASCII] AIL_redbook_position(0x%lX)
+[ASCII] AIL_redbook_resume(0x%lX)
+[ASCII] AIL_redbook_retract(0x%lX)
+[ASCII] AIL_redbook_set_volume(0x%lX,%f)
+[ASCII] AIL_redbook_status(0x%lX)
+[ASCII] AIL_redbook_stop(0x%lX)
+[ASCII] AIL_redbook_track(0x%lX)
+[ASCII] AIL_redbook_track_info(0x%lX, %ld, 0x%lX, 0x%lX)
+[ASCII] AIL_redbook_tracks(0x%lX)
+[ASCII] AIL_redbook_volume_level(0x%lX)
+[ASCII] AIL_register_3D_EOS_callback(%lX,%lX)
+[ASCII] AIL_register_EOB_callback(0x%lX,0x%lX)
+[ASCII] AIL_register_EOF_callback(0x%lX,0x%lX)
+[ASCII] AIL_register_EOS_callback(0x%lX,0x%lX)
+[ASCII] AIL_register_ICA_array(0x%lX,0x%lX)
+[ASCII] AIL_register_SOB_callback(0x%lX,0x%lX)
+[ASCII] AIL_register_beat_callback(0x%lX,0x%lX)
+[ASCII] AIL_register_event_callback(0x%lX,0x%lX)
+[ASCII] AIL_register_prefix_callback(0x%lX,0x%lX)
+[ASCII] AIL_register_sequence_callback(0x%lX,0x%lX)
+[ASCII] AIL_register_stream_callback(0x%lX, 0x%lX)
+[ASCII] AIL_register_timbre_callback(0x%lX,0x%lX)
+[ASCII] AIL_register_timer(0x%lX)
+[ASCII] AIL_register_trigger_callback(0x%lX,0x%lX)
+[ASCII] AIL_release_3D_sample_handle(%lX)
+[ASCII] AIL_release_all_timers()
+[ASCII] AIL_release_channel(0x%lX,%ld)
+[ASCII] AIL_release_sample_handle(0x%lX)
+[ASCII] AIL_release_sequence_handle(0x%lX)
+[ASCII] AIL_release_timer_handle(%lu)
+[ASCII] AIL_resume_3D_sample(%lX)
+[ASCII] AIL_resume_sample(0x%lX)
+[ASCII] AIL_resume_sequence(0x%lX)
+[ASCII] AIL_sample_buffer_info(0x%lX,0x%lX,0x%lX,0x%lX,0x%lX)
+[ASCII] AIL_sample_buffer_ready(0x%lX)
+[ASCII] AIL_sample_granularity(0x%lX)
+[ASCII] AIL_sample_loop_count(0x%lX)
+[ASCII] AIL_sample_low_pass_cut_off(0x%lX)
+[ASCII] AIL_sample_ms_position(0x%lX,0x%lX,0x%lX)
+[ASCII] AIL_sample_playback_rate(0x%lX)
+[ASCII] AIL_sample_position(0x%lX)
+[ASCII] AIL_sample_reverb_levels(0x%lX,%lX,%lX)
+[ASCII] AIL_sample_status(0x%lX)
+[ASCII] AIL_sample_user_data(0x%lX,%lu)
+[ASCII] AIL_sample_volume_levels(0x%lX,0x%lX,0x%lX)
+[ASCII] AIL_sample_volume_pan(0x%lX,0x%lX,0x%lX)
+[ASCII] AIL_send_channel_voice_message(0x%lX,0x%lX,0x%lX,0x%lX,0x%lX)
+[ASCII] AIL_send_sysex_message(0x%lX,0x%lX)
+[ASCII] AIL_sequence_loop_count(0x%lX)
+[ASCII] AIL_sequence_ms_position(0x%lX,0x%lX,0x%lX)
+[ASCII] AIL_sequence_position(0x%lX,0x%lX,0x%lX)
+[ASCII] AIL_sequence_status(0x%lX)
+[ASCII] AIL_sequence_tempo(0x%lX)
+[ASCII] AIL_sequence_user_data(0x%lX,%lu)
+[ASCII] AIL_sequence_volume(0x%lX)
+[ASCII] AIL_serve()
+[ASCII] AIL_service_stream(0x%lX, %ld)
+[ASCII] AIL_set_3D_distance_factor(%lX,%f)
+[ASCII] AIL_set_3D_doppler_factor(%lX,%f)
+[ASCII] AIL_set_3D_orientation(%lX,%f,%f,%f,%f,%f,%f)
+[ASCII] AIL_set_3D_position(%lX,%f,%f,%f)
+[ASCII] AIL_set_3D_provider_preference(%lX,%s,%lX)
+[ASCII] AIL_set_3D_rolloff_factor(%lX,%f)
+[ASCII] AIL_set_3D_room_type(%lX,%d)
+[ASCII] AIL_set_3D_sample(%lX,%s,%lX)
+[ASCII] AIL_set_3D_sample_cone(%lX,%f,%f,%f)
+[ASCII] AIL_set_3D_sample_distances(%lX,%f,%f)
+[ASCII] AIL_set_3D_sample_effects_level(%lX,%f)
+[ASCII] AIL_set_3D_sample_exclusion(%lX,%f)
+[ASCII] AIL_set_3D_sample_file(%lX,%lX)
+[ASCII] AIL_set_3D_sample_info(%lX,%lX)
+[ASCII] AIL_set_3D_sample_loop_block(%lX,%ld,%ld)
+[ASCII] AIL_set_3D_sample_loop_count(%lX,%lu)
+[ASCII] AIL_set_3D_sample_obstruction(%lX,%f)
+[ASCII] AIL_set_3D_sample_occlusion(%lX,%f)
+[ASCII] AIL_set_3D_sample_offset(%lX,%lu)
+[ASCII] AIL_set_3D_sample_playback_rate(%lX,%ld)
+[ASCII] AIL_set_3D_sample_volume(%lX,%f)
+[ASCII] AIL_set_3D_speaker_type(%lX,%d)
+[ASCII] AIL_set_3D_user_data(%lX,%ld,%lX)
+[ASCII] AIL_set_3D_velocity(%lX,%f,%f,%f,%f)
+[ASCII] AIL_set_3D_velocity_vector(%lX,%f,%f,%f)
+[ASCII] AIL_set_DLS_processor(0x%lX,%ld,0x%lX)
+[ASCII] AIL_set_DirectSound_HWND(0x%lX, 0x%lX)
+[ASCII] AIL_set_XMIDI_master_volume(0x%X,%d)
+[ASCII] AIL_set_digital_driver_processor(0x%lX,%ld,0x%lX)
+[ASCII] AIL_set_digital_master_reverb(0x%lX,%f,%f,%f)
+[ASCII] AIL_set_digital_master_reverb_levels(0x%lX,%f,%f)
+[ASCII] AIL_set_digital_master_room_type(0x%lX,%li)
+[ASCII] AIL_set_digital_master_volume_level(0x%X,%f)
+[ASCII] AIL_set_error(%s)
+[ASCII] AIL_set_filter_DLS_preference(%lX,%s,%lX)
+[ASCII] AIL_set_filter_preference(%lX,%s,%lX)
+[ASCII] AIL_set_filter_sample_preference(%lX,%s,%lX)
+[ASCII] AIL_set_filter_stream_preference(%lX,%s,%lX)
+[ASCII] AIL_set_input_state(0x%lX,%ld)
+[ASCII] AIL_set_named_sample_file(0x%lX,%s,0x%lX,%ld,%ld)
+[ASCII] AIL_set_preference(%ld,%ld)
+[ASCII] AIL_set_sample_address(0x%lX,0x%lX,%lu)
+[ASCII] AIL_set_sample_adpcm_block_size(0x%lX,%lu)
+[ASCII] AIL_set_sample_file(0x%lX,0x%lX,%ld)
+[ASCII] AIL_set_sample_loop_block(0x%lX,%ld,%ld)
+[ASCII] AIL_set_sample_loop_count(0x%lX,%ld)
+[ASCII] AIL_set_sample_low_pass_cut_off(0x%lX,%f)
+[ASCII] AIL_set_sample_ms_position(0x%lX,0x%lu)
+[ASCII] AIL_set_sample_playback_rate(0x%lX,%ld)
+[ASCII] AIL_set_sample_position(0x%lX,%lu)
+[ASCII] AIL_set_sample_processor(0x%lX,%ld,0x%lX)
+[ASCII] AIL_set_sample_reverb_levels(0x%lX,%f,%f)
+[ASCII] AIL_set_sample_type(0x%lX,%ld,%lu)
+[ASCII] AIL_set_sample_user_data(0x%lX,%ld,%ld)
+[ASCII] AIL_set_sample_volume_levels(0x%lX,%f,%f)
+[ASCII] AIL_set_sample_volume_pan(0x%lX,%f,%f)
+[ASCII] AIL_set_sequence_loop_count(0x%lX,%ld)
+[ASCII] AIL_set_sequence_ms_position(0x%lX,0x%lu)
+[ASCII] AIL_set_sequence_tempo(0x%lX,%ld,%ld)
+[ASCII] AIL_set_sequence_user_data(0x%lX,%ld,%ld)
+[ASCII] AIL_set_sequence_volume(0x%lX,%ld,%ld)
+[ASCII] AIL_set_stream_info(0x%lX, 0x%lX, 0x%lX, 0x%lX, 0x%lX)
+[ASCII] AIL_set_stream_loop_block(0x%lX,%ld,%ld)
+[ASCII] AIL_set_stream_loop_count(0x%lX, %ld)
+[ASCII] AIL_set_stream_low_pass_cut_off(0x%lX,%f)
+[ASCII] AIL_set_stream_ms_position(0x%lX,0x%lu)
+[ASCII] AIL_set_stream_playback_rate(0x%lX, %ld)
+[ASCII] AIL_set_stream_position(0x%lX, %ld)
+[ASCII] AIL_set_stream_processor(0x%lX,%ld,0x%lX)
+[ASCII] AIL_set_stream_reverb_levels(0x%lX,%f,%f)
+[ASCII] AIL_set_stream_user_data(0x%lX,%ld,%ld)
+[ASCII] AIL_set_stream_volume_levels(0x%lX,%f,%f)
+[ASCII] AIL_set_stream_volume_pan(0x%lX, %f, %f)
+[ASCII] AIL_set_timer_divisor(%ld,%lu)
+[ASCII] AIL_set_timer_frequency(%ld,%lu)
+[ASCII] AIL_set_timer_period(%ld,%lu)
+[ASCII] AIL_set_timer_user(%ld,%lu)
+[ASCII] AIL_shutdown()
+[ASCII] AIL_size_processed_digital_audio(%li,%li,%li,%lX)
+[ASCII] AIL_sprintf
+[ASCII] AIL_start_3D_sample(%lX)
+[ASCII] AIL_start_all_timers()
+[ASCII] AIL_start_sample(0x%lX)
+[ASCII] AIL_start_sequence(0x%lX)
+[ASCII] AIL_start_stream(0x%lX)
+[ASCII] AIL_start_timer(%lu)
+[ASCII] AIL_startup()
+[ASCII] AIL_stop_3D_sample(%lX)
+[ASCII] AIL_stop_all_timers()
+[ASCII] AIL_stop_sample(0x%lX)
+[ASCII] AIL_stop_sequence(0x%lX)
+[ASCII] AIL_stop_timer(%lu)
+[ASCII] AIL_stream_loop_count(0x%lX)
+[ASCII] AIL_stream_low_pass_cut_off(0x%lX)
+[ASCII] AIL_stream_ms_position(0x%lX,0x%lX,0x%lX)
+[ASCII] AIL_stream_playback_rate(0x%lX)
+[ASCII] AIL_stream_position(0x%lX)
+[ASCII] AIL_stream_reverb_levels(0x%lX,%lX,%lX)
+[ASCII] AIL_stream_status(0x%lX)
+[ASCII] AIL_stream_user_data(0x%lX,%lu)
+[ASCII] AIL_stream_volume_levels(0x%lX,%lX,%lX)
+[ASCII] AIL_stream_volume_pan(0x%lX,0x%lX,0x%lX)
+[ASCII] AIL_true_sequence_channel(0x%lX,%ld)
+[ASCII] AIL_update_3D_position(%lX,%f)
+[ASCII] AIL_waveOutClose(0x%lX)
+[ASCII] AIL_waveOutOpen(0x%lX, 0x%lX, %d, 0x%lX)
+[ASCII] ASI codec
+[ASCII] ASI stream
+[ASCII] ASI_error
+[ASCII] ASI_shutdown
+[ASCII] ASI_startup
+[ASCII] ASI_stream_attribute
+[ASCII] ASI_stream_close
+[ASCII] ASI_stream_open
+[ASCII] ASI_stream_process
+[ASCII] ASI_stream_seek
+[ASCII] ASI_stream_set_preference
+[ASCII] ASSIGN MODE
+[ASCII] Absolute zero
+[ASCII] Ai0T
+[ASCII] AiFC.
+[ASCII] All parameters reset
+[ASCII] Au&W
+[ASCII] Au'W
+[ASCII] Ax#?uN}*
+[ASCII] B 02CV
+[ASCII] B$Iu
+[ASCII] B;Qh|
+[ASCII] B<_][
+[ASCII] BENDER RANGE
+[ASCII] Bank %d (CC0=%d, CC32=%d), patch %d: 
+[ASCII] Bfe9
+[ASCII] Broken waveOut driver - 'buffer done' flag never set.
+[ASCII] Buffer overrun detected!
+[ASCII] C =02CVu
+[ASCII] C&MP3
+[ASCII] C(F;
+[ASCII] C(fact
+[ASCII] C,fact
+[ASCII] C0u&S
+[ASCII] C4data
+[ASCII] C8data
+[ASCII] CAT 
+[ASCII] CONN_DST_ATTENUATION     
+[ASCII] CONN_DST_EG1_ATTACKTIME  
+[ASCII] CONN_DST_EG1_DECAYTIME   
+[ASCII] CONN_DST_EG1_RELEASETIME 
+[ASCII] CONN_DST_EG1_RESERVED    
+[ASCII] CONN_DST_EG1_SUSTAINLEVEL
+[ASCII] CONN_DST_EG2_ATTACKTIME  
+[ASCII] CONN_DST_EG2_DECAYTIME   
+[ASCII] CONN_DST_EG2_RELEASETIME 
+[ASCII] CONN_DST_EG2_RESERVED    
+[ASCII] CONN_DST_INVALID         
+[ASCII] CONN_DST_LFO_FREQUENCY   
+[ASCII] CONN_DST_LFO_STARTDELAY  
+[ASCII] CONN_DST_NONE            
+[ASCII] CONN_DST_PAN             
+[ASCII] CONN_DST_PITCH           
+[ASCII] CONN_DST_RESERVED        
+[ASCII] CONN_SRC_CC1          
+[ASCII] CONN_SRC_CC10         
+[ASCII] CONN_SRC_CC11         
+[ASCII] CONN_SRC_CC7          
+[ASCII] CONN_SRC_EG1          
+[ASCII] CONN_SRC_EG2          
+[ASCII] CONN_SRC_INVALID      
+[ASCII] CONN_SRC_KEYNUMBER    
+[ASCII] CONN_SRC_KEYONVELOCITY
+[ASCII] CONN_SRC_LFO          
+[ASCII] CONN_SRC_NONE         
+[ASCII] CONN_SRC_PITCHWHEEL   
+[ASCII] Cd9k(
+[ASCII] Ch %.2u 
+[ASCII] CloseHandle
+[ASCII] CompareStringA
+[ASCII] CompareStringW
+[ASCII] Compression cancelled.
+[ASCII] Contents of DLS 1.0 file %s (%d instruments):
+[ASCII] Copyright (C) 1991-2004 RAD Game Tools, Inc.
+[ASCII] Could not allocate HDR_USER structures.
+[ASCII] Could not allocate MIDIHDR structure.
+[ASCII] Could not allocate SAMPLE structures.
+[ASCII] Could not allocate SEQUENCE structures.
+[ASCII] Could not allocate WAVEHDR structures.
+[ASCII] Could not allocate build buffer.
+[ASCII] Could not allocate enough SAMPLE handles.
+[ASCII] Could not allocate memory for driver descriptor.
+[ASCII] Could not allocate memory for input driver descriptor.
+[ASCII] Could not allocate memory for test WAVEHDR.
+[ASCII] Could not allocate output buffer.
+[ASCII] Could not allocate reverb build buffer.
+[ASCII] Could not allocate system exclusive buffer.
+[ASCII] Could not create secondary buffer
+[ASCII] Could not get buffer position
+[ASCII] Could not start output buffer
+[ASCII] Could not write temporary DLS file.
+[ASCII] CqTR;
+[ASCII] CreateDirectoryA
+[ASCII] CreateEventA
+[ASCII] CreateFileA
+[ASCII] CreateMutexA
+[ASCII] CreateSoundBuffer() failed on primary buffer.
+[ASCII] CreateThread
+[ASCII] Creative
+[ASCII] D$ %
+[ASCII] D$ 3
+[ASCII] D$ 9
+[ASCII] D$ JR
+[ASCII] D$ P
+[ASCII] D$ PQR
+[ASCII] D$ PhHv
+[ASCII] D$ Q
+[ASCII] D$ RIFF
+[ASCII] D$ SP
+[ASCII] D$ UP
+[ASCII] D$ _^
+[ASCII] D$ _^[
+[ASCII] D$ _^]
+[ASCII] D$ f
+[ASCII] D$ t
+[ASCII] D$$3
+[ASCII] D$$9\$$u+h
+[ASCII] D$$P
+[ASCII] D$$PR
+[ASCII] D$$Pj
+[ASCII] D$$Q
+[ASCII] D$$V
+[ASCII] D$$VP3
+[ASCII] D$$f
+[ASCII] D$$j
+[ASCII] D$$t
+[ASCII] D$(;
+[ASCII] D$(@
+[ASCII] D$(P
+[ASCII] D$(P3
+[ASCII] D$(VP
+[ASCII] D$(WAVE
+[ASCII] D$(f
+[ASCII] D$(u
+[ASCII] D$(|
+[ASCII] D$(}
+[ASCII] D$*<
+[ASCII] D$,;
+[ASCII] D$,P
+[ASCII] D$,\
+[ASCII] D$,f
+[ASCII] D$,fmt 
+[ASCII] D$,hd 
+[ASCII] D$,k
+[ASCII] D$,|
+[ASCII] D$.%
+[ASCII] D$03
+[ASCII] D$0;
+[ASCII] D$0@=
+[ASCII] D$0P
+[ASCII] D$0Pj
+[ASCII] D$0f
+[ASCII] D$0~
+[ASCII] D$4P
+[ASCII] D$6f;
+[ASCII] D$8@P
+[ASCII] D$<P
+[ASCII] D$<PWQV
+[ASCII] D$<RIFF
+[ASCII] D$<l
+[ASCII] D$<t+
+[ASCII] D$@P
+[ASCII] D$@uA
+[ASCII] D$D3
+[ASCII] D$DP
+[ASCII] D$DPVh@ 
+[ASCII] D$DWAVE
+[ASCII] D$Ddata
+[ASCII] D$H3
+[ASCII] D$HP
+[ASCII] D$Hfmt 
+[ASCII] D$Hh
+[ASCII] D$Hu(
+[ASCII] D$L`
+[ASCII] D$P;
+[ASCII] D$PTB
+[ASCII] D$P_^][
+[ASCII] D$THB
+[ASCII] D$TP
+[ASCII] D$TSP
+[ASCII] D$TV
+[ASCII] D$Tp@
+[ASCII] D$X;
+[ASCII] D$Xdata
+[ASCII] D$Xj
+[ASCII] D$Xp@
+[ASCII] D$`PUh@ 
+[ASCII] D$d\@
+[ASCII] D$dsP
+[ASCII] D$hV
+[ASCII] D$h\@
+[ASCII] D$hp@
+[ASCII] D$lW3
+[ASCII] D$l|&
+[ASCII] D$pP
+[ASCII] D$tH@
+[ASCII] D$tUP
+[ASCII] D$tp@
+[ASCII] D$x;
+[ASCII] D$xH@
+[ASCII] D$x\@
+[ASCII] D$xpcm 
+[ASCII] D$|d&
+[ASCII] D*=QP
+[ASCII] D0P0a0i0
+[ASCII] D:\Devel\projects\mss\build\win\mss32.pdb
+[ASCII] D?$?
+[ASCII] DLS Listing - Version 6.6a        Copyright (C) 1991-2004, RAD Game Tools, Inc.
+[ASCII] DLS library functions not found - probably not a DLS DLL.
+[ASCII] DLS t
+[ASCII] DLS tEP
+[ASCII] DLS u*
+[ASCII] DLS u:
+[ASCII] DLSClose
+[ASCII] DLSCompactMemory
+[ASCII] DLSFILE: Could not open stream (%s)
+[ASCII] DLSFILE: No ASI provider available for file type %s
+[ASCII] DLSGetInfo
+[ASCII] DLSLoadFile
+[ASCII] DLSLoadMemFile
+[ASCII] DLSMSSOpen
+[ASCII] DLSMSSOpen call failed.
+[ASCII] DLSOpen
+[ASCII] DLSOpen call failed.
+[ASCII] DLSSetAttribute
+[ASCII] DLSUnloadAll
+[ASCII] DLSUnloadFile
+[ASCII] DOMAIN error
+[ASCII] DSOUND.DLL
+[ASCII] Data is already compressed.
+[ASCII] Data is not IMA compressed.
+[ASCII] Decompression cancelled.
+[ASCII] Default Pan                       
+[ASCII] Digital support not enabled.
+[ASCII] DirectSound - MSS Mixer
+[ASCII] DirectSound already initialized.
+[ASCII] DirectSoundCreate
+[ASCII] DirectSoundCreate() custom handler failed.
+[ASCII] DirectSoundCreate() failed.
+[ASCII] DirectSoundEnumerateA
+[ASCII] DisableThreadLibraryCalls
+[ASCII] Display
+[ASCII] Drum kit
+[ASCII] Duplicate branch point controller in file.
+[ASCII] DuplicateHandle
+[ASCII] E SS
+[ASCII] E0VW
+[ASCII] E9j VP
+[ASCII] ENV MODE
+[ASCII] EVNT
+[ASCII] Eb2]A=
+[ASCII] EmYLm,
+[ASCII] Emulated DirectSound - MSS Mixer
+[ASCII] Error %d parsing file.
+[ASCII] Error getting sound format.
+[ASCII] Error loading DLS library.
+[ASCII] Error loading filter
+[ASCII] ExitProcess
+[ASCII] F$data
+[ASCII] F0$?3=1
+[ASCII] F0PQ
+[ASCII] F8S3
+[ASCII] F9=@e
+[ASCII] F9RP
+[ASCII] F;5X@
+[ASCII] F=PQ
+[ASCII] F?X94<
+[ASCII] F@9T
+[ASCII] F@SP
+[ASCII] FINE TUNE
+[ASCII] FLTSMP_close_sample
+[ASCII] FLTSMP_open_sample
+[ASCII] FLTSMP_sample_attribute
+[ASCII] FLTSMP_sample_process
+[ASCII] FLTSMP_set_sample_preference
+[ASCII] FLT_close_driver
+[ASCII] FLT_error
+[ASCII] FLT_open_driver
+[ASCII] FLT_postmix_process
+[ASCII] FLT_premix_process
+[ASCII] FLT_set_provider_preference
+[ASCII] FLT_shutdown
+[ASCII] FLT_startup
+[ASCII] FORM
+[ASCII] FP^]
+[ASCII] FVSj
+[ASCII] FX;F\}
+[ASCII] F\9=
+[ASCII] F\RP
+[ASCII] F]PQ
+[ASCII] False
+[ASCII] FhUW
+[ASCII] Fhj WP
+[ASCII] File not a standard MIDI file.
+[ASCII] Filtering cancelled.
+[ASCII] FindClose
+[ASCII] FindFirstFileA
+[ASCII] FindNextFileA
+[ASCII] Fl9l
+[ASCII] FlushFileBuffers
+[ASCII] Forward
+[ASCII] FreeEnvironmentStringsA
+[ASCII] FreeEnvironmentStringsW
+[ASCII] FreeLibrary
+[ASCII] FxE;
+[ASCII] FxG;
+[ASCII] F||<##
+[ASCII] G"jm
+[ASCII] GAIsProcessorFeaturePresent
+[ASCII] GDQRP
+[ASCII] GYM=
+[ASCII] GetACP
+[ASCII] GetActiveWindow
+[ASCII] GetCPInfo
+[ASCII] GetCommandLineA
+[ASCII] GetCurrentProcess
+[ASCII] GetCurrentProcessId
+[ASCII] GetCurrentThread
+[ASCII] GetCurrentThreadId
+[ASCII] GetEnvironmentStrings
+[ASCII] GetEnvironmentStringsW
+[ASCII] GetFileType
+[ASCII] GetForegroundWindow
+[ASCII] GetLastActivePopup
+[ASCII] GetLastError
+[ASCII] GetLocaleInfoA
+[ASCII] GetModuleFileNameA
+[ASCII] GetModuleHandleA
+[ASCII] GetOEMCP
+[ASCII] GetProcAddress
+[ASCII] GetProfileStringA
+[ASCII] GetStartupInfoA
+[ASCII] GetStdHandle
+[ASCII] GetStringTypeA
+[ASCII] GetStringTypeW
+[ASCII] GetSystemDirectoryA
+[ASCII] GetSystemInfo
+[ASCII] GetSystemTimeAsFileTime
+[ASCII] GetTempPathA
+[ASCII] GetTickCount
+[ASCII] GetTimeZoneInformation
+[ASCII] GetTopWindow
+[ASCII] GetUserObjectInformationA
+[ASCII] GetVersionExA
+[ASCII] GetWindow
+[ASCII] GetWindowLongA
+[ASCII] GetWindowThreadProcessId
+[ASCII] GetWindowsDirectoryA
+[ASCII] GlobalAlloc
+[ASCII] GlobalFree
+[ASCII] H Te
+[ASCII] HDIG
+[ASCII] HDIN
+[ASCII] HHHH
+[ASCII] HHHHHHHHHHH
+[ASCII] HHHHHHHHHHHH
+[ASCII] HHt`HHt\
+[ASCII] HMDI
+[ASCII] HMXB
+[ASCII] HSAM
+[ASCII] HSEQ
+[ASCII] HSVWh
+[ASCII] HWt5Ht
+[ASCII] HYYt
+[ASCII] H\RQ
+[ASCII] H`$?h|
+[ASCII] H`3=
+[ASCII] HeapAlloc
+[ASCII] HeapCreate
+[ASCII] HeapDestroy
+[ASCII] HeapFree
+[ASCII] HeapReAlloc
+[ASCII] HeapSize
+[ASCII] Ht!Ht
+[ASCII] Ht/Ht
+[ASCII] Ht=c
+[ASCII] HtEH
+[ASCII] Hutj
+[ASCII] INFO
+[ASCII] INFOuM
+[ASCII] IVul
+[ASCII] Illegal MIDI event in file.
+[ASCII] Illegal MIDI status byte in file.
+[ASCII] Implicit
+[ASCII] Input bit rate
+[ASCII] Input channels
+[ASCII] Input file types
+[ASCII] Input sample rate
+[ASCII] Input sample width
+[ASCII] Input wave tag
+[ASCII] Insufficient memory for input buffer
+[ASCII] InterlockedExchange
+[ASCII] Internal note queue overflow.
+[ASCII] Invalid XMIDI sequence.
+[ASCII] Invalid or missing data block.
+[ASCII] IsWindow
+[ASCII] ItSIt
+[ASCII] J1p1
+[ASCII] JanFebMarAprMayJunJulAugSepOctNovDec
+[ASCII] K<<H!
+[ASCII] KDVWQ
+[ASCII] KERNEL32
+[ASCII] KERNEL32.dll
+[ASCII] KEY SHIFT
+[ASCII] K\~}3
+[ASCII] Key Number to Pitch               
+[ASCII] Key On Velocity to Attenuation    
+[ASCII] KillTimer
+[ASCII] L$ +
+[ASCII] L$ Q
+[ASCII] L$ QNV
+[ASCII] L$ Qj
+[ASCII] L$ f
+[ASCII] L$ h
+[ASCII] L$ v
+[ASCII] L$$Q
+[ASCII] L$$QShd 
+[ASCII] L$$QWhd 
+[ASCII] L$$R
+[ASCII] L$$RPQ
+[ASCII] L$$t
+[ASCII] L$$~^
+[ASCII] L$$~g
+[ASCII] L$(QR
+[ASCII] L$(RWQ
+[ASCII] L$(}
+[ASCII] L$,Q
+[ASCII] L$,tJ
+[ASCII] L$,u
+[ASCII] L$0+
+[ASCII] L$0h
+[ASCII] L$0tN
+[ASCII] L$0u
+[ASCII] L$4%
+[ASCII] L$4Q
+[ASCII] L$4QS
+[ASCII] L$4S
+[ASCII] L$8E;
+[ASCII] L$8WQ
+[ASCII] L$8[
+[ASCII] L$8j
+[ASCII] L$8k
+[ASCII] L$<Q
+[ASCII] L$<Qj,
+[ASCII] L$<j
+[ASCII] L$<}
+[ASCII] L$@Q
+[ASCII] L$@QS
+[ASCII] L$@R
+[ASCII] L$DQ
+[ASCII] L$H94
+[ASCII] L$H;
+[ASCII] L$HQ
+[ASCII] L$HVu
+[ASCII] L$H~[
+[ASCII] L$LQ
+[ASCII] L$LQR
+[ASCII] L$P+
+[ASCII] L$P3
+[ASCII] L$P;t$Hr
+[ASCII] L$PW
+[ASCII] L$TQj
+[ASCII] L$XQS
+[ASCII] L$\+L$
+[ASCII] L$\P
+[ASCII] L$\h
+[ASCII] L$`;|$|r
+[ASCII] L$`~@
+[ASCII] L$h;
+[ASCII] L$p;L$
+[ASCII] L$pQj
+[ASCII] L$|QR
+[ASCII] LCMapStringA
+[ASCII] LCMapStringW
+[ASCII] LFO Attenuation Scale             
+[ASCII] LFO Frequency                     
+[ASCII] LFO Modw to Attenuation           
+[ASCII] LFO Modw to Pitch                 
+[ASCII] LFO Pitch Scale                   
+[ASCII] LFO Start Delay                   
+[ASCII] LISTt2
+[ASCII] LSVWj
+[ASCII] L_b;x
+[ASCII] La8i
+[ASCII] Le?2
+[ASCII] LoadLibraryA
+[ASCII] M 9}
+[ASCII] M0q0
+[ASCII] M3D_3D_auto_update_position
+[ASCII] M3D_3D_close_listener
+[ASCII] M3D_3D_close_object
+[ASCII] M3D_3D_distance_factor
+[ASCII] M3D_3D_doppler_factor
+[ASCII] M3D_3D_open_listener
+[ASCII] M3D_3D_open_object
+[ASCII] M3D_3D_orientation
+[ASCII] M3D_3D_position
+[ASCII] M3D_3D_rolloff_factor
+[ASCII] M3D_3D_room_type
+[ASCII] M3D_3D_sample_cone
+[ASCII] M3D_3D_sample_distances
+[ASCII] M3D_3D_sample_effects_level
+[ASCII] M3D_3D_sample_exclusion
+[ASCII] M3D_3D_sample_length
+[ASCII] M3D_3D_sample_loop_count
+[ASCII] M3D_3D_sample_obstruction
+[ASCII] M3D_3D_sample_occlusion
+[ASCII] M3D_3D_sample_offset
+[ASCII] M3D_3D_sample_playback_rate
+[ASCII] M3D_3D_sample_query_attribute
+[ASCII] M3D_3D_sample_status
+[ASCII] M3D_3D_sample_volume
+[ASCII] M3D_3D_set_sample_preference
+[ASCII] M3D_3D_speaker_type
+[ASCII] M3D_3D_update_position
+[ASCII] M3D_3D_velocity
+[ASCII] M3D_activate
+[ASCII] M3D_active_3D_sample_count
+[ASCII] M3D_allocate_3D_sample_handle
+[ASCII] M3D_end_3D_sample
+[ASCII] M3D_error
+[ASCII] M3D_release_3D_sample_handle
+[ASCII] M3D_resume_3D_sample
+[ASCII] M3D_set_3D_EOS
+[ASCII] M3D_set_3D_distance_factor
+[ASCII] M3D_set_3D_doppler_factor
+[ASCII] M3D_set_3D_orientation
+[ASCII] M3D_set_3D_position
+[ASCII] M3D_set_3D_rolloff_factor
+[ASCII] M3D_set_3D_room_type
+[ASCII] M3D_set_3D_sample_cone
+[ASCII] M3D_set_3D_sample_data
+[ASCII] M3D_set_3D_sample_distances
+[ASCII] M3D_set_3D_sample_effects_level
+[ASCII] M3D_set_3D_sample_exclusion
+[ASCII] M3D_set_3D_sample_loop_block
+[ASCII] M3D_set_3D_sample_loop_count
+[ASCII] M3D_set_3D_sample_obstruction
+[ASCII] M3D_set_3D_sample_occlusion
+[ASCII] M3D_set_3D_sample_offset
+[ASCII] M3D_set_3D_sample_playback_rate
+[ASCII] M3D_set_3D_sample_volume
+[ASCII] M3D_set_3D_speaker_type
+[ASCII] M3D_set_3D_velocity
+[ASCII] M3D_set_3D_velocity_vector
+[ASCII] M3D_set_provider_preference
+[ASCII] M3D_shutdown
+[ASCII] M3D_start_3D_sample
+[ASCII] M3D_startup
+[ASCII] M3D_stop_3D_sample
+[ASCII] MASTER TUNE
+[ASCII] MASTER VOLUME
+[ASCII] MDWQ
+[ASCII] MDWSQ
+[ASCII] MIDI CHANNEL (Part 1)
+[ASCII] MIDI CHANNEL (Part 2)
+[ASCII] MIDI CHANNEL (Part 3)
+[ASCII] MIDI CHANNEL (Part 4)
+[ASCII] MIDI CHANNEL (Part 5)
+[ASCII] MIDI CHANNEL (Part 6)
+[ASCII] MIDI CHANNEL (Part 7)
+[ASCII] MIDI CHANNEL (Part 8)
+[ASCII] MIDI CHANNEL (Part R)
+[ASCII] MIDI Controller 10 to Pan         
+[ASCII] MIDI Controller 11 to Attenuation 
+[ASCII] MIDI Controller 7 to Attenuation  
+[ASCII] MIDI Listing - Version 6.6a        Copyright (C) 1991-2004, RAD Game Tools, Inc.
+[ASCII] MIDI channel prefix %.3u
+[ASCII] MIDI event too long in file.
+[ASCII] MIDI file syntax error: data value %.3u
+[ASCII] MIXER_copy
+[ASCII] MIXER_flush
+[ASCII] MIXER_merge
+[ASCII] MIXER_shutdown
+[ASCII] MIXER_startup
+[ASCII] MLS 
+[ASCII] MSS 3D audio services
+[ASCII] MSS 3D sample services
+[ASCII] MSS MT-32 patch bender range %.3u
+[ASCII] MSS MT-32 patch reverb switch %.3u
+[ASCII] MSS MT-32 reverb level %.3u
+[ASCII] MSS MT-32 reverb mode %.3u
+[ASCII] MSS MT-32 reverb time %.3u
+[ASCII] MSS Stream
+[ASCII] MSS Timer
+[ASCII] MSS callback trigger %u (obsolete) 
+[ASCII] MSS callback trigger controller %.3u
+[ASCII] MSS channel lock protection %.3u
+[ASCII] MSS channel lock/release %.3u
+[ASCII] MSS clear beat / measure count controller
+[ASCII] MSS final sysex data byte (queue 0) %.3u
+[ASCII] MSS final sysex data byte (queue 1) %.3u
+[ASCII] MSS final sysex data byte (queue 2) %.3u
+[ASCII] MSS indirect controller prefix, array[%.3u]
+[ASCII] MSS loop controller: FOR loop = 1 to %.3u
+[ASCII] MSS loop controller: NEXT/BREAK value %.3u
+[ASCII] MSS mixer services
+[ASCII] MSS patch bank select, bank %.3u
+[ASCII] MSS pipeline filter
+[ASCII] MSS reset beat / measure counter (obsolete) 
+[ASCII] MSS rhythm setup timbre %.3u
+[ASCII] MSS sequence index controller %.3u
+[ASCII] MSS sysex data byte (queue 0) %.3u
+[ASCII] MSS sysex data byte (queue 1) %.3u
+[ASCII] MSS sysex data byte (queue 2) %.3u
+[ASCII] MSS sysex start address KSB (queue 0) %.3u
+[ASCII] MSS sysex start address KSB (queue 1) %.3u
+[ASCII] MSS sysex start address KSB (queue 2) %.3u
+[ASCII] MSS sysex start address LSB (queue 0) %.3u
+[ASCII] MSS sysex start address LSB (queue 1) %.3u
+[ASCII] MSS sysex start address LSB (queue 2) %.3u
+[ASCII] MSS sysex start address MSB (queue 0) %.3u
+[ASCII] MSS sysex start address MSB (queue 1) %.3u
+[ASCII] MSS sysex start address MSB (queue 2) %.3u
+[ASCII] MSS timbre protection %.3u
+[ASCII] MSS track index %u (obsolete) 
+[ASCII] MSS voice protection %.3u
+[ASCII] MSSDebug
+[ASCII] MSSSysDebug
+[ASCII] MT-32 LCD Display (character 1)
+[ASCII] MT-32 LCD Display (character 10)
+[ASCII] MT-32 LCD Display (character 11)
+[ASCII] MT-32 LCD Display (character 12)
+[ASCII] MT-32 LCD Display (character 13)
+[ASCII] MT-32 LCD Display (character 14)
+[ASCII] MT-32 LCD Display (character 15)
+[ASCII] MT-32 LCD Display (character 16)
+[ASCII] MT-32 LCD Display (character 17)
+[ASCII] MT-32 LCD Display (character 18)
+[ASCII] MT-32 LCD Display (character 19)
+[ASCII] MT-32 LCD Display (character 2)
+[ASCII] MT-32 LCD Display (character 20)
+[ASCII] MT-32 LCD Display (character 3)
+[ASCII] MT-32 LCD Display (character 4)
+[ASCII] MT-32 LCD Display (character 5)
+[ASCII] MT-32 LCD Display (character 6)
+[ASCII] MT-32 LCD Display (character 7)
+[ASCII] MT-32 LCD Display (character 8)
+[ASCII] MT-32 LCD Display (character 9)
+[ASCII] MTC quarter-frame message type $%.2X
+[ASCII] MTHD
+[ASCII] MThd
+[ASCII] MTrk
+[ASCII] MbP?
+[ASCII] Melodic instrument
+[ASCII] MessageBoxA
+[ASCII] Microsoft Visual C++ Runtime Library
+[ASCII] Miles DLS Software Synthesizer
+[ASCII] Miles Error
+[ASCII] Miles Mixer
+[ASCII] Miles Sound System
+[ASCII] Miles Sound System usage script generated by MSS V6.6a
+[ASCII] Minimum input block size
+[ASCII] MkK?
+[ASCII] MultiByteToWideChar
+[ASCII] N ;H
+[ASCII] N$RQP
+[ASCII] N&E-<4
+[ASCII] N(QR
+[ASCII] N+D$
+[ASCII] N9j 
+[ASCII] N=QR
+[ASCII] NAj 
+[ASCII] NDWQ
+[ASCII] NH%?
+[ASCII] NKeb
+[ASCII] N\PQ
+[ASCII] Name
+[ASCII] Nh_^
+[ASCII] Nhj WQ
+[ASCII] Nl9l
+[ASCII] No PTBL chunk found.
+[ASCII] No codec found for requested input type.
+[ASCII] No codec found for requested output type.
+[ASCII] No valid XMIDI sequences present in file.
+[ASCII] Non-PCM wave data type not supported.
+[ASCII] None
+[ASCII] Not a DLS file.
+[ASCII] Not a WAV file.
+[ASCII] Not a filter provider
+[ASCII] Not a standard MIDI file!
+[ASCII] Not a valid .WAV file
+[ASCII] Not an XMI file.
+[ASCII] Ntu`
+[ASCII] N|QS
+[ASCII] ODSUQ
+[ASCII] OUTPUT LEVEL
+[ASCII] Offset $%.4X: Chunk %s, length $%.4X
+[ASCII] One or more entries not found
+[ASCII] One or more requested entries not found
+[ASCII] OpenFile
+[ASCII] Out of memory
+[ASCII] Out of memory.
+[ASCII] Out of sample handles.
+[ASCII] Out of sequence handles.
+[ASCII] Out of timer handles
+[ASCII] Out of timer handles.
+[ASCII] Output bit rate
+[ASCII] Output channels
+[ASCII] Output file types
+[ASCII] Output sample rate
+[ASCII] Output sample width
+[ASCII] OutputDebugStringA
+[ASCII] OxB;
+[ASCII] P'E=
+[ASCII] P(9=
+[ASCII] P8QR
+[ASCII] P@RQ
+[ASCII] P@UR
+[ASCII] PANPOT
+[ASCII] PARTIAL MUTE
+[ASCII] PARTIAL RESERVE (Part 1)
+[ASCII] PARTIAL RESERVE (Part 2)
+[ASCII] PARTIAL RESERVE (Part 3)
+[ASCII] PARTIAL RESERVE (Part 4)
+[ASCII] PARTIAL RESERVE (Part 5)
+[ASCII] PARTIAL RESERVE (Part 6)
+[ASCII] PARTIAL RESERVE (Part 7)
+[ASCII] PARTIAL RESERVE (Part 8)
+[ASCII] PARTIAL RESERVE (Part R)
+[ASCII] PL_[
+[ASCII] PPPP
+[ASCII] PQRPQR
+[ASCII] PQUSWh
+[ASCII] PQVR
+[ASCII] PROVIDER_query_attribute
+[ASCII] PSh$E
+[ASCII] PSj?
+[ASCII] PWh|L
+[ASCII] Parameter                                               Hex      Decimal
+[ASCII] Patch Memory #%u
+[ASCII] Patch Temporary Area (part %u)
+[ASCII] Patch Write (part 1)
+[ASCII] Patch Write (part 2)
+[ASCII] Patch Write (part 3)
+[ASCII] Patch Write (part 4)
+[ASCII] Patch Write (part 5)
+[ASCII] Patch Write (part 6)
+[ASCII] Patch Write (part 7)
+[ASCII] Patch Write (part 8)
+[ASCII] Percent done
+[ASCII] Pex?0
+[ASCII] Ph$L
+[ASCII] Ph0Q
+[ASCII] Ph@ 
+[ASCII] PhD>
+[ASCII] PhXR
+[ASCII] Ph`U
+[ASCII] Ph`V
+[ASCII] Phd 
+[ASCII] PhlT
+[ASCII] Pipeline filter sample services
+[ASCII] Pitch EG Attack Time              
+[ASCII] Pitch EG Decay Time               
+[ASCII] Pitch EG Key to Decay Time        
+[ASCII] Pitch EG Release Time             
+[ASCII] Pitch EG Sustain Level            
+[ASCII] Pitch EG Velocity to Attack Time  
+[ASCII] Pitch EG to Pitch                 
+[ASCII] Pitch Wheel to Pitch              
+[ASCII] Please contact the application's support team for more information.
+[ASCII] Position
+[ASCII] Program: 
+[ASCII] Px%?
+[ASCII] Q@_]+
+[ASCII] QQSV
+[ASCII] QQSV3
+[ASCII] QQSVW
+[ASCII] QQSVW3
+[ASCII] QQWU
+[ASCII] QRWP
+[ASCII] QSU3
+[ASCII] QSUV
+[ASCII] QSUVW
+[ASCII] QSVWh
+[ASCII] QUUR
+[ASCII] QWRV
+[ASCII] Qh,B
+[ASCII] Qh0i
+[ASCII] Qh@ 
+[ASCII] QhH(
+[ASCII] QueryPerformanceCounter
+[ASCII] QueryPerformanceFrequency
+[ASCII] R6002
+[ASCII] R6008
+[ASCII] R6009
+[ASCII] R6016
+[ASCII] R6017
+[ASCII] R6018
+[ASCII] R6019
+[ASCII] R6024
+[ASCII] R6025
+[ASCII] R6026
+[ASCII] R6027
+[ASCII] R6028
+[ASCII] R6029
+[ASCII] RBRN
+[ASCII] REVERB LEVEL
+[ASCII] REVERB MODE
+[ASCII] REVERB SWITCH
+[ASCII] REVERB TIME
+[ASCII] RIB_alloc_provider_handle
+[ASCII] RIB_enumerate_interface
+[ASCII] RIB_error
+[ASCII] RIB_find_file_provider
+[ASCII] RIB_free_provider_handle
+[ASCII] RIB_free_provider_library
+[ASCII] RIB_load_provider_library
+[ASCII] RIB_register_interface
+[ASCII] RIB_request_interface
+[ASCII] RIB_request_interface_entry
+[ASCII] RIB_type_string
+[ASCII] RIB_unregister_interface
+[ASCII] RIFF
+[ASCII] RIFFt*
+[ASCII] RPN1 to Pitch                     
+[ASCII] RPN2 to Pitch                     
+[ASCII] RPQVW
+[ASCII] RPWS
+[ASCII] RSDS
+[ASCII] RUPQ
+[ASCII] RVPQ
+[ASCII] R_V?
+[ASCII] RaiseException
+[ASCII] Raw source channels
+[ASCII] Raw source sample rate
+[ASCII] Raw source sample width
+[ASCII] ReadFile
+[ASCII] ReleaseMutex
+[ASCII] Requested bit rate
+[ASCII] Requested channels
+[ASCII] Requested sample rate
+[ASCII] Requested sample width
+[ASCII] Reset
+[ASCII] Result = %d
+[ASCII] Result = %f
+[ASCII] Result = %ld
+[ASCII] Result = %lu
+[ASCII] Result = 0x%X
+[ASCII] ResumeThread
+[ASCII] Rh4 
+[ASCII] Rh@ 
+[ASCII] RhT 
+[ASCII] Rhd 
+[ASCII] Rhythm Setup Temporary Area (for Key # %u)
+[ASCII] Rich
+[ASCII] RtlUnwind
+[ASCII] Runtime Error!
+[ASCII] S%A40C
+[ASCII] S0QR
+[ASCII] S;uD
+[ASCII] SD;SH}
+[ASCII] SFVW
+[ASCII] SING error
+[ASCII] SMPTE offset %.3u:%.3u:%.3u %.3u:%.3u
+[ASCII] SQRVWU
+[ASCII] SSSQ
+[ASCII] ST;SX}
+[ASCII] SUV3
+[ASCII] SUVW
+[ASCII] SUVWu
+[ASCII] SUVf
+[ASCII] SUW3
+[ASCII] SVW3
+[ASCII] SVWU
+[ASCII] SVWUj
+[ASCII] SVWj ^
+[ASCII] SVWt'
+[ASCII] SWU3
+[ASCII] SWt7j
+[ASCII] SetCooperativeLevel() failed.
+[ASCII] SetEndOfFile
+[ASCII] SetEnvironmentVariableA
+[ASCII] SetErrorMode
+[ASCII] SetEvent
+[ASCII] SetFilePointer
+[ASCII] SetFormat() failed on primary buffer.
+[ASCII] SetHandleCount
+[ASCII] SetStdHandle
+[ASCII] SetThreadPriority
+[ASCII] SetTimer
+[ASCII] Sj<Y
+[ASCII] Sleep
+[ASCII] Start time: %s
+[ASCII] Structure of Partial # 1 & 2
+[ASCII] Structure of Partial # 3 & 4
+[ASCII] SunMonTueWedThuFriSat
+[ASCII] SuspendThread
+[ASCII] System area
+[ASCII] T$ ;
+[ASCII] T$ P
+[ASCII] T$ Pj
+[ASCII] T$ Q
+[ASCII] T$ R
+[ASCII] T$ RQj
+[ASCII] T$ RSj
+[ASCII] T$ Rj
+[ASCII] T$ S
+[ASCII] T$ WQPR
+[ASCII] T$ _^]
+[ASCII] T$$;
+[ASCII] T$$P
+[ASCII] T$$R
+[ASCII] T$$|
+[ASCII] T$$~c
+[ASCII] T$&f
+[ASCII] T$(;D$
+[ASCII] T$(F
+[ASCII] T$(Pj
+[ASCII] T$(Q
+[ASCII] T$(R
+[ASCII] T$(RP
+[ASCII] T$(i
+[ASCII] T$(j
+[ASCII] T$,P
+[ASCII] T$,R
+[ASCII] T$,RP
+[ASCII] T$,tP
+[ASCII] T$,~
+[ASCII] T$0+
+[ASCII] T$0P
+[ASCII] T$0f
+[ASCII] T$0y
+[ASCII] T$4+
+[ASCII] T$43
+[ASCII] T$4R
+[ASCII] T$4f;
+[ASCII] T$8;
+[ASCII] T$8R
+[ASCII] T$8tP
+[ASCII] T$<3
+[ASCII] T$<;
+[ASCII] T$<R
+[ASCII] T$<RP
+[ASCII] T$<Rh
+[ASCII] T$@RS
+[ASCII] T$@f;
+[ASCII] T$DRQ
+[ASCII] T$DRj
+[ASCII] T$HRP
+[ASCII] T$HRQ
+[ASCII] T$LR
+[ASCII] T$LRP
+[ASCII] T$P;t$H
+[ASCII] T$TR
+[ASCII] T$TSR
+[ASCII] T$Tf
+[ASCII] T$XR
+[ASCII] T$`3
+[ASCII] T$`R
+[ASCII] T$dR
+[ASCII] T$p;
+[ASCII] T$xW
+[ASCII] T$zR
+[ASCII] T04;T$
+[ASCII] T2X2
+[ASCII] TIMB
+[ASCII] TIMBRE
+[ASCII] TIMBRE GROUP
+[ASCII] TIMBRE NAME 1
+[ASCII] TIMBRE NAME 10
+[ASCII] TIMBRE NAME 2
+[ASCII] TIMBRE NAME 3
+[ASCII] TIMBRE NAME 4
+[ASCII] TIMBRE NAME 5
+[ASCII] TIMBRE NAME 6
+[ASCII] TIMBRE NAME 7
+[ASCII] TIMBRE NAME 8
+[ASCII] TIMBRE NAME 9
+[ASCII] TIMBRE NUMBER
+[ASCII] TLOSS error
+[ASCII] TRN_CONCAVE
+[ASCII] TRN_NONE   
+[ASCII] TRN_UNKNOWN (%Xh)
+[ASCII] T_^][Y
+[ASCII] TerminateProcess
+[ASCII] The DirectSound DLL could not be loaded.
+[ASCII] The MSS DLL file is installed in the Windows or Windows system directory - it must be installed in the application directory.
+[ASCII] This application has requested the Runtime to terminate it in an unusual way.
+[ASCII] Timbre Memory #%u
+[ASCII] Timbre Temporary Area (part %u)
+[ASCII] Timbre Temporary Area (part 1-8)
+[ASCII] Timbre Write (part 1)
+[ASCII] Timbre Write (part 2)
+[ASCII] Timbre Write (part 3)
+[ASCII] Timbre Write (part 4)
+[ASCII] Timbre Write (part 5)
+[ASCII] Timbre Write (part 6)
+[ASCII] Timbre Write (part 7)
+[ASCII] Timbre Write (part 8)
+[ASCII] Too many branch point controllers in file.
+[ASCII] Too many simultaneous notes in file.
+[ASCII] Too many timbre request controller pairs in file.
+[ASCII] Too many tracks in MIDI file.
+[ASCII] True
+[ASCII] Trying to use the MSS DLS library with a null driver.
+[ASCII] T~OXu
+[ASCII] U>c{
+[ASCII] U@QRU
+[ASCII] UQRPW
+[ASCII] USER32.dll
+[ASCII] USWR
+[ASCII] UVW3
+[ASCII] UVWt(
+[ASCII] UY =
+[ASCII] Uh(>
+[ASCII] Unable to allocate a sample handle.
+[ASCII] Unable to create file.
+[ASCII] Unable to load DLS memory file.
+[ASCII] Unable to load DLS memory.
+[ASCII] Unable to obtain a sample handle.
+[ASCII] Unable to open file.
+[ASCII] Unable to read file.
+[ASCII] Unable to write to file (disk full?).
+[ASCII] Undefined file error.
+[ASCII] Undefined or illegal status byte $%.2X
+[ASCII] UnhandledExceptionFilter
+[ASCII] Unknown file type.
+[ASCII] Unknown security failure detected!
+[ASCII] Unpaired MIDI note-on event in file.
+[ASCII] Unsupported PCM data format.
+[ASCII] Unsupported wave file format.
+[ASCII] V%A+=
+[ASCII] V9j 
+[ASCII] V@PQR
+[ASCII] VC20XC00U
+[ASCII] VPQW
+[ASCII] VSUQ
+[ASCII] VSUj
+[ASCII] VUUU
+[ASCII] VVVVVUWUUj
+[ASCII] VVVVVj
+[ASCII] VWSP
+[ASCII] VWSQR
+[ASCII] VWSUP
+[ASCII] VWSUPQ
+[ASCII] VWSUQR
+[ASCII] VWSUR
+[ASCII] VWUh
+[ASCII] VWh$
+[ASCII] VWj Y
+[ASCII] VX&?
+[ASCII] V\QR
+[ASCII] Vaj 
+[ASCII] Vh0i
+[ASCII] Vhj PR
+[ASCII] VirtualAlloc
+[ASCII] VirtualFree
+[ASCII] VirtualProtect
+[ASCII] VirtualQuery
+[ASCII] Vol EG Attack Time                
+[ASCII] Vol EG Decay Time                 
+[ASCII] Vol EG Key to Decay Time          
+[ASCII] Vol EG Release Time               
+[ASCII] Vol EG Sustain Level              
+[ASCII] Vol EG Velocity to Attack Time    
+[ASCII] Vol EG to Attenuation             
+[ASCII] Vp_^
+[ASCII] Vt:f
+[ASCII] Vt;f
+[ASCII] V~|_
+[ASCII] W@PQR
+[ASCII] WARNING: Missing $F7 EOX terminator
+[ASCII] WAVE
+[ASCII] WINMM.dll
+[ASCII] WI_[^]
+[ASCII] WRQV
+[ASCII] WSUP
+[ASCII] WSUPQ
+[ASCII] WSUR
+[ASCII] WUUP
+[ASCII] WUVj
+[ASCII] WVS3
+[ASCII] WVj0
+[ASCII] WWWWVSW
+[ASCII] WaitForMultipleObjects
+[ASCII] WaitForSingleObject
+[ASCII] WaveOut - 
+[ASCII] Whxr
+[ASCII] WideCharToMultiByte
+[ASCII] Wj0U
+[ASCII] Wj@3
+[ASCII] Write Request
+[ASCII] WriteFile
+[ASCII] Wt:f
+[ASCII] Wt;f
+[ASCII] W~'3
+[ASCII] X-F=
+[ASCII] X4I+
+[ASCII] XDIR
+[ASCII] XDLS
+[ASCII] XMID
+[ASCII] XMIDI support not enabled.
+[ASCII] Y0h0
+[ASCII] Y0t0
+[ASCII] YF;5
+[ASCII] YYh@
+[ASCII] YYt8
+[ASCII] YYtC
+[ASCII] YYuR
+[ASCII] Y]_^[
+[ASCII] Y_^[
+[ASCII] Yu+Vj
+[ASCII] Y|F9
+[ASCII] Z@UVWt
+[ASCII] [%.02d:%.02d:%.02d.%.03d] %s
+[ASCII] [=wsmpuT
+[ASCII] [_]3
+[ASCII] [_^3
+[ASCII] [_^]
+[ASCII] \$ A
+[ASCII] \$ Q
+[ASCII] \$ u
+[ASCII] \$$3
+[ASCII] \$$t
+[ASCII] \$(A;
+[ASCII] \$<Gf;
+[ASCII] \$@t$
+[ASCII] \$\UW
+[ASCII] \$p;
+[ASCII] \\\\
+[ASCII] ]_^3
+[ASCII] ]_^ZY[
+[ASCII] ]_^[
+[ASCII] ]_^[Y
+[ASCII] ]t7Ht
+[ASCII] ]vQ<)8
+[ASCII] ^[_]
+[ASCII] ^][Y
+[ASCII] ^][t
+[ASCII] ^][t+f
+[ASCII] ^]_3
+[ASCII] ^]f3
+[ASCII] ^_[3
+[ASCII] ^_][
+[ASCII] ^t0f
+[ASCII] _AIL_3D_distance_factor@4
+[ASCII] _AIL_3D_doppler_factor@4
+[ASCII] _AIL_3D_orientation@28
+[ASCII] _AIL_3D_position@16
+[ASCII] _AIL_3D_provider_attribute@12
+[ASCII] _AIL_3D_rolloff_factor@4
+[ASCII] _AIL_3D_room_type@4
+[ASCII] _AIL_3D_sample_attribute@12
+[ASCII] _AIL_3D_sample_cone@16
+[ASCII] _AIL_3D_sample_distances@12
+[ASCII] _AIL_3D_sample_effects_level@4
+[ASCII] _AIL_3D_sample_exclusion@4
+[ASCII] _AIL_3D_sample_length@4
+[ASCII] _AIL_3D_sample_loop_count@4
+[ASCII] _AIL_3D_sample_obstruction@4
+[ASCII] _AIL_3D_sample_occlusion@4
+[ASCII] _AIL_3D_sample_offset@4
+[ASCII] _AIL_3D_sample_playback_rate@4
+[ASCII] _AIL_3D_sample_status@4
+[ASCII] _AIL_3D_sample_volume@4
+[ASCII] _AIL_3D_speaker_type@4
+[ASCII] _AIL_3D_user_data@8
+[ASCII] _AIL_3D_velocity@16
+[ASCII] _AIL_DLS_close@8
+[ASCII] _AIL_DLS_compact@4
+[ASCII] _AIL_DLS_get_info@12
+[ASCII] _AIL_DLS_get_reverb_levels@12
+[ASCII] _AIL_DLS_load_file@12
+[ASCII] _AIL_DLS_load_memory@12
+[ASCII] _AIL_DLS_open@28
+[ASCII] _AIL_DLS_set_reverb_levels@12
+[ASCII] _AIL_DLS_unload@8
+[ASCII] _AIL_HWND@0
+[ASCII] _AIL_MIDI_handle_reacquire@4
+[ASCII] _AIL_MIDI_handle_release@4
+[ASCII] _AIL_MIDI_to_XMI@20
+[ASCII] _AIL_MMX_available@0
+[ASCII] _AIL_WAV_file_write@20
+[ASCII] _AIL_WAV_info@8
+[ASCII] _AIL_XMIDI_master_volume@4
+[ASCII] _AIL_active_3D_sample_count@4
+[ASCII] _AIL_active_sample_count@4
+[ASCII] _AIL_active_sequence_count@4
+[ASCII] _AIL_allocate_3D_sample_handle@4
+[ASCII] _AIL_allocate_file_sample@12
+[ASCII] _AIL_allocate_sample_handle@4
+[ASCII] _AIL_allocate_sequence_handle@4
+[ASCII] _AIL_auto_service_stream@8
+[ASCII] _AIL_auto_update_3D_position@8
+[ASCII] _AIL_background@0
+[ASCII] _AIL_branch_index@8
+[ASCII] _AIL_channel_notes@8
+[ASCII] _AIL_close_3D_listener@4
+[ASCII] _AIL_close_3D_object@4
+[ASCII] _AIL_close_3D_provider@4
+[ASCII] _AIL_close_XMIDI_driver@4
+[ASCII] _AIL_close_digital_driver@4
+[ASCII] _AIL_close_filter@4
+[ASCII] _AIL_close_input@4
+[ASCII] _AIL_close_stream@4
+[ASCII] _AIL_compress_ADPCM@12
+[ASCII] _AIL_compress_ASI@20
+[ASCII] _AIL_compress_DLS@20
+[ASCII] _AIL_controller_value@12
+[ASCII] _AIL_create_wave_synthesizer@16
+[ASCII] _AIL_decompress_ADPCM@12
+[ASCII] _AIL_decompress_ASI@24
+[ASCII] _AIL_delay@4
+[ASCII] _AIL_destroy_wave_synthesizer@4
+[ASCII] _AIL_digital_CPU_percent@4
+[ASCII] _AIL_digital_configuration@16
+[ASCII] _AIL_digital_handle_reacquire@4
+[ASCII] _AIL_digital_handle_release@4
+[ASCII] _AIL_digital_latency@4
+[ASCII] _AIL_digital_master_reverb@16
+[ASCII] _AIL_digital_master_reverb_levels@12
+[ASCII] _AIL_digital_master_volume_level@4
+[ASCII] _AIL_end_3D_sample@4
+[ASCII] _AIL_end_sample@4
+[ASCII] _AIL_end_sequence@4
+[ASCII] _AIL_enumerate_3D_provider_attributes@12
+[ASCII] _AIL_enumerate_3D_providers@12
+[ASCII] _AIL_enumerate_3D_sample_attributes@12
+[ASCII] _AIL_enumerate_filter_attributes@12
+[ASCII] _AIL_enumerate_filter_sample_attributes@12
+[ASCII] _AIL_enumerate_filters@12
+[ASCII] _AIL_extract_DLS@28
+[ASCII] _AIL_file_error@0
+[ASCII] _AIL_file_read@8
+[ASCII] _AIL_file_size@4
+[ASCII] _AIL_file_type@8
+[ASCII] _AIL_file_write@12
+[ASCII] _AIL_filter_DLS_attribute@12
+[ASCII] _AIL_filter_DLS_with_XMI@24
+[ASCII] _AIL_filter_attribute@12
+[ASCII] _AIL_filter_sample_attribute@12
+[ASCII] _AIL_filter_stream_attribute@12
+[ASCII] _AIL_find_DLS@24
+[ASCII] _AIL_get_DirectSound_info@12
+[ASCII] _AIL_get_input_info@4
+[ASCII] _AIL_get_preference@4
+[ASCII] _AIL_get_timer_highest_delay@0
+[ASCII] _AIL_init_sample@4
+[ASCII] _AIL_init_sequence@12
+[ASCII] _AIL_last_error@0
+[ASCII] _AIL_list_DLS@20
+[ASCII] _AIL_list_MIDI@20
+[ASCII] _AIL_load_sample_buffer@16
+[ASCII] _AIL_lock@0
+[ASCII] _AIL_lock_channel@4
+[ASCII] _AIL_lock_mutex@0
+[ASCII] _AIL_map_sequence_channel@12
+[ASCII] _AIL_mem_alloc_lock@4
+[ASCII] _AIL_mem_free_lock@4
+[ASCII] _AIL_mem_use_free@4
+[ASCII] _AIL_mem_use_malloc@4
+[ASCII] _AIL_merge_DLS_with_XMI@16
+[ASCII] _AIL_midiOutClose@4
+[ASCII] _AIL_midiOutOpen@12
+[ASCII] _AIL_minimum_sample_buffer_size@12
+[ASCII] _AIL_ms_count@0
+[ASCII] _AIL_open_3D_listener@4
+[ASCII] _AIL_open_3D_object@4
+[ASCII] _AIL_open_3D_provider@4
+[ASCII] _AIL_open_XMIDI_driver@4
+[ASCII] _AIL_open_digital_driver@16
+[ASCII] _AIL_open_filter@8
+[ASCII] _AIL_open_input@4
+[ASCII] _AIL_open_stream@12
+[ASCII] _AIL_pause_stream@8
+[ASCII] _AIL_primary_digital_driver@4
+[ASCII] _AIL_process_digital_audio@24
+[ASCII] _AIL_quick_copy@4
+[ASCII] _AIL_quick_halt@4
+[ASCII] _AIL_quick_handles@12
+[ASCII] _AIL_quick_load@4
+[ASCII] _AIL_quick_load_and_play@12
+[ASCII] _AIL_quick_load_mem@8
+[ASCII] _AIL_quick_ms_length@4
+[ASCII] _AIL_quick_ms_position@4
+[ASCII] _AIL_quick_play@8
+[ASCII] _AIL_quick_set_low_pass_cut_off@8
+[ASCII] _AIL_quick_set_ms_position@8
+[ASCII] _AIL_quick_set_reverb_levels@12
+[ASCII] _AIL_quick_set_speed@8
+[ASCII] _AIL_quick_set_volume@12
+[ASCII] _AIL_quick_shutdown@0
+[ASCII] _AIL_quick_startup@20
+[ASCII] _AIL_quick_status@4
+[ASCII] _AIL_quick_type@4
+[ASCII] _AIL_quick_unload@4
+[ASCII] _AIL_redbook_close@4
+[ASCII] _AIL_redbook_eject@4
+[ASCII] _AIL_redbook_id@4
+[ASCII] _AIL_redbook_open@4
+[ASCII] _AIL_redbook_open_drive@4
+[ASCII] _AIL_redbook_pause@4
+[ASCII] _AIL_redbook_play@12
+[ASCII] _AIL_redbook_position@4
+[ASCII] _AIL_redbook_resume@4
+[ASCII] _AIL_redbook_retract@4
+[ASCII] _AIL_redbook_set_volume_level@8
+[ASCII] _AIL_redbook_status@4
+[ASCII] _AIL_redbook_stop@4
+[ASCII] _AIL_redbook_track@4
+[ASCII] _AIL_redbook_track_info@16
+[ASCII] _AIL_redbook_tracks@4
+[ASCII] _AIL_redbook_volume_level@4
+[ASCII] _AIL_register_3D_EOS_callback@8
+[ASCII] _AIL_register_EOB_callback@8
+[ASCII] _AIL_register_EOF_callback@8
+[ASCII] _AIL_register_EOS_callback@8
+[ASCII] _AIL_register_ICA_array@8
+[ASCII] _AIL_register_SOB_callback@8
+[ASCII] _AIL_register_beat_callback@8
+[ASCII] _AIL_register_event_callback@8
+[ASCII] _AIL_register_prefix_callback@8
+[ASCII] _AIL_register_sequence_callback@8
+[ASCII] _AIL_register_stream_callback@8
+[ASCII] _AIL_register_timbre_callback@8
+[ASCII] _AIL_register_timer@4
+[ASCII] _AIL_register_trigger_callback@8
+[ASCII] _AIL_release_3D_sample_handle@4
+[ASCII] _AIL_release_all_timers@0
+[ASCII] _AIL_release_channel@8
+[ASCII] _AIL_release_sample_handle@4
+[ASCII] _AIL_release_sequence_handle@4
+[ASCII] _AIL_release_timer_handle@4
+[ASCII] _AIL_request_EOB_ASI_reset@8
+[ASCII] _AIL_resume_3D_sample@4
+[ASCII] _AIL_resume_sample@4
+[ASCII] _AIL_resume_sequence@4
+[ASCII] _AIL_sample_buffer_info@20
+[ASCII] _AIL_sample_buffer_ready@4
+[ASCII] _AIL_sample_granularity@4
+[ASCII] _AIL_sample_loop_count@4
+[ASCII] _AIL_sample_low_pass_cut_off@4
+[ASCII] _AIL_sample_ms_position@12
+[ASCII] _AIL_sample_playback_rate@4
+[ASCII] _AIL_sample_position@4
+[ASCII] _AIL_sample_reverb_levels@12
+[ASCII] _AIL_sample_status@4
+[ASCII] _AIL_sample_user_data@8
+[ASCII] _AIL_sample_volume_levels@12
+[ASCII] _AIL_sample_volume_pan@12
+[ASCII] _AIL_send_channel_voice_message@20
+[ASCII] _AIL_send_sysex_message@8
+[ASCII] _AIL_sequence_loop_count@4
+[ASCII] _AIL_sequence_ms_position@12
+[ASCII] _AIL_sequence_position@12
+[ASCII] _AIL_sequence_status@4
+[ASCII] _AIL_sequence_tempo@4
+[ASCII] _AIL_sequence_user_data@8
+[ASCII] _AIL_sequence_volume@4
+[ASCII] _AIL_serve@0
+[ASCII] _AIL_service_stream@8
+[ASCII] _AIL_set_3D_distance_factor@8
+[ASCII] _AIL_set_3D_doppler_factor@8
+[ASCII] _AIL_set_3D_orientation@28
+[ASCII] _AIL_set_3D_position@16
+[ASCII] _AIL_set_3D_provider_preference@12
+[ASCII] _AIL_set_3D_rolloff_factor@8
+[ASCII] _AIL_set_3D_room_type@8
+[ASCII] _AIL_set_3D_sample_cone@16
+[ASCII] _AIL_set_3D_sample_distances@12
+[ASCII] _AIL_set_3D_sample_effects_level@8
+[ASCII] _AIL_set_3D_sample_exclusion@8
+[ASCII] _AIL_set_3D_sample_file@8
+[ASCII] _AIL_set_3D_sample_info@8
+[ASCII] _AIL_set_3D_sample_loop_block@12
+[ASCII] _AIL_set_3D_sample_loop_count@8
+[ASCII] _AIL_set_3D_sample_obstruction@8
+[ASCII] _AIL_set_3D_sample_occlusion@8
+[ASCII] _AIL_set_3D_sample_offset@8
+[ASCII] _AIL_set_3D_sample_playback_rate@8
+[ASCII] _AIL_set_3D_sample_preference@12
+[ASCII] _AIL_set_3D_sample_volume@8
+[ASCII] _AIL_set_3D_speaker_type@8
+[ASCII] _AIL_set_3D_user_data@12
+[ASCII] _AIL_set_3D_velocity@20
+[ASCII] _AIL_set_3D_velocity_vector@16
+[ASCII] _AIL_set_DLS_processor@12
+[ASCII] _AIL_set_DirectSound_HWND@8
+[ASCII] _AIL_set_XMIDI_master_volume@8
+[ASCII] _AIL_set_digital_driver_processor@12
+[ASCII] _AIL_set_digital_master_reverb@16
+[ASCII] _AIL_set_digital_master_reverb_levels@12
+[ASCII] _AIL_set_digital_master_room_type@8
+[ASCII] _AIL_set_digital_master_volume_level@8
+[ASCII] _AIL_set_error@4
+[ASCII] _AIL_set_file_async_callbacks@20
+[ASCII] _AIL_set_file_callbacks@16
+[ASCII] _AIL_set_filter_DLS_preference@12
+[ASCII] _AIL_set_filter_preference@12
+[ASCII] _AIL_set_filter_sample_preference@12
+[ASCII] _AIL_set_filter_stream_preference@12
+[ASCII] _AIL_set_input_state@8
+[ASCII] _AIL_set_named_sample_file@20
+[ASCII] _AIL_set_preference@8
+[ASCII] _AIL_set_redist_directory@4
+[ASCII] _AIL_set_sample_address@12
+[ASCII] _AIL_set_sample_adpcm_block_size@8
+[ASCII] _AIL_set_sample_file@12
+[ASCII] _AIL_set_sample_loop_block@12
+[ASCII] _AIL_set_sample_loop_count@8
+[ASCII] _AIL_set_sample_low_pass_cut_off@8
+[ASCII] _AIL_set_sample_ms_position@8
+[ASCII] _AIL_set_sample_playback_rate@8
+[ASCII] _AIL_set_sample_position@8
+[ASCII] _AIL_set_sample_processor@12
+[ASCII] _AIL_set_sample_reverb_levels@12
+[ASCII] _AIL_set_sample_type@12
+[ASCII] _AIL_set_sample_user_data@12
+[ASCII] _AIL_set_sample_volume_levels@12
+[ASCII] _AIL_set_sample_volume_pan@12
+[ASCII] _AIL_set_sequence_loop_count@8
+[ASCII] _AIL_set_sequence_ms_position@8
+[ASCII] _AIL_set_sequence_tempo@12
+[ASCII] _AIL_set_sequence_user_data@12
+[ASCII] _AIL_set_sequence_volume@12
+[ASCII] _AIL_set_stream_loop_block@12
+[ASCII] _AIL_set_stream_loop_count@8
+[ASCII] _AIL_set_stream_low_pass_cut_off@8
+[ASCII] _AIL_set_stream_ms_position@8
+[ASCII] _AIL_set_stream_playback_rate@8
+[ASCII] _AIL_set_stream_position@8
+[ASCII] _AIL_set_stream_processor@12
+[ASCII] _AIL_set_stream_reverb_levels@12
+[ASCII] _AIL_set_stream_user_data@12
+[ASCII] _AIL_set_stream_volume_levels@12
+[ASCII] _AIL_set_stream_volume_pan@12
+[ASCII] _AIL_set_timer_divisor@8
+[ASCII] _AIL_set_timer_frequency@8
+[ASCII] _AIL_set_timer_period@8
+[ASCII] _AIL_set_timer_user@8
+[ASCII] _AIL_shutdown@0
+[ASCII] _AIL_size_processed_digital_audio@16
+[ASCII] _AIL_start_3D_sample@4
+[ASCII] _AIL_start_all_timers@0
+[ASCII] _AIL_start_sample@4
+[ASCII] _AIL_start_sequence@4
+[ASCII] _AIL_start_stream@4
+[ASCII] _AIL_start_timer@4
+[ASCII] _AIL_startup@0
+[ASCII] _AIL_stop_3D_sample@4
+[ASCII] _AIL_stop_all_timers@0
+[ASCII] _AIL_stop_sample@4
+[ASCII] _AIL_stop_sequence@4
+[ASCII] _AIL_stop_timer@4
+[ASCII] _AIL_stream_info@20
+[ASCII] _AIL_stream_loop_count@4
+[ASCII] _AIL_stream_low_pass_cut_off@4
+[ASCII] _AIL_stream_ms_position@12
+[ASCII] _AIL_stream_playback_rate@4
+[ASCII] _AIL_stream_position@4
+[ASCII] _AIL_stream_reverb_levels@12
+[ASCII] _AIL_stream_status@4
+[ASCII] _AIL_stream_user_data@8
+[ASCII] _AIL_stream_volume_levels@12
+[ASCII] _AIL_stream_volume_pan@12
+[ASCII] _AIL_true_sequence_channel@8
+[ASCII] _AIL_unlock@0
+[ASCII] _AIL_unlock_mutex@0
+[ASCII] _AIL_update_3D_position@8
+[ASCII] _AIL_us_count@0
+[ASCII] _AIL_waveOutClose@4
+[ASCII] _AIL_waveOutOpen@16
+[ASCII] _DLSMSSGetCPU@4
+[ASCII] _DllMain@12
+[ASCII] _MIX_RIB_MAIN@8
+[ASCII] _RIB_Main@8
+[ASCII] _RIB_enumerate_providers@12
+[ASCII] _RIB_find_file_dec_provider@20
+[ASCII] _RIB_find_files_provider@20
+[ASCII] _RIB_find_provider@12
+[ASCII] _RIB_load_application_providers@4
+[ASCII] _RIB_load_static_provider_library@8
+[ASCII] _RIB_provider_system_data@8
+[ASCII] _RIB_provider_user_data@8
+[ASCII] _RIB_set_provider_system_data@12
+[ASCII] _RIB_set_provider_user_data@12
+[ASCII] _[^]
+[ASCII] _][Y
+[ASCII] _][^
+[ASCII] _][t
+[ASCII] _^H#
+[ASCII] _^[Y
+[ASCII] _^[]
+[ASCII] _^]3
+[ASCII] _^]H
+[ASCII] _^]Y
+[ASCII] _^][
+[ASCII] _^][Y
+[ASCII] _^][YY
+[ASCII] _^][t
+[ASCII] _^]f
+[ASCII] _^]f3
+[ASCII] _^]t
+[ASCII] _______________________________________________________ ________ _____________
+[ASCII] ____________________________________________________________________________
+[ASCII] _______________________________________________________________________________
+[ASCII] _cabs
+[ASCII] _hypot
+[ASCII] _logb
+[ASCII] _nextafter
+[ASCII] _t@3
+[ASCII] `.rdata
+[ASCII] `MSSMIXER
+[ASCII] `h````
+[ASCII] aDJ=
+[ASCII] acos
+[ASCII] all notes off
+[ASCII] asin
+[ASCII] atan
+[ASCII] atan2
+[ASCII] auxGetDevCapsA
+[ASCII] auxGetNumDevs
+[ASCII] auxGetVolume
+[ASCII] auxSetVolume
+[ASCII] balance controller %s = %.3u
+[ASCII] breath controller %s = %.3u
+[ASCII] btFHt+
+[ASCII] c?e2
+[ASCII] ceil
+[ASCII] celeste (detune) depth = %.3u
+[ASCII] channel pressure %.3u applied
+[ASCII] chorus depth = %.3u
+[ASCII] continue execution and must now be terminated.
+[ASCII] copyright notice "
+[ASCII] corrupted the program's internal state.  The program cannot safely
+[ASCII] cosh
+[ASCII] cue point "
+[ASCII] damper pedal (sustain) = %s
+[ASCII] data
+[ASCII] data decrement
+[ASCII] data entry %s = %.3u
+[ASCII] data increment
+[ASCII] data;
+[ASCII] datau
+[ASCII] dummy (ignored if received) (offset $00 $07)
+[ASCII] dummy (ignored if received) (offset $00 $0A)
+[ASCII] dummy (ignored if received) (offset $00 $0B)
+[ASCII] dummy (ignored if received) (offset $00 $0C)
+[ASCII] dummy (ignored if received) (offset $00 $0D)
+[ASCII] dummy (ignored if received) (offset $00 $0E)
+[ASCII] dummy (ignored if received) (offset $00 $0F)
+[ASCII] dummy (offset $00 $07)
+[ASCII] e+000
+[ASCII] eYt*F
+[ASCII] end of track
+[ASCII] exp10
+[ASCII] exp2
+[ASCII] expression controller %s = %.3u
+[ASCII] external effects depth = %.3u
+[ASCII] f#I=
+[ASCII] f9-(
+[ASCII] f95@c
+[ASCII] f9:t6F
+[ASCII] f9=(
+[ASCII] f9T$
+[ASCII] fabs
+[ASCII] fact
+[ASCII] floor
+[ASCII] fmod
+[ASCII] fmt 
+[ASCII] fmt ;
+[ASCII] fmt f
+[ASCII] fmt u
+[ASCII] foot controller %s = %.3u
+[ASCII] frexp
+[ASCII] g:"(
+[ASCII] general purpose controller #1 %s = %.3u
+[ASCII] general purpose controller #2 %s = %.3u
+[ASCII] general purpose controller #3 %s = %.3u
+[ASCII] general purpose controller #4 %s = %.3u
+[ASCII] general purpose controller #5 = %.3u
+[ASCII] general purpose controller #6 = %.3u
+[ASCII] general purpose controller #7 = %.3u
+[ASCII] general purpose controller #8 = %.3u
+[ASCII] gfff
+[ASCII] h(VW
+[ASCII] hI{L[
+[ASCII] hb?O2
+[ASCII] hold 2 = %s
+[ASCII] i%*+ 
+[ASCII] ins 
+[ASCII] ins u
+[ASCII] instrument name "
+[ASCII] internal state.  The program cannot safely continue execution and must
+[ASCII] j PR
+[ASCII] j&QW
+[ASCII] j?^;
+[ASCII] j@PQ
+[ASCII] j@QR
+[ASCII] j@RP
+[ASCII] jdPW
+[ASCII] jd_Fj
+[ASCII] jePW
+[ASCII] junk
+[ASCII] junku
+[ASCII] k7+%
+[ASCII] k:UG
+[ASCII] kU'9
+[ASCII] key signature %u %u
+[ASCII] l$ Vj}
+[ASCII] l$ hp>
+[ASCII] l$$t.
+[ASCII] l$(V
+[ASCII] l$,V
+[ASCII] l$0UQRP
+[ASCII] l$0t
+[ASCII] l$4+
+[ASCII] l$4VW
+[ASCII] l$8u1;
+[ASCII] l$Lf
+[ASCII] lart
+[ASCII] ldexp
+[ASCII] lins
+[ASCII] local control %s
+[ASCII] log10
+[ASCII] log2
+[ASCII] lrgn
+[ASCII] ls1=
+[ASCII] lstrcatA
+[ASCII] lyric "
+[ASCII] m1WY$
+[ASCII] main volume %s = %.3u
+[ASCII] marker "
+[ASCII] mciSendCommandA
+[ASCII] meta-event: 
+[ASCII] midiOutClose
+[ASCII] midiOutLongMsg
+[ASCII] midiOutOpen
+[ASCII] midiOutOpen() failed.
+[ASCII] midiOutPrepareHeader
+[ASCII] midiOutPrepareHeader() failed, code $%X
+[ASCII] midiOutReset
+[ASCII] midiOutShortMsg
+[ASCII] midiOutUnprepareHeader
+[ASCII] mixerClose
+[ASCII] mixerGetControlDetailsA
+[ASCII] mixerGetLineControlsA
+[ASCII] mixerGetLineInfoA
+[ASCII] mixerGetNumDevs
+[ASCII] mixerOpen
+[ASCII] mixerSetControlDetails
+[ASCII] modf
+[ASCII] modulation controller %s = %.3u
+[ASCII] mono
+[ASCII] mono mode on, %.3u channels
+[ASCII] mscoree.dll
+[ASCII] mss32.dll
+[ASCII] n0v0
+[ASCII] non-registered parameter LSB %.3u selected
+[ASCII] non-registered parameter MSB %.3u selected
+[ASCII] note %.3u off
+[ASCII] note %.3u off, release velocity %.3u
+[ASCII] note %.3u on, attack velocity %.3u
+[ASCII] now be terminated.
+[ASCII] np?z 
+[ASCII] n{;=
+[ASCII] omni mode off
+[ASCII] omni mode on
+[ASCII] p0w0
+[ASCII] p4"%
+[ASCII] pan controller %s = %.3u
+[ASCII] pcm 
+[ASCII] pcm u
+[ASCII] phaser depth = %.3u
+[ASCII] pitch wheel set to %.5u
+[ASCII] pnJ=
+[ASCII] poly mode on
+[ASCII] polyphonic key pressure %.3u applied to note %.3u
+[ASCII] portamento = %s
+[ASCII] portamento time %s = %.3u
+[ASCII] ppxxxx
+[ASCII] program change to %.3u
+[ASCII] r7Yr7=
+[ASCII] registered parameter LSB %.3u selected
+[ASCII] registered parameter MSB %.3u selected
+[ASCII] reset all controllers
+[ASCII] rgn 
+[ASCII] rgn u
+[ASCII] s"95
+[ASCII] s3base.dll
+[ASCII] sH8F
+[ASCII] sL;M
+[ASCII] sU0&?W
+[ASCII] sW8E
+[ASCII] sequence number %lu
+[ASCII] sequence/track name "
+[ASCII] sinh
+[ASCII] soft pedal = %s
+[ASCII] song position pointer = %.5u
+[ASCII] song select = %.3u
+[ASCII] sostenuto %s
+[ASCII] sqrt
+[ASCII] stereo (ILLEGAL)
+[ASCII] stream_background
+[ASCII] system exclusive message, type $F0
+[ASCII] system exclusive message, type $F7
+[ASCII] t W3
+[ASCII] t WW
+[ASCII] t!;^Xu
+[ASCII] t!PV
+[ASCII] t!SS9]
+[ASCII] t"WV
+[ASCII] t#SSUP
+[ASCII] t$ ;
+[ASCII] t$ SV
+[ASCII] t$ W
+[ASCII] t$$VSS
+[ASCII] t$$W
+[ASCII] t$(3
+[ASCII] t$(W
+[ASCII] t$(t
+[ASCII] t$(tBf
+[ASCII] t$(u
+[ASCII] t$,B3
+[ASCII] t$0W
+[ASCII] t$4H
+[ASCII] t$8k
+[ASCII] t$@s
+[ASCII] t$@}
+[ASCII] t$HW
+[ASCII] t$H|*
+[ASCII] t$h;
+[ASCII] t&9(t"
+[ASCII] t&:a
+[ASCII] t&W3
+[ASCII] t)<*u
+[ASCII] t*;=Lq
+[ASCII] t+Ht$Ht
+[ASCII] t-9]
+[ASCII] t.;t$$t(
+[ASCII] t.H;
+[ASCII] t.hX>
+[ASCII] t1It
+[ASCII] t29T
+[ASCII] t2WWVPVSW
+[ASCII] t5Ht&-=
+[ASCII] t5Ht&Ht
+[ASCII] t5h a
+[ASCII] t6Ht*Ht
+[ASCII] t6W3
+[ASCII] t6h a
+[ASCII] t7VP
+[ASCII] t9f9
+[ASCII] t9hP
+[ASCII] t:Ht+
+[ASCII] t:f9
+[ASCII] t;9\
+[ASCII] t>h !
+[ASCII] t?,&
+[ASCII] t?Hu
+[ASCII] t?xH
+[ASCII] t@VW
+[ASCII] tCBNu
+[ASCII] tCVj
+[ASCII] tF9^x
+[ASCII] tLFHu
+[ASCII] tLVV
+[ASCII] tLVv
+[ASCII] tO9W
+[ASCII] tPSW
+[ASCII] tRBNu
+[ASCII] tSj=V
+[ASCII] tVWV
+[ASCII] tWHt4H
+[ASCII] tYVU
+[ASCII] t]HtN
+[ASCII] tanh
+[ASCII] tbSV
+[ASCII] tdWh
+[ASCII] temp.dls
+[ASCII] tempo in uS/MIDI quarter-note = %lu
+[ASCII] text "
+[ASCII] tfVj
+[ASCII] thHt2
+[ASCII] tiVj
+[ASCII] time signature %u/%u, c = %.3u, b = %.3u
+[ASCII] timeGetTime
+[ASCII] tremolo depth = %.3u
+[ASCII] tuHt<H
+[ASCII] tune request
+[ASCII] tyf9
+[ASCII] u!K=
+[ASCII] u%hp(
+[ASCII] u)SV
+[ASCII] u)h(A
+[ASCII] u1hlK
+[ASCII] u3h(
+[ASCII] u5Ht
+[ASCII] u:9U
+[ASCII] u>9U
+[ASCII] u?9U
+[ASCII] u?^p?o4
+[ASCII] uGSU
+[ASCII] uMSW
+[ASCII] uU9]
+[ASCII] uXO=
+[ASCII] uXUUU
+[ASCII] ui9U
+[ASCII] uiS3
+[ASCII] uiSj
+[ASCII] undefined controller #%.3u, value = %.3u
+[ASCII] undefined event code $%.2X
+[ASCII] user32.dll
+[ASCII] uuVW
+[ASCII] u}h`>
+[ASCII] v"</t
+[ASCII] v%_^]
+[ASCII] vHt&f
+[ASCII] vort_dls.dll
+[ASCII] wave
+[ASCII] waveInAddBuffer
+[ASCII] waveInAddBuffer() failed, code = 0x%X
+[ASCII] waveInClose
+[ASCII] waveInOpen
+[ASCII] waveInOpen() failed, code = 0x%X
+[ASCII] waveInPrepareHeader
+[ASCII] waveInPrepareHeader() failed, code = 0x%X
+[ASCII] waveInReset
+[ASCII] waveInStart
+[ASCII] waveInStart() failed, code = 0x%X
+[ASCII] waveInUnprepareHeader
+[ASCII] waveOutClose
+[ASCII] waveOutGetDevCapsA
+[ASCII] waveOutGetID
+[ASCII] waveOutOpen
+[ASCII] waveOutOpen() failed.
+[ASCII] waveOutPrepareHeader
+[ASCII] waveOutReset
+[ASCII] waveOutUnprepareHeader
+[ASCII] waveOutWrite
+[ASCII] waveu
+[ASCII] waveu(
+[ASCII] waveu/
+[ASCII] waveu0
+[ASCII] waveu3
+[ASCII] wsprintfA
+[ASCII] wvpl
+[ASCII] wvpluk
+[ASCII] wvplul
+[ASCII] w}?0
+[ASCII] x_^][Y
+[ASCII] y""*
+[ASCII] y1~?|"
+[ASCII] yu(j
+[ASCII] z1}B
+[ASCII] z?aUY
+[ASCII] zc%C1
+[ASCII] zyC7
+[ASCII] {4Wf
+[ASCII] {^C=
+[ASCII] |";5X@
+[ASCII] |$ :_
+[ASCII] |$ t=f
+[ASCII] |$ tBf
+[ASCII] |$ tCf
+[ASCII] |$ tGf
+[ASCII] |$$3
+[ASCII] |$$Iu
+[ASCII] |$$Wj
+[ASCII] |$$t<f
+[ASCII] |$$tGf
+[ASCII] |$$tHf
+[ASCII] |$%Du
+[ASCII] |$&3u
+[ASCII] |$( u
+[ASCII] |$(j
+[ASCII] |$(t0
+[ASCII] |$(tLf
+[ASCII] |$(v
+[ASCII] |$,E
+[ASCII] |$,tLf
+[ASCII] |$6f
+[ASCII] |$8t:
+[ASCII] |$D3
+[ASCII] |$L9
+[ASCII] |$L9,
+[ASCII] |$d;
+[ASCII] |%;5X@
+[ASCII] |)P!?Ua0
+[ASCII] |:;5X@
+[ASCII] |;;5X@
+[ASCII] |W8A=
+[ASCII] }0tA
+[ASCII] }~:f
+[ASCII] ~ SU3
+[ASCII] ~'WP
+[ASCII] ~*L=
+[ASCII] ~+9]
+[ASCII] ~0_^
+[ASCII] ~8_]
+[ASCII] ~>9]
+[ASCII] ~>SV3
+[ASCII] ~@t:f9
+[ASCII] ~huB
+[ASCII] ~t~.U
+[UTF16]                                  H
+[UTF16]          (((((                  H
+[UTF16]          h((((                  H
+[UTF16]  !"#$%&'()*+,-./0123456789:;<=>?@BCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+[UTF16] !.=JXe
+[UTF16] !7Mcy
+[UTF16] "%)-27<BIPXakv
+[UTF16] ")18
+[UTF16] #.8BL
+[UTF16] $<Tm
+[UTF16] $jjj
+[UTF16] %4CRap
+[UTF16] &.7?
+[UTF16] &2=HS
+[UTF16] 'B\x
+[UTF16] (null)
+[UTF16] )2;D
+[UTF16] )9JZk{
+[UTF16] +8DQ]
+[UTF16] -?Rdv
+[UTF16] 040904E4
+[UTF16] 2FZn
+[UTF16] 6.6a
+[UTF16] 6.6a-Copyright (C) 1991-2004, RAD Game Tools, Inc.
+[UTF16] Comments
+[UTF16] CompanyName
+[UTF16] Copyright (C) 1991-2004, RAD Game Tools, Inc.
+[UTF16] FileDescription
+[UTF16] FileVersion
+[UTF16] Ijjj
+[UTF16] LegalCopyright
+[UTF16] LegalTrademarks
+[UTF16] Miles Sound System
+[UTF16] Miles Sound System is a trademark of RAD Game Tools, Inc.
+[UTF16] ProductName
+[UTF16] ProductVersion
+[UTF16] RAD Game Tools, Inc.
+[UTF16] StringFileInfo
+[UTF16] Thank you for using Miles!
+[UTF16] VS_VERSION_INFO
+[UTF16] jjjj

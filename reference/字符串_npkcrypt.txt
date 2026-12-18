@@ -1,0 +1,65 @@
+# npkcrypt.vxd 字符串（读取前 8388608 字节）
+# 总计 62 条（ASCII + UTF-16LE，长度>=4）
+
+[ASCII]  _^[]
+[ASCII] !"#$%&'()
+[ASCII] !@#$%^&*()_+
+[ASCII] !This program cannot be run in DOS mode.
+[ASCII] $SVW
+[ASCII] %02x
+[ASCII] 'nPKCrypt VxD for Microsoft Windows9x/ME
+[ASCII] 040904B0
+[ASCII] 1234567890-=
+[ASCII] 1234567890-^
+[ASCII] 1vsR2vsR3vsR
+[ASCII] 2006. 11. 30. 1
+[ASCII] 5. 0. 0. 0
+[ASCII] 5uP3
+[ASCII] :jPh
+[ASCII] ASDFGHJKL+*
+[ASCII] ASDFGHJKL:"~
+[ASCII] CompanyName
+[ASCII] Copyright (C) INCA Internet. 2000-2006
+[ASCII] D:\MyProject\nPKCrypt\bin\debug\i386\checked\npkcrypt.pdb
+[ASCII] FileDescription
+[ASCII] FileVersion
+[ASCII] ICOD
+[ASCII] INCA Internet Co., Ltd.
+[ASCII] InternalName
+[ASCII] LCOD`
+[ASCII] LegalCopyright
+[ASCII] NB10
+[ASCII] NPKCRYPT
+[ASCII] NPKCRYPT_DDB
+[ASCII] OriginalFilename
+[ASCII] ProductName
+[ASCII] ProductVersion
+[ASCII] QSVW
+[ASCII] QWERTYUIOP`{
+[ASCII] QWERTYUIOP{}
+[ASCII] QZ^&
+[ASCII] Rich!
+[ASCII] StringFileInfo
+[ASCII] Translation
+[ASCII] VS_VERSION_INFO
+[ASCII] VarFileInfo
+[ASCII] Y[ZXQ
+[ASCII] \zxcvbnm,./
+[ASCII] ]zxcvbnm,./
+[ASCII] _^[]
+[ASCII] `_^[]
+[ASCII] `u03
+[ASCII] asdfghjkl;'`
+[ASCII] asdfghjkl;:
+[ASCII] d_^[]
+[ASCII] nProtect KeyCrypt Driver
+[ASCII] npkcrypt.vxd
+[ASCII] qwertyuiop@[
+[ASCII] qwertyuiop[]
+[ASCII] t$0Q
+[ASCII] verPP
+[ASCII] |ZXCVBNM<>?
+[ASCII] }ZXCVBNM<>?
+[UTF16] #'+/37;?CGKOSW[_cg
+[UTF16] 1AUjz
+[UTF16] 6OZs~
