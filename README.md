@@ -1,119 +1,131 @@
 # L1J-Client — 天堂1（Lineage 1）客户端完整源码树
 
-本仓库是**原闭源客户端的全量逆向还原**：游戏本体、厂商登录器、注入 DLL、自实现 ddraw、
-自研启动器、资源格式与重建工具链，全部以源码/可复现脚本形式给出，不留未知项。
+本仓库是原闭源客户端 `TW13032701.bin` 的**逆向还原 + 无壳重建 + 自研启动链**：
+游戏本体全量反编译（17,057 函数）、脱壳重建工具链、资源容器工具、自研启动器（Rust）完整源码，
+全部以源码 / 可复现脚本给出。
 
-- 原客户端：`TW13032701.bin`（NCsoft Lineage TW 2011-09-06，32 位，私有壳，磁盘 2.58 MB / 内存 9.1 MB）
-- 语言：简体中文 GBK
-- 协议层：L1J-TW 3.80C 系
+> 版本：2026-12-19 终版
+
+| 项 | 现状 |
+|---|---|
+| 游戏本体 | `TW13032701.bin` 已**无壳重建**：9,159,168 B、md5 `cfb103ed6e0bb4f973796c0ba469c813`、5 节 `.text/.data/.pack/.shell/.imp`、OEP `0x6CDA75`、PE 头 5.0；`tools/unpack/build.py` 可逐字节复现（md5 自检） |
+| 与原版一致性 | 与原版基线截图逐像素比对：除公告栏滚动相位（动态文本）外 **0 像素差**；带 1200×900 窗口模式 `lineage.cfg` 时窗口 1206×929（客户区 1200×900，PE 头 5.0 修复后的边框度量），无 `lineage.cfg` 时与原版一样以 1920×1080 全屏打开；标题栏 Lineage 红标、公告字色/行距一致 |
+| 启动链 | 自研 `Login.exe`（Rust）直启 `TW13032701.bin <十进制IP>` + 挂起注入 `login.dll`；**厂商登录器外壳 `login_old.exe` / `quiet.dll` / `servers.ini` 已退役** |
+| 仍为厂商件 | 只剩 `login.dll`（656 KB，登录窗 + 本地中继；反编译在 `src/login_dll/`，阶段 2 用自研实现替换） |
+| 客户端安装目录 | `E:/天堂备份文件/自研客户端`（当前部署 `TW13032701.bin` = md5 `cfb103ed…`，`Login.exe` = md5 `0be9ca99…`） |
 
 ---
 
 ## 目录结构
 
 ```
-docs/            架构、脱壳重建、资源格式、登录链、逆向方法论与踩坑
+docs/            架构总览、脱壳与重建、资源格式、启动与登录链、逆向方法论、保护件
 src/
-  game/          游戏本体全量反编译 C（Ghidra 导出，按 64KB 地址段分文件 + functions.tsv 索引）
-  login_old/     厂商登录器 login_old.exe 反编译
-  login_dll/     厂商 login.dll / login_old.dll 反编译
-  quiet_dll/     厂商 quiet.dll 反编译
+  game/          游戏本体全量反编译 C（17,057 函数，Ghidra 导出，按 64KB 地址段分文件 + functions.tsv 索引）
+  login_old/     厂商登录器 login_old.exe 反编译（已退役，仅作历史/参考）
+  login_dll/     厂商 login.dll / login_old.dll 反编译（阶段 2 自研替换的参考）
+  quiet_dll/     厂商 quiet.dll 反编译（已退役）
   ddraw/         客户端自实现 ddraw.dll（DirectDraw→GDI）反编译
-  dlls/          D3DImm / IJL15 / RegLin / npkcrypt / Oreans 等附属模块反编译
-  launcher/      自研启动器（Rust）完整源码
+  dlls/          D3DImm / IJL15 / Mss32 / RegLin / npkcrypt / Oreans 等附属模块反编译
+  launcher/      自研启动器完整源码（Rust，与 l1j-launcher 仓库 main 同步：直启链 + 更新 + 选区 + l1pak）
 tools/
-  unpack/        脱壳与无壳重建脚本（转储 → 导入解析 → 构建计划 → 组装 PE）
+  unpack/        脱壳与无壳重建工具链（OEP 干净转储 → 调用点重映射 → 组装 PE）+ 数据表
   ghidra/        Ghidra headless 反编译脚本
-  resource/      资源容器（Sprite/Tile/Text pak+idx、map s32）解析工具
+  resource/      资源容器（Sprite/Tile/Text pak+idx、map s32）解析工具（l1eat / paktools / pakcore）
+  verify/        回归验证脚本（图标/窗口尺寸、截图像素比对）
 reference/       字符串表、模块索引、函数索引等原始素材
 ```
 
 ---
 
-## 一、游戏本体：脱壳与重建（已完成，可运行）
+## 一、游戏本体：脱壳与无壳重建（已完成，可复现）
 
-### 关键结论
+### 关键值
 
 | 项 | 值 |
 |---|---|
-| 原始入口（壳） | `Win32StartAddress = 0xCB0000` |
+| 原文件 | `TW13032701.bin`（2,582,376 B，Oreans 私有壳；NCsoft Lineage TW 2011-09-06；32 位） |
 | **真实 OEP** | **`0x6CDA75`** = `call __security_init_cookie(0x6CDF5E)` + `jmp __tmainCRTStartup(0x6CD756)` |
-| 代码区 | `0x401000 .. 0x6E6000` |
-| 镜像范围 | `0x400000 .. 0xCB1000`（SizeOfImage 0x8B1000） |
-| 原 IAT | `0x70D030 .. 0x70DA00`，609 个非零槽，18 组 |
+| 内存镜像 | `0x400000 .. 0xCB1000`（SizeOfImage `0x8B1000`） |
+| 重建产物 | `TW13032701_unpacked.exe`：**9,159,168 B**，md5 `cfb103ed6e0bb4f973796c0ba469c813` |
+| 节表 | `.text`(0x1000/0x5E4000) `.data`(0x5E5000/0x5C000，含原资源目录) `.pack`(0x641000/0x26F000) `.shell`(0x8B0000/0x1000) `.imp`(0x8B1000/0xC000) |
+| 大小 | SizeOfHeaders `0x200`、SizeOfImage `0x8BD000` |
+| PE 头 | OS/子系统版本 **5.0**（原版值） |
+| 导入 | 23 个 DLL / 603 个导入函数；`.imp` 内 113 个槽位段 + 603 个 `FF 25` 桩；加载后共 1,212 个导入解析（603 桩 + 609 原 IAT 槽） |
+| 调用点 | 6,986 处 `E8/E9` 改为指向 `.imp` 桩 |
+| 运行期补丁 | `0x4D5AF2`（`0F 85→90 E9`）、`0x4E4320`（`0F 8D→90 E9`）直接固化在镜像里，与原厂商登录器运行时补丁等价 |
+| 资源 | 原 `.rsrc`（位于 `0x5E5000`）原样保留：RT_ICON / RT_GROUP_ICON(123) / RT_CURSOR / RT_DIALOG / RT_VERSION / RT_MANIFEST |
 
-### 壳的导入保护机制（逆向查清）
+### 壳的导入保护（已查清）
 
-1. **游戏代码里 0 处 `FF 15 [IAT]`**。壳把所有导入调用改写成 `E8 rel32`：
-   - 5201 处直接跳 DLL 导出地址（MSVCR90 3730 / MSVCP90 1026 / GDI32 206 …）
-   - 1013 处指向 **219 个壳 thunk**（两片自建 RWX 页区：`0x2D00000..0x2E70000`、`0x5DF0000..0x5ED1000`）
-2. thunk 尾部是 `FF 25 [KERNEL32/USER32/ADVAPI32 自己的 IAT 槽]`（共 144 处间接跳转、136 个不同槽）。
-   名字可从**宿主 DLL 的导入表**直接读出（比 Unicorn 仿真可靠——仿真会落在函数中间误判）。
-3. USER32/KERNEL32 的导出本身是**小跳板**，壳 thunk 直接跳到真实实现体
-   （如 `CreateWindowExA` 导出 `0x76FA0760` → 实现 `0x76FA07B0`），所以按公开名导入完全等价。
-4. 原始 `.idata` 名字表被壳清零（仅 `0xA41000` 残留 `LockResource`/`_mbstok`/`kernel32.dll`/`MSVCR90.dll` 碎片）。
+1. **游戏代码里 0 处 `FF 15 [IAT]`**，壳把导入调用改写成 `E8 rel32`，目标分两类：
+   - 直接跳 DLL 导出实现体（MSVCR90 / MSVCP90 / GDI32 / WS2_32 …）
+   - 指向**壳自建 thunk 页**（OEP 转储时 RWX 页 `0x5C40000..0x5DE0000` 等，`runinfo.json` 记录了各页）；thunk 尾部是 `FF 25 [宿主 DLL 的 IAT 槽]`，或复刻了 API 序言（SEH 型 / 内联型），名字从宿主导入表与调用上下文核对得到。
+2. 原 `.idata` 名字表已被壳处理过，按公开名重建导入表即可完全等价。
 
-### 重建方案
+### 三步复现（`tools/unpack/`）
 
-- 导入表全部按公开名重建：472 个导入 / 15 个 DLL，`.imp` 段内放
-  描述符 + INT + IAT + 名字 + **每个目标一个 `FF 25 [槽]` 桩**。
-- 5201 个直连 `E8/E9` 改指桩。
-- 219 个 thunk **整体保留**（`.thkA`/`.thkB` 存原始字节），只把 143 个内部间接跳转改成指向我们的槽。
-- 入口 stub：运行时 `VirtualAlloc` 分配 thunk 区 → 拷入数据 → **动态改写 1016 个调用点 rel32** → `jmp OEP`。
-- 内嵌原文件的应用清单（RT_MANIFEST），解决 VC90 SxS 依赖。
+```bash
+# 0) 编译注入用转储 DLL（i686 mingw；输出放回 tools/unpack/oepdump.dll）
+gcc -shared -O2 -o oepdump.dll oepdump/oepdump.c
 
-### 重建产物
+# 1) OEP 干净转储：挂起启动原始加壳 bin → Dr0=0x6CDA75 → 注入 oepdump.dll
+#    VEH 在断点命中瞬间（壳已解包、CRT/游戏代码尚未运行）转储 0x8B1000 字节
+#    → oepdump/oep_clean.bin + modules.json + runinfo.json + thunks_*.bin
+python dump_oep4.py
 
-`TW13032701_unpacked.exe`（11.56 MB，7 节，ImageBase 0x400000，SizeOfImage 0xB08000）
+# 2) 调用点重映射（可选，仓库已带最终数据 data/calls_new.json，6986 条）
+#    旧动态转储的调用点表 data/final_calls.json → 干净镜像位置（指令签名 + 导出名校验 + 序列对齐）
+python mapall2.py --old-image <旧动态转储 image_00400000.bin>
 
-**当前状态**：正常启动 → 跑完 CRT 初始化 → 进入游戏自身逻辑 → 自行以返回码 255 退出（非崩溃）。
-255 的原因是缺登录握手（共享内存 `tcuhwmyi` + 注入 `login.dll`），由厂商 `login_old.exe` 提供。
+# 3) 组装 PE（md5 自检 = cfb103ed6e0bb4f973796c0ba469c813）
+python build.py --oepdump oepdump/oep_clean.bin --out TW13032701_unpacked.exe
+```
+
+每一步的输入输出、数据表含义与踩坑见 `tools/unpack/README.md` 与 `docs/01_脱壳与重建.md`。
 
 ### 踩坑记录（复现时必读）
 
-1. **Windows 加载器拒绝高地址节**：thunk 段放 RVA `0x2900000`/`0x59F0000` 会报 193，必须压到 `0x8B7000`/`0xA27000`。
-2. **节布局敏感**：必须是 `.text/.data/.pack/.shell/.imp/.thkA/.thkB` + SizeOfImage `0xB08000`；
-   加节或挪 thunk RVA 都会让 `CreateProcess` 报 193。资源目录只能塞在 `.imp` 尾部。
-3. **`IMAGE_IMPORT_BY_NAME` 必须带 2 字节 Hint**，否则 193。
-4. **导入描述符 `FirstThunk` 必须写 RVA**（不是段内偏移），否则加载器把地址写进 `.text`，进程立刻 `0xC0000005`。
-5. **原始 thunk 地址不可用**：`0x2D00000` 在新进程里被一个 MEM_MAPPED 保留区（`0x2000000..0x2DF1000`）占用，
-   所以必须运行时任意地址分配 + 动态改写调用点。
-6. 入口 stub 里 `mov ebx,eax` 必须紧跟**第一次** `VirtualAlloc`，否则 baseA 被第二次结果覆盖。
+1. **PE 头版本影响窗口边框**：默认 6.0 时 `AdjustWindowRectEx` 给 1216×939；改写回原版的 5.0
+   （optional header +40=5, +42=0, +48=5, +50=0）才与厂商版一致：1206×929。
+2. **标题栏图标根因**：`calls_new.json` 有 3 处实际调用 `LoadIconA(hInstance, 0x7B)` 被错标成 `LoadCursorW`
+    （目标 thunk `0x5D50000` 才是 `LoadIconA`，其余 8 处 `LoadCursorW` 指向 `0x5D90000`），导致窗口类
+    `hIcon/hIconSm` 为 NULL、标题栏显示 Windows 默认图标。改为 `LoadIconA` 后用 `GetClassLongPtrW(-34/-14)`
+    验证 class icon = `0x5F01B5` 且图像 = 原版红底 Lineage 标。
+3. **`IMAGE_IMPORT_BY_NAME` 必须带 2 字节 Hint**，否则加载器拒绝（193）。
+4. **导入描述符 `FirstThunk` 必须写 RVA**（这里等于原槽位 VA − 0x400000），加载器才会把解析结果写回原 IAT 槽。
+5. **高地址节（RVA > 0x800000）会被加载器拒绝**，`.imp` 紧贴 `.shell` 放在 `0x8B1000`。
+6. 旧方案（7 节 `.thkA/.thkB` + 入口 stub 运行时改写）已被五节方案取代，不再使用；历史记录见 `docs/01_脱壳与重建.md` 附录。
 
 ---
 
-## 二、启动与登录链
+## 二、启动与登录链（自研直启）
 
 ```
-Login.exe（自研启动器，Rust）
-  └─ 更新（update_base）→ 选区（launcher.json: 2000 / 2001）
-  └─ 写 login_old.ini（ServerData）→ 拉起厂商 login_old.exe + 注入 quiet.dll
-       └─ login_old.exe：建共享内存 tcuhwmyi → 注入 login.dll → 打 2 处运行时补丁 → 拉起 TW13032701.bin
+Login.exe（自研，Rust，需 UAC）
+  ├─ 更新：update_base = http://124.222.172.24:1999/（Ed25519 签名清单，schema 2）
+  ├─ 选区：launcher.json → 龙潭天堂·新区 2000 / 龙潭天堂·合区 2001
+  └─ src/launch.rs：选中区服后直启（不经过 login_old.exe）
+       1) 创建共享内存 tcuhwmyi：+0x08=1, +0x0C=0xF5C645C4, +0x14=UTF-16 "TW13032701.pak"
+       2) CreateProcessW(SUSPENDED) 直启 TW13032701.bin，命令行参数 = 区服 IP 十进制
+          （支持域名/DDNS 解析；124.222.172.24 → 2094967832 = a*2^24 + b*2^16 + c*256 + d）
+       3) 远程线程 LoadLibraryW 注入 login.dll（返回基址 0x65860000）
+       4) ResumeThread → 游戏初始化 → login.dll 弹账密窗并做本地中继
+       5) apply_runtime_patch：仅对未脱壳的原始加壳 bin 生效；重建版已固化两处补丁，直接跳过
 ```
 
-- 运行时补丁（已在内存镜像里，重建版天然带）：
-  - `0x4D5AF2`：`90 E9 97 00 00 00`（`nop; jmp +0x97`）
-  - `0x4E4320`：`90 E9 68 01 00 00`（`nop; jmp +0x168`）
-- 注册表：`HKLM\SOFTWARE\WOW6432Node\NC Soft\Lineage\ExecutePath`
-- 客户端目录含 app-local 的 `Microsoft.VC90.CRT/`（msvcr90/msvcp90/msvcm90 + manifest）
+- `launcher.json` 关键字段：`game_exe: "TW13032701.bin"`、`servers`（新区/合区 ip:port 与 ServerData）、`update_base`、`public_key`。
+- **已退役的厂商链**：`login_old.exe` / `login_old.dll` / `login_old.ini` / `login_old.cfg` / `quiet.dll` / `servers.ini`
+  已全部移出客户端目录（备份：`D:/tmp/emu/backup_client_20261219/`）。
+- **仍为厂商件的只有 `login.dll`**（md5 `7cf9a46bdb5c7bdf78b50b163403a03c`）：登录 UI + 127.0.0.1 随机端口中继；
+  阶段 2 按 `src/login_dll/` 的反编译结果做自研同名 DLL 替换。
+- 窗口尺寸/模式由客户端目录 `lineage.cfg`（游戏自己的视频设置存档）决定：干净目录无此文件 → 1920×1080 全屏；
+  带 1200×900 窗口 cfg → 1206×929（客户区 1200×900）。正常退出游戏会自动写回 `lineage.cfg`。
+- 回归验证脚本：`tools/verify/window_check.py`（图标/窗口尺寸/存活/截图）、`tools/verify/shot_compare.py`（截图逐像素差分）。
 
 ---
 
-## 三、复现重建
-
-```bash
-# 1. 启动原客户端（登录进游戏），对运行中的进程只读转储
-#    产出 image_00400000.bin / modules.json
-# 2. 解析
-python tools/unpack/scan2.py          # 扫外部引用（E8/E9/FF15）
-python tools/unpack/thunk_indirect.py # 扫 thunk 区间接跳转 + 读活进程目标
-python tools/unpack/iat_names.py      # 从宿主 DLL 导入表还原名字
-python tools/unpack/plan.py           # 生成 build_plan.json
-# 3. 组装
-python tools/unpack/build.py          # → TW13032701_unpacked.exe
-```
-
-## 四、全量反编译
+## 三、全量反编译
 
 ```bash
 JAVA_HOME=<jdk11> <ghidra>/support/analyzeHeadless.bat <projDir> <proj> \
@@ -122,4 +134,20 @@ JAVA_HOME=<jdk11> <ghidra>/support/analyzeHeadless.bat <projDir> <proj> \
   -postScript ExportAllDecompile.java <outDir>
 ```
 
-输出：`<outDir>/f_XXXXXX.c`（按 64KB 地址段分文件）+ `<outDir>/functions.tsv`（VA / 名称 / 大小 / 范围）。
+输出：`f_XXXXXX.c`（按 64KB 地址段分文件，`src/game/` 共 17,057 函数）+ `functions.tsv`（VA / 名称 / 大小 / 范围）。
+其余模块（login_old / login.dll / quiet.dll / ddraw / D3DImm / IJL15 / Mss32 / RegLin / npkcrypt / Oreans）的反编译在 `src/` 对应目录。
+
+---
+
+## 四、文档索引
+
+| 文档 | 内容 |
+|---|---|
+| `docs/00_架构总览.md` | 组件清单、启动链、内存/PE 布局、导入分布、已识别子系统 |
+| `docs/01_脱壳与重建.md` | OEP 定位与干净转储、调用点重映射、PE 组装、踩坑、旧方案附录 |
+| `docs/02_资源格式.md` | `Text.pak/idx` 容器规范与热更合并 |
+| `docs/03_启动与登录链.md` | 自研直启链的实现细节、阶段状态、验证记录 |
+| `docs/04_逆向方法论与踩坑.md` | 2026-10-11 历史记录（结论已被 01 取代，保留作方法论参考） |
+| `docs/05_保护件vxd.md` | `npkcrypt.vxd` / `Oreans.vxd`（16 位 LE 驱动） |
+| `tools/unpack/README.md` | 重建工具链使用说明与数据表 |
+| `src/launcher/README.md` | 自研启动器说明（更新通道、清单结构、构建方法） |
