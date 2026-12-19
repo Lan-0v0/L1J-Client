@@ -8,11 +8,11 @@
 
 | 项 | 现状 |
 |---|---|
-| 游戏本体 | `TW13032701.bin` 已**无壳重建**：9,159,168 B、md5 `cfb103ed6e0bb4f973796c0ba469c813`、5 节 `.text/.data/.pack/.shell/.imp`、OEP `0x6CDA75`、PE 头 5.0；`tools/unpack/build.py` 可逐字节复现（md5 自检） |
+| 游戏本体 | `TW13032701.bin` 已**无壳重建**：9,159,168 B、md5 `4883a70e87a95dce72f29deddc8e58f0`、5 节 `.text/.data/.pack/.shell/.imp`、OEP `0x6CDA75`、PE 头 5.0；`tools/unpack/build.py` 可逐字节复现（md5 自检） |
 | 与原版一致性 | 与原版基线截图逐像素比对：公告框外 **0 像素差**，框内 76,968 px 差异仅来自公告滚动相位；带 1200×900 窗口模式 `lineage.cfg` 时窗口 1206×929（客户区 1200×900，PE 头 5.0 修复后的边框度量），无 `lineage.cfg` 时与原版一样以 1920×1080 全屏打开；标题栏 Lineage 红标、公告字色/行距一致 |
 | 启动链 | 自研 `Login.exe`（Rust）直启 `TW13032701.bin <十进制IP>` + 挂起注入 `login.dll`；**厂商登录器外壳 `login_old.exe` / `quiet.dll` / `servers.ini` 已退役** |
 | 仍为厂商件 | 只剩 `login.dll`（656 KB，登录窗 + 本地中继；反编译在 `src/login_dll/`，阶段 2 用自研实现替换） |
-| 客户端安装目录 | `E:/天堂备份文件/自研客户端`（当前部署 `TW13032701.bin` = md5 `cfb103ed…`，`Login.exe` = md5 `0be9ca99…`） |
+| 客户端安装目录 | `E:/天堂备份文件/自研客户端`（当前部署 `TW13032701.bin` = md5 `4883a70e…`，`Login.exe` = md5 `0be9ca99…`） |
 
 ---
 
@@ -47,11 +47,11 @@ reference/       字符串表、模块索引、函数索引等原始素材
 | 原文件 | `TW13032701.bin`（2,582,376 B，Oreans 私有壳；NCsoft Lineage TW 2011-09-06；32 位） |
 | **真实 OEP** | **`0x6CDA75`** = `call __security_init_cookie(0x6CDF5E)` + `jmp __tmainCRTStartup(0x6CD756)` |
 | 内存镜像 | `0x400000 .. 0xCB1000`（SizeOfImage `0x8B1000`） |
-| 重建产物 | `TW13032701_unpacked.exe`：**9,159,168 B**，md5 `cfb103ed6e0bb4f973796c0ba469c813` |
+| 重建产物 | `TW13032701_unpacked.exe`：**9,159,168 B**，md5 `4883a70e87a95dce72f29deddc8e58f0` |
 | 节表 | `.text`(0x1000/0x5E4000) `.data`(0x5E5000/0x5C000，含原资源目录) `.pack`(0x641000/0x26F000) `.shell`(0x8B0000/0x1000) `.imp`(0x8B1000/0xC000) |
 | 大小 | SizeOfHeaders `0x200`、SizeOfImage `0x8BD000` |
 | PE 头 | OS/子系统版本 **5.0**（原版值） |
-| 导入 | 23 个 DLL / 603 个导入函数；`.imp` 内 113 个槽位段 + 603 个 `FF 25` 桩；加载后共 1,212 个导入解析（603 桩 + 609 原 IAT 槽） |
+| 导入 | 22 个 DLL / 603 个导入函数（不再导入 `win32u.dll`）；`.imp` 内 83 个槽位段 + 603 个 `FF 25` 桩；加载后共 1,212 个导入解析（603 桩 + 609 原 IAT 槽） |
 | 调用点 | 6,986 处 `E8/E9` 改为指向 `.imp` 桩 |
 | 运行期补丁 | `0x4D5AF2`（`0F 85→90 E9`）、`0x4E4320`（`0F 8D→90 E9`）直接固化在镜像里，与原厂商登录器运行时补丁等价 |
 | 资源 | 原 `.rsrc`（位于 `0x5E5000`）原样保留：RT_ICON / RT_GROUP_ICON(123) / RT_CURSOR / RT_DIALOG / RT_VERSION / RT_MANIFEST |
@@ -78,7 +78,10 @@ python dump_oep4.py
 #    旧动态转储的调用点表 data/final_calls.json → 干净镜像位置（指令签名 + 导出名校验 + 序列对齐）
 python mapall2.py --old-image <旧动态转储 image_00400000.bin>
 
-# 3) 组装 PE（md5 自检 = cfb103ed6e0bb4f973796c0ba469c813）
+# 3) 纠正导入名误归因（31 个 win32u 误归类槽 + 4 处原槽名，必须）
+python fix_slots.py --write
+
+# 4) 组装 PE（md5 自检 = 4883a70e87a95dce72f29deddc8e58f0）
 python build.py --oepdump oepdump/oep_clean.bin --out TW13032701_unpacked.exe
 ```
 
@@ -95,7 +98,8 @@ python build.py --oepdump oepdump/oep_clean.bin --out TW13032701_unpacked.exe
 3. **`IMAGE_IMPORT_BY_NAME` 必须带 2 字节 Hint**，否则加载器拒绝（193）。
 4. **导入描述符 `FirstThunk` 必须写 RVA**（这里等于原槽位 VA − 0x400000），加载器才会把解析结果写回原 IAT 槽。
 5. **高地址节（RVA > 0x800000）会被加载器拒绝**，`.imp` 紧贴 `.shell` 放在 `0x8B1000`。
-6. 旧方案（7 节 `.thkA/.thkB` + 入口 stub 运行时改写）已被五节方案取代，不再使用；历史记录见 `docs/01_脱壳与重建.md` 附录。
+6. **`win32u!NtUser*` 误归因会让重建版闪退**：壳 thunk 的最终目标或运行时目标落在 `win32u`，旧表把 31 个 user32 槽错标成 `NtUser*`（参数个数/栈平衡不同，如 `SetTimer` 4 参 vs `NtUserSetTimer` 5 参），点击密码框或退出时返回链被破坏。`fix_slots.py` 按全仿真指纹反查修回 `user32!*`，并同步 204 个调用点；重建后 `win32u.dll` 导入为 0。
+7. 旧方案（7 节 `.thkA/.thkB` + 入口 stub 运行时改写）已被五节方案取代，不再使用；历史记录见 `docs/01_脱壳与重建.md` 附录。
 
 ---
 

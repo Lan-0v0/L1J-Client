@@ -26,7 +26,7 @@ import struct
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = 0x400000
 OEP = 0x6CDA75
-EXPECTED_MD5 = 'cfb103ed6e0bb4f973796c0ba469c813'
+EXPECTED_MD5 = '4883a70e87a95dce72f29deddc8e58f0'
 EXPECTED_SIZE = 9159168
 
 # 厂商登录器在运行时打的补丁，直接固化进镜像（与厂商行为一致）:
