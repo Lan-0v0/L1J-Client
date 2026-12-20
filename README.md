@@ -110,12 +110,14 @@ Login.exe（自研，Rust，需 UAC）
   ├─ 更新：update_base = http://124.222.172.24:1999/（Ed25519 签名清单，schema 2）
   ├─ 选区：launcher.json → 龙潭天堂·新区 2000 / 龙潭天堂·合区 2001
   └─ src/launch.rs：选中区服后直启（不经过 login_old.exe）
-       1) 创建共享内存 tcuhwmyi：+0x08=1, +0x0C=0xF5C645C4, +0x14=UTF-16 "TW13032701.pak"
+       1) 创建共享内存 tcuhwmyi（厂商实测布局）：+0x14=0x30, +0x21C=1, +0x220=1,
+          +0x228=UTF-16 "http://", +0x3E8=1（其余 0）
        2) CreateProcessW(SUSPENDED) 直启 TW13032701.bin，命令行参数 = 区服 IP 十进制
-          （支持域名/DDNS 解析；124.222.172.24 → 2094967832 = a*2^24 + b*2^16 + c*256 + d）
-       3) 远程线程 LoadLibraryW 注入 login.dll（返回基址 0x65860000）
-       4) ResumeThread → 游戏初始化 → login.dll 弹账密窗并做本地中继
-       5) apply_runtime_patch：仅对未脱壳的原始加壳 bin 生效；重建版已固化两处补丁，直接跳过
+          （支持域名/DDNS 解析；124.222.172.24 → 2094967832 = a*2^24 + b*2^16 + c*256 + d）→ ResumeThread
+       3) apply_runtime_patch（后台线程）：仅对未脱壳的原始加壳 bin 生效；重建版已固化两处补丁，直接跳过
+       4) 等状态 [0x7AB4C4] ∈ 7..=9、主线程 EIP 在游戏镜像内 → 劫持主线程 LoadLibraryW(login.dll) 并还原现场
+          （必须在主线程跑 DllMain：login.dll 用 GetCurrentThreadId() 装 WH_KEYBOARD 钩子，Home 呼 LinHelperZ）
+       5) 游戏初始化 → login.dll 弹账密窗并做本地中继
 ```
 
 - `launcher.json` 关键字段：`game_exe: "TW13032701.bin"`、`servers`（新区/合区 ip:port 与 ServerData）、`update_base`、`public_key`。

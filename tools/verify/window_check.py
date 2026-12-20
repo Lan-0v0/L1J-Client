@@ -94,15 +94,17 @@ def ip_to_int(ip):
 
 
 def create_marker():
-    """启动标记共享内存 tcuhwmyi（与 src/launcher/src/launch.rs 一致）。"""
+    """启动标记共享内存 tcuhwmyi（与 src/launcher/src/launch.rs 一致，厂商 login_old.exe 实测布局）。"""
     h = k.CreateFileMappingW(wt.HANDLE(-1), None, 4, 0, 4096, 'tcuhwmyi')
     p = k.MapViewOfFile(h, 0xF001F, 0, 0, 4096)
     mm = (ctypes.c_char * 4096).from_address(p)
     mm[:] = b'\x00' * 4096
-    struct.pack_into('<I', mm, 8, 1)
-    struct.pack_into('<I', mm, 12, 0xF5C645C4)
-    pak = 'TW13032701.pak'.encode('utf-16-le')
-    mm[0x14:0x14 + len(pak)] = pak
+    struct.pack_into('<I', mm, 0x14, 0x30)
+    struct.pack_into('<I', mm, 0x21C, 1)
+    struct.pack_into('<I', mm, 0x220, 1)
+    url = 'http://'.encode('utf-16-le')
+    mm[0x228:0x228 + len(url)] = url
+    struct.pack_into('<I', mm, 0x3E8, 1)
 
 
 def find_lineage_window(pid, timeout=15):
