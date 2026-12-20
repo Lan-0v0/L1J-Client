@@ -1,4 +1,4 @@
-# login_self —— 自研 login.dll（v3：开源登录协议 + LinHelperZ 重建版）
+# login_self —— 自研 login.dll（v4：原版对话框模板复刻界面 + 开源登录协议）
 
 ## 背景
 
@@ -13,6 +13,29 @@
 - 厂商 `login.dll` 做两件事：① 把游戏 `0x5EB8F7` 的登录发包换成 L1J 明文包；② **LinHelperZ** 辅助窗口（原版 7 页）。
 - 自研 `login.dll` v3 全部开源实现这两件事。由 `Login.exe` 主线程劫持加载（`launch.rs`），
   DllMain 装登录钩子并在当前线程装 `WH_KEYBOARD` 钩子（Home 开/关窗口，F1–F4 可配置动作）。
+
+
+## v4 界面：改用原版 DLGTEMPLATEEX 模板（`src/dlgtmpl.h`）
+
+- 厂商 DLL 的 `.rsrc` 里仍保留 8 个 DLGTEMPLATEEX 模板块（IDD 1000 主窗口 + 1001..1007 七页），
+  `tools/gen_dlgtmpl.py` 可把模板字节直接导出成 `src/dlgtmpl.h`，由对话框管理器创建 →
+  **窗口尺寸、字体（MS Shell Dlg 8pt）、Tab 标签、每个控件的位置/大小/样式/文案与闭源版逐字节一致**：
+  - 1000：主窗口（199×183 DU，仅一个 `SysTabControl32` id=2000 占满）；运行时标题 `LinHelperZ-執行中`；
+  - 1001 喝水：6 行「HP小於 + 阈值输入 + 道具下拉」+「洗魔HP大於 … 及MP小於」+「顯示身上道具」；
+  - 1002 輔助：啟用 / 圖示消失 / 新增·移除·上移·下移 / 左右两个列表框（左=启用的状态，右=字典 [AllState]）；
+  - 1003 狀態：變身+下拉、解毒+下拉、顯示經驗值、磨刀石修武器、F1–F4 下拉（id 2005/2011/2014/2017）；
+  - 1004 刪物：啟用 / 刪除·溶解单选 / 列表框 / 输入框 / 新增·移除；
+  - 1005 喊話：啟用 / 输入框 / 新增·移除 / 列表 / 間隔秒數下拉（id 2011）；
+  - 1006 其他：全白天·可穿人·物件血條·魂體後瞬移·怪物等級色彩·降低CPU·海底抽水（7 勾选）；
+  - 1007 定時：啟用 + 6 行「間隔 + 秒数输入 + 动作下拉 + 重計按钮」。
+- 主窗口创建（`CreateDialogIndirectParamW(TMPL_MAIN)`）→ `WM_INITDIALOG` 插入 7 个 Tab 文案、以
+  `CreateDialogIndirectParamW(..., g_tab, page_dlgproc, i)` 建 7 个页面子对话框（与厂商 CDialog::Create(IDD, tab) 同结构），
+  再按原版逻辑 `SetWindowPos(page, 0, 10, 30, clientW-20, clientH-40, i==0?SWP_SHOWWINDOW:SWP_HIDEWINDOW)` 排布；
+  `SetTimer(hwnd, 10, 100, 0)`。Tab 切换（`TCN_SELCHANGE`）保存配置并切换页面显隐。
+- 去掉 v2/v3 的手工 CreateWindow 控件与自建窗口类（布局/字体/样式都与原版不一致，且窗口缺少
+  WS_CLIPSIBLINGS/WS_CLIPCHILDREN 时会干扰游戏画面）。调试：创建结果写 `<客户端目录>\LinHelperZ_dbg.log`。
+- 业务逻辑（喝水/定時/喊話/F1–F4 热键）仍由后台线程执行；原版「道具/技能名直用、自動續狀態、刪物、
+  其他页记忆体修改」等未迁移项与本版一致，配置读写完全兼容原版 `<角色名>.ini`。
 
 ## v3 登录协议钩子（`src/login_self.c` 顶部 `install_login_hook`）
 

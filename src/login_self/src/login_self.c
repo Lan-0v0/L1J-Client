@@ -17,7 +17,7 @@
 //!         鼠标点击）、狀態/輔助自動續狀態、刪物、其餘記憶體修改類選項。
 //!     详见同目录 README.md。
 //!
-//! 版本：v3（2026-12-20，含开源登录协议钩子）
+//! 版本：v4（2026-12-20：界面改为原版对话框模板完全复刻 + 开源登录协议钩子）
 
 #define _CRT_SECURE_NO_WARNINGS
 #include <windows.h>
@@ -26,6 +26,7 @@
 #include <stdarg.h>
 #include <stdlib.h>
 #include <string.h>
+#include "dlgtmpl.h"
 
 /* ================= 常量 ================= */
 #define MAX_ITEMS 128
@@ -51,52 +52,20 @@
 #define ADDR_PWD_OBF_KEY      0x009DC748u  /* 混淆单元：密码编码全局异或键 K */
 #define ADDR_LOGIN_FLAGS      0x007AAFE8u  /* 位 0x80 = 密码单元链式轮转编码 */
 
-/* 控件 ID 起点 */
-enum {
-    IDC_TAB = 1000,
-    IDC_STATUS,
-    IDC_HP_TH0 = 1100, IDC_HP_TH_END = IDC_HP_TH0 + 5,
-    IDC_HP_ITEM0 = 1110, IDC_HP_ITEM_END = IDC_HP_ITEM0 + 5,
-    IDC_HPMP_HP = 1120, IDC_HPMP_MP, IDC_HPMP_ITEM, IDC_CHK_SHOWITEM,
-    IDC_STATE_EN = 1130, IDC_STATE_NOICON, IDC_STATE_LIST, IDC_STATE_EDIT,
-    IDC_STATE_ADD, IDC_STATE_DEL, IDC_STATE_UP, IDC_STATE_DOWN,
-    IDC_POLY_CHK = 1140, IDC_POLY_COMBO, IDC_ANTI_CHK, IDC_ANTI_COMBO,
-    IDC_GRIND, IDC_VIEWEXP,
-    IDC_F1 = 1150, IDC_F2, IDC_F3, IDC_F4,
-    IDC_DEL_EN = 1160, IDC_DEL_MODE_DEL, IDC_DEL_MODE_MELT, IDC_DEL_LIST,
-    IDC_DEL_EDIT, IDC_DEL_ADD, IDC_DEL_REMOVE,
-    IDC_TALK_EN = 1170, IDC_TALK_LIST, IDC_TALK_EDIT, IDC_TALK_ADD,
-    IDC_TALK_REMOVE, IDC_TALK_INTERVAL,
-    IDC_OPT0 = 1180, IDC_OPT_END = IDC_OPT0 + 6,
-    IDC_TIMER_INT0 = 1190, IDC_TIMER_INT_END = IDC_TIMER_INT0 + 5,
-    IDC_TIMER_TXT0 = 1200, IDC_TIMER_TXT_END = IDC_TIMER_TXT0 + 5,
-    IDC_TIMER_REDO0 = 1210, IDC_TIMER_REDO_END = IDC_TIMER_REDO0 + 5,
-};
-
 /* ================= 全局 ================= */
 static HINSTANCE g_hinst;
 static HHOOK     g_hook;
-static HWND      g_hwnd, g_tab, g_status;
-static HFONT     g_font, g_font_bold;
 static HMODULE   g_self;
 static wchar_t   g_dir[MAX_PATH];
 static wchar_t   g_dict_path[MAX_PATH];
 static wchar_t   g_ini_path[MAX_PATH];
 static int       g_ini_loaded;
+
+/* 原版对话框（IDD 1000 主窗 + 1001..1007 七个页面子对话框） */
+static HWND      g_dlg;         /* 主对话框 */
+static HWND      g_tab;         /* SysTabControl32, id 2000 */
+static HWND      g_page[7];     /* 7 个页面对话框 */
 static int       g_cur_page = -1;
-
-typedef struct { HWND h; int page; } CtrlRec;
-static CtrlRec g_ctrls[256];
-static int g_nctrls;
-
-/* 控件句柄 */
-static HWND h_hp_th[6], h_hp_item[6], h_hpmp_hp, h_hpmp_mp, h_hpmp_item, h_chk_showitem;
-static HWND h_state_en, h_state_noicon, h_state_list, h_state_edit;
-static HWND h_poly_chk, h_poly_combo, h_anti_chk, h_anti_combo, h_grind, h_viewexp, h_f[4];
-static HWND h_del_en, h_del_r1, h_del_r2, h_del_list, h_del_edit;
-static HWND h_talk_en, h_talk_list, h_talk_edit, h_talk_interval;
-static HWND h_opt[7];
-static HWND h_tint[6], h_ttxt[6];
 
 /* 字典（LinHelperZ.txt） */
 static wchar_t g_dict_hp[MAX_DICT][128];      static int g_dict_hp_n;
@@ -413,6 +382,8 @@ static void cfg_load(void)
     g_ini_loaded = 1;
 }
 
+static HWND ctl(int page, int id);
+
 /* 把控件里的内容写回 g_cfg（不落盘） */
 static void get_text(HWND h, wchar_t *buf, int cap)
 {
@@ -421,78 +392,103 @@ static void get_text(HWND h, wchar_t *buf, int cap)
 }
 static int get_int(HWND h)
 {
-    wchar_t b[32]; if (!h) return 0;
+    wchar_t b[32];
+    if (!h) return 0;
     GetWindowTextW(h, b, 32); b[31] = 0;
     return _wtoi(b);
 }
+static int chk_get(HWND h)
+{
+    return (h && SendMessageW(h, BM_GETCHECK, 0, 0) == BST_CHECKED) ? 1 : 0;
+}
+static void chk_set(HWND h, int on)
+{
+    if (h) SendMessageW(h, BM_SETCHECK, on ? BST_CHECKED : BST_UNCHECKED, 0);
+}
+
+/* 原版控件 ID（模板写死）：各页分组 */
+static const int k_hp_ed[6]  = { 2002, 2005, 2011, 2014, 2017, 2020 };  /* 喝水 阈值输入 */
+static const int k_hp_cb[6]  = { 2003, 2006, 2012, 2015, 2018, 2021 };  /* 喝水 道具下拉 */
+static const int k_hk_cb[4]  = { 2005, 2011, 2014, 2017 };              /* 狀態 F1..F4 下拉 */
+static const int k_tm_ed[6]  = { 2002, 2005, 2011, 2014, 2017, 2020 };  /* 定時 间隔输入 */
+static const int k_tm_cb[6]  = { 2023, 2025, 2015, 2018, 2021, 2022 };  /* 定時 动作下拉 */
+static const int k_tm_rd[6]  = { 2007, 2024, 2026, 2027, 2028, 2029 };  /* 定時 重計按钮 */
+static const int k_opt_id[7] = { 2001, 2004, 2010, 2013, 2016, 2019, 2022 }; /* 其他 7 个勾选 */
+
 static void ui_sync_to_cfg(void)
 {
     int i;
-    wchar_t v[512], rest[192];
-    int nums[8];
-    if (!g_hwnd) return;
+    wchar_t v[512];
+    if (!g_dlg) return;
     for (i = 0; i < 6; ++i) {
-        g_cfg.hp_th[i] = get_int(h_hp_th[i]);
-        get_text(h_hp_item[i], v, 128);
+        g_cfg.hp_th[i] = get_int(ctl(0, k_hp_ed[i]));
+        get_text(ctl(0, k_hp_cb[i]), v, 128);
         lstrcpynW(g_cfg.hp_item[i], v, 128);
-        /* 第一字段：保留原值（无 item 记 0，有 item 记 1） */
         g_cfg.hp_en[i] = g_cfg.hp_item[i][0] ? 1 : 0;
     }
-    g_cfg.hpmp_hp = get_int(h_hpmp_hp);
-    g_cfg.hpmp_mp = get_int(h_hpmp_mp);
-    get_text(h_hpmp_item, v, 128);
+    g_cfg.hpmp_hp = get_int(ctl(0, 2023));
+    g_cfg.hpmp_mp = get_int(ctl(0, 2025));
+    get_text(ctl(0, 2024), v, 128);
     lstrcpynW(g_cfg.hpmp_item, v, 128);
     g_cfg.hpmp_en = g_cfg.hpmp_item[0] ? 1 : 0;
 
-    g_cfg.state_en = (SendMessageW(h_state_en, BM_GETCHECK, 0, 0) == BST_CHECKED);
-    g_cfg.state_noicon = (SendMessageW(h_state_noicon, BM_GETCHECK, 0, 0) == BST_CHECKED);
-    g_cfg.state_n = (int)SendMessageW(h_state_list, LB_GETCOUNT, 0, 0);
-    if (g_cfg.state_n > MAX_ITEMS) g_cfg.state_n = MAX_ITEMS;
-    for (i = 0; i < g_cfg.state_n; ++i) {
-        SendMessageW(h_state_list, LB_GETTEXT, i, (LPARAM)g_cfg.state_items[i]);
+    g_cfg.state_en = chk_get(ctl(1, 2001));
+    g_cfg.state_noicon = chk_get(ctl(1, 2010));
+    {
+        HWND l = ctl(1, 2006);
+        g_cfg.state_n = l ? (int)SendMessageW(l, LB_GETCOUNT, 0, 0) : 0;
+        if (g_cfg.state_n > MAX_ITEMS) g_cfg.state_n = MAX_ITEMS;
+        for (i = 0; i < g_cfg.state_n; ++i)
+            SendMessageW(l, LB_GETTEXT, i, (LPARAM)g_cfg.state_items[i]);
     }
 
-    g_cfg.poly_en = (SendMessageW(h_poly_chk, BM_GETCHECK, 0, 0) == BST_CHECKED);
-    get_text(h_poly_combo, v, 128); lstrcpynW(g_cfg.poly, v, 128);
-    g_cfg.anti_en = (SendMessageW(h_anti_chk, BM_GETCHECK, 0, 0) == BST_CHECKED);
-    get_text(h_anti_combo, v, 128); lstrcpynW(g_cfg.anti, v, 128);
-    g_cfg.grind = (SendMessageW(h_grind, BM_GETCHECK, 0, 0) == BST_CHECKED);
-    g_cfg.view_exp = (SendMessageW(h_viewexp, BM_GETCHECK, 0, 0) == BST_CHECKED);
+    g_cfg.poly_en = chk_get(ctl(2, 2001));
+    get_text(ctl(2, 2003), v, 128); lstrcpynW(g_cfg.poly, v, 128);
+    g_cfg.anti_en = chk_get(ctl(2, 2002));
+    get_text(ctl(2, 2004), v, 128); lstrcpynW(g_cfg.anti, v, 128);
+    g_cfg.view_exp = chk_get(ctl(2, 2010));
+    g_cfg.grind = chk_get(ctl(2, 2006));
     for (i = 0; i < 4; ++i) {
-        wchar_t key[24];
-        get_text(h_f[i], v, 192); lstrcpynW(g_cfg.hk[i], v, 192);
+        get_text(ctl(2, k_hk_cb[i]), v, 192);
+        lstrcpynW(g_cfg.hk[i], v, 192);
         g_cfg.hk_en[i] = g_cfg.hk[i][0] ? 1 : 0;
-        (void)key;
     }
 
-    g_cfg.del_en = (SendMessageW(h_del_en, BM_GETCHECK, 0, 0) == BST_CHECKED);
-    g_cfg.del_mode = (SendMessageW(h_del_r1, BM_GETCHECK, 0, 0) == BST_CHECKED) ? 0 : 1;
-    g_cfg.del_n = (int)SendMessageW(h_del_list, LB_GETCOUNT, 0, 0);
-    if (g_cfg.del_n > MAX_ITEMS) g_cfg.del_n = MAX_ITEMS;
-    for (i = 0; i < g_cfg.del_n; ++i) SendMessageW(h_del_list, LB_GETTEXT, i, (LPARAM)g_cfg.del_items[i]);
+    g_cfg.del_en = chk_get(ctl(3, 2001));
+    g_cfg.del_mode = chk_get(ctl(3, 2009)) ? 1 : 0;
+    {
+        HWND l = ctl(3, 2006);
+        g_cfg.del_n = l ? (int)SendMessageW(l, LB_GETCOUNT, 0, 0) : 0;
+        if (g_cfg.del_n > MAX_ITEMS) g_cfg.del_n = MAX_ITEMS;
+        for (i = 0; i < g_cfg.del_n; ++i)
+            SendMessageW(l, LB_GETTEXT, i, (LPARAM)g_cfg.del_items[i]);
+    }
 
-    g_cfg.talk_en = (SendMessageW(h_talk_en, BM_GETCHECK, 0, 0) == BST_CHECKED);
-    g_cfg.talk_int = get_int(h_talk_interval);
+    g_cfg.talk_en = chk_get(ctl(4, 2001));
+    g_cfg.talk_int = get_int(ctl(4, 2011));
     if (g_cfg.talk_int <= 0) g_cfg.talk_int = 5;
-    g_cfg.talk_n = (int)SendMessageW(h_talk_list, LB_GETCOUNT, 0, 0);
-    if (g_cfg.talk_n > MAX_ITEMS) g_cfg.talk_n = MAX_ITEMS;
-    for (i = 0; i < g_cfg.talk_n; ++i) SendMessageW(h_talk_list, LB_GETTEXT, i, (LPARAM)g_cfg.talk_items[i]);
+    {
+        HWND l = ctl(4, 2006);
+        g_cfg.talk_n = l ? (int)SendMessageW(l, LB_GETCOUNT, 0, 0) : 0;
+        if (g_cfg.talk_n > MAX_ITEMS) g_cfg.talk_n = MAX_ITEMS;
+        for (i = 0; i < g_cfg.talk_n; ++i)
+            SendMessageW(l, LB_GETTEXT, i, (LPARAM)g_cfg.talk_items[i]);
+    }
 
-    for (i = 0; i < 7; ++i)
-        g_cfg.opt[i] = (SendMessageW(h_opt[i], BM_GETCHECK, 0, 0) == BST_CHECKED);
+    for (i = 0; i < 7; ++i) g_cfg.opt[i] = chk_get(ctl(5, k_opt_id[i]));
 
-    g_cfg.timer_en = 1;
     {
         int any = 0;
         for (i = 0; i < 6; ++i) {
-            g_cfg.timer_iv[i] = get_int(h_tint[i]); if (g_cfg.timer_iv[i] <= 0) g_cfg.timer_iv[i] = 5;
-            get_text(h_ttxt[i], v, 160); lstrcpynW(g_cfg.timer_txt[i], v, 160);
+            g_cfg.timer_iv[i] = get_int(ctl(6, k_tm_ed[i]));
+            if (g_cfg.timer_iv[i] <= 0) g_cfg.timer_iv[i] = 5;
+            get_text(ctl(6, k_tm_cb[i]), v, 160);
+            lstrcpynW(g_cfg.timer_txt[i], v, 160);
             g_cfg.timer_on[i] = g_cfg.timer_txt[i][0] ? 1 : 0;
             if (g_cfg.timer_on[i]) any = 1;
         }
         g_cfg.timer_en = any;
     }
-    (void)nums; (void)rest;
 }
 
 static void cfg_save(void)
@@ -665,80 +661,60 @@ static void run_action(const wchar_t *raw)
     set_msg(L"道具/技能直用尚未遷移: %s", s);
 }
 
-/* ================= 界面构建辅助 ================= */
-static void reg(HWND h, int page)
+/* ================= 界面：原版对话框模板（完全复刻布局/字体/控件样式） ================= */
+static HWND ctl(int page, int id)
 {
-    if (!h) return;
-    if (g_nctrls < (int)(sizeof(g_ctrls) / sizeof(g_ctrls[0]))) {
-        g_ctrls[g_nctrls].h = h;
-        g_ctrls[g_nctrls].page = page;
-        g_nctrls++;
-    }
-    SendMessageW(h, WM_SETFONT, (WPARAM)(page >= 0 && page <= 6 ? g_font : g_font), TRUE);
-}
-static HWND mk_static(int page, int x, int y, int w, int h, const wchar_t *txt, int id)
-{
-    HWND hh = CreateWindowExW(0, L"STATIC", txt, WS_CHILD | SS_LEFT,
-                              x, y, w, h, g_hwnd, (HMENU)(INT_PTR)id, g_hinst, NULL);
-    reg(hh, page); return hh;
-}
-static HWND mk_edit(int page, int x, int y, int w, int h, int id, int numonly)
-{
-    DWORD st = WS_CHILD | WS_BORDER | ES_AUTOHSCROLL;
-    if (numonly) st |= ES_NUMBER;
-    HWND hh = CreateWindowExW(WS_EX_CLIENTEDGE, L"EDIT", L"", st, x, y, w, h, g_hwnd, (HMENU)(INT_PTR)id, g_hinst, NULL);
-    reg(hh, page); return hh;
-}
-static HWND mk_btn(int page, int x, int y, int w, int h, const wchar_t *txt, int id)
-{
-    HWND hh = CreateWindowExW(0, L"BUTTON", txt, WS_CHILD | BS_PUSHBUTTON, x, y, w, h, g_hwnd, (HMENU)(INT_PTR)id, g_hinst, NULL);
-    reg(hh, page); return hh;
-}
-static HWND mk_chk(int page, int x, int y, int w, int h, const wchar_t *txt, int id)
-{
-    HWND hh = CreateWindowExW(0, L"BUTTON", txt, WS_CHILD | BS_AUTOCHECKBOX, x, y, w, h, g_hwnd, (HMENU)(INT_PTR)id, g_hinst, NULL);
-    reg(hh, page); return hh;
-}
-static HWND mk_radio(int page, int x, int y, int w, int h, const wchar_t *txt, int id)
-{
-    HWND hh = CreateWindowExW(0, L"BUTTON", txt, WS_CHILD | BS_AUTORADIOBUTTON, x, y, w, h, g_hwnd, (HMENU)(INT_PTR)id, g_hinst, NULL);
-    reg(hh, page); return hh;
-}
-static HWND mk_combo(int page, int x, int y, int w, int h, int id)
-{
-    HWND hh = CreateWindowExW(0, L"COMBOBOX", L"", WS_CHILD | CBS_DROPDOWN | WS_VSCROLL,
-                              x, y, w, h, g_hwnd, (HMENU)(INT_PTR)id, g_hinst, NULL);
-    reg(hh, page); return hh;
-}
-static HWND mk_list(int page, int x, int y, int w, int h, int id)
-{
-    HWND hh = CreateWindowExW(WS_EX_CLIENTEDGE, L"LISTBOX", L"", WS_CHILD | WS_VSCROLL | LBS_NOINTEGRALHEIGHT,
-                              x, y, w, h, g_hwnd, (HMENU)(INT_PTR)id, g_hinst, NULL);
-    reg(hh, page); return hh;
+    if (page < 0 || page >= 7 || !g_page[page]) return NULL;
+    return GetDlgItem(g_page[page], id);
 }
 
-static void combo_fill(HWND c, wchar_t items[][128], int n)
+static void combo_set(HWND c, wchar_t items[][128], int n, const wchar_t *cur)
 {
-    int i;
+    DWORD st;
+    int i, found = 0;
+    if (!c) return;
+    st = (DWORD)GetWindowLongW(c, GWL_STYLE);
     SendMessageW(c, CB_RESETCONTENT, 0, 0);
-    for (i = 0; i < n; ++i) SendMessageW(c, CB_ADDSTRING, 0, (LPARAM)items[i]);
+    for (i = 0; i < n; ++i) {
+        SendMessageW(c, CB_ADDSTRING, 0, (LPARAM)items[i]);
+        if (cur && cur[0] && wcscmp(items[i], cur) == 0) found = 1;
+    }
+    if (cur && cur[0]) {
+        if (!found) SendMessageW(c, CB_ADDSTRING, 0, (LPARAM)cur);
+        if ((st & 3) == CBS_DROPDOWNLIST || (st & 3) == 3) {
+            LRESULT k = SendMessageW(c, CB_FINDSTRINGEXACT, (WPARAM)-1, (LPARAM)cur);
+            if (k != CB_ERR) SendMessageW(c, CB_SETCURSEL, (WPARAM)k, 0);
+        } else {
+            SetWindowTextW(c, cur);
+        }
+    } else {
+        if ((st & 3) == CBS_DROPDOWNLIST || (st & 3) == 3)
+            SendMessageW(c, CB_SETCURSEL, (WPARAM)-1, 0);
+        else
+            SetWindowTextW(c, L"");
+    }
 }
-static void list_fill(HWND l, const wchar_t *items, int stride_bytes, int n)
+
+static void list_fill_stride(HWND l, const wchar_t *items, int stride_bytes, int n)
 {
     int i;
     const char *base = (const char *)items;
+    if (!l) return;
     SendMessageW(l, LB_RESETCONTENT, 0, 0);
-    for (i = 0; i < n; ++i) SendMessageW(l, LB_ADDSTRING, 0, (LPARAM)(const wchar_t *)(base + i * stride_bytes));
+    for (i = 0; i < n; ++i)
+        SendMessageW(l, LB_ADDSTRING, 0, (LPARAM)(const wchar_t *)(base + i * stride_bytes));
 }
 static void list_add(HWND l, const wchar_t *s, int maxn)
 {
-    if (!s || !s[0]) return;
+    if (!l || !s || !s[0]) return;
     if (SendMessageW(l, LB_GETCOUNT, 0, 0) >= maxn) return;
     SendMessageW(l, LB_ADDSTRING, 0, (LPARAM)s);
 }
 static void list_del_sel(HWND l)
 {
-    int sel = (int)SendMessageW(l, LB_GETCURSEL, 0, 0);
+    int sel;
+    if (!l) return;
+    sel = (int)SendMessageW(l, LB_GETCURSEL, 0, 0);
     if (sel != LB_ERR) SendMessageW(l, LB_DELETESTRING, sel, 0);
 }
 
@@ -746,303 +722,240 @@ static void ui_refresh_from_cfg(void)
 {
     int i;
     wchar_t b[32];
-    if (!g_hwnd) return;
+    if (!g_dlg) return;
     for (i = 0; i < 6; ++i) {
-        wsprintfW(b, L"%d", g_cfg.hp_th[i]); SetWindowTextW(h_hp_th[i], g_cfg.hp_th[i] ? b : L"");
-        SetWindowTextW(h_hp_item[i], g_cfg.hp_item[i]);
+        wsprintfW(b, L"%d", g_cfg.hp_th[i]);
+        SetWindowTextW(ctl(0, k_hp_ed[i]), g_cfg.hp_th[i] ? b : L"");
+        combo_set(ctl(0, k_hp_cb[i]), g_dict_hp, g_dict_hp_n, g_cfg.hp_item[i]);
     }
-    wsprintfW(b, L"%d", g_cfg.hpmp_hp); SetWindowTextW(h_hpmp_hp, g_cfg.hpmp_hp ? b : L"");
-    wsprintfW(b, L"%d", g_cfg.hpmp_mp); SetWindowTextW(h_hpmp_mp, g_cfg.hpmp_mp ? b : L"");
-    SetWindowTextW(h_hpmp_item, g_cfg.hpmp_item);
+    wsprintfW(b, L"%d", g_cfg.hpmp_hp); SetWindowTextW(ctl(0, 2023), g_cfg.hpmp_hp ? b : L"");
+    wsprintfW(b, L"%d", g_cfg.hpmp_mp); SetWindowTextW(ctl(0, 2025), g_cfg.hpmp_mp ? b : L"");
+    combo_set(ctl(0, 2024), g_dict_hp, g_dict_hp_n, g_cfg.hpmp_item);
 
-    SendMessageW(h_state_en, BM_SETCHECK, g_cfg.state_en ? BST_CHECKED : BST_UNCHECKED, 0);
-    SendMessageW(h_state_noicon, BM_SETCHECK, g_cfg.state_noicon ? BST_CHECKED : BST_UNCHECKED, 0);
-    list_fill(h_state_list, &g_cfg.state_items[0][0], sizeof(g_cfg.state_items[0]), g_cfg.state_n);
+    chk_set(ctl(1, 2001), g_cfg.state_en);
+    chk_set(ctl(1, 2010), g_cfg.state_noicon);
+    list_fill_stride(ctl(1, 2006), &g_cfg.state_items[0][0], sizeof(g_cfg.state_items[0]), g_cfg.state_n);
+    list_fill_stride(ctl(1, 2007), &g_dict_state[0][0], sizeof(g_dict_state[0]), g_dict_state_n);
 
-    SendMessageW(h_poly_chk, BM_SETCHECK, g_cfg.poly_en ? BST_CHECKED : BST_UNCHECKED, 0);
-    SetWindowTextW(h_poly_combo, g_cfg.poly);
-    SendMessageW(h_anti_chk, BM_SETCHECK, g_cfg.anti_en ? BST_CHECKED : BST_UNCHECKED, 0);
-    SetWindowTextW(h_anti_combo, g_cfg.anti);
-    SendMessageW(h_grind, BM_SETCHECK, g_cfg.grind ? BST_CHECKED : BST_UNCHECKED, 0);
-    SendMessageW(h_viewexp, BM_SETCHECK, g_cfg.view_exp ? BST_CHECKED : BST_UNCHECKED, 0);
-    for (i = 0; i < 4; ++i) SetWindowTextW(h_f[i], g_cfg.hk[i]);
+    chk_set(ctl(2, 2001), g_cfg.poly_en);
+    combo_set(ctl(2, 2003), g_dict_poly, g_dict_poly_n, g_cfg.poly);
+    chk_set(ctl(2, 2002), g_cfg.anti_en);
+    combo_set(ctl(2, 2004), g_dict_anti, g_dict_anti_n, g_cfg.anti);
+    chk_set(ctl(2, 2010), g_cfg.view_exp);
+    chk_set(ctl(2, 2006), g_cfg.grind);
+    for (i = 0; i < 4; ++i) combo_set(ctl(2, k_hk_cb[i]), g_dict_hp, g_dict_hp_n, g_cfg.hk[i]);
 
-    SendMessageW(h_del_en, BM_SETCHECK, g_cfg.del_en ? BST_CHECKED : BST_UNCHECKED, 0);
-    SendMessageW(h_del_r1, BM_SETCHECK, g_cfg.del_mode == 0 ? BST_CHECKED : BST_UNCHECKED, 0);
-    SendMessageW(h_del_r2, BM_SETCHECK, g_cfg.del_mode != 0 ? BST_CHECKED : BST_UNCHECKED, 0);
-    list_fill(h_del_list, &g_cfg.del_items[0][0], sizeof(g_cfg.del_items[0]), g_cfg.del_n);
+    chk_set(ctl(3, 2001), g_cfg.del_en);
+    chk_set(ctl(3, 2008), g_cfg.del_mode == 0);
+    chk_set(ctl(3, 2009), g_cfg.del_mode != 0);
+    list_fill_stride(ctl(3, 2006), &g_cfg.del_items[0][0], sizeof(g_cfg.del_items[0]), g_cfg.del_n);
 
-    SendMessageW(h_talk_en, BM_SETCHECK, g_cfg.talk_en ? BST_CHECKED : BST_UNCHECKED, 0);
-    list_fill(h_talk_list, &g_cfg.talk_items[0][0], sizeof(g_cfg.talk_items[0]), g_cfg.talk_n);
-    wsprintfW(b, L"%d", g_cfg.talk_int); SetWindowTextW(h_talk_interval, b);
+    chk_set(ctl(4, 2001), g_cfg.talk_en);
+    wsprintfW(b, L"%d", g_cfg.talk_int);
+    SetWindowTextW(ctl(4, 2011), b);
+    list_fill_stride(ctl(4, 2006), &g_cfg.talk_items[0][0], sizeof(g_cfg.talk_items[0]), g_cfg.talk_n);
 
-    for (i = 0; i < 7; ++i)
-        SendMessageW(h_opt[i], BM_SETCHECK, g_cfg.opt[i] ? BST_CHECKED : BST_UNCHECKED, 0);
+    for (i = 0; i < 7; ++i) chk_set(ctl(5, k_opt_id[i]), g_cfg.opt[i]);
+
+    chk_set(ctl(6, 2006), g_cfg.timer_en);
     for (i = 0; i < 6; ++i) {
-        if (g_cfg.timer_txt[i][0]) {
-            wsprintfW(b, L"%d", g_cfg.timer_iv[i]); SetWindowTextW(h_tint[i], b);
-            SetWindowTextW(h_ttxt[i], g_cfg.timer_txt[i]);
-        }
+        wsprintfW(b, L"%d", g_cfg.timer_iv[i]);
+        SetWindowTextW(ctl(6, k_tm_ed[i]), b);
+        combo_set(ctl(6, k_tm_cb[i]), g_dict_hp, g_dict_hp_n, g_cfg.timer_txt[i]);
     }
 }
 
 static const wchar_t *TAB_NAMES[7] = { L"喝水", L"輔助", L"狀態", L"刪物", L"喊話", L"其他", L"定時" };
-static const wchar_t *OPT_NAMES[7] = { L"全白天", L"可穿人", L"物件血條", L"魂體後瞬移", L"怪物等級色彩", L"降低CPU", L"海底抽水" };
 
 static void show_page(int page)
 {
     int i;
     if (page < 0 || page > 6) return;
     g_cur_page = page;
-    for (i = 0; i < g_nctrls; ++i) {
-        if (g_ctrls[i].page >= 0)
-            ShowWindow(g_ctrls[i].h, g_ctrls[i].page == page ? SW_SHOW : SW_HIDE);
-    }
-    /* 页面内几个重点控件需要透明背景：用 static 的父窗口背景即可（默认就是父窗口画刷） */
-    InvalidateRect(g_hwnd, NULL, TRUE);
+    for (i = 0; i < 7; ++i)
+        if (g_page[i]) ShowWindow(g_page[i], i == page ? SW_SHOW : SW_HIDE);
 }
 
-/* 页面坐标：相对 tab 内区（从 (10,30) 起） */
-static void build_ui(void)
+/* 按钮/单选点击（page<0 表示来自主窗口，目前无控件） */
+static void page_button(int page, int id)
 {
-    int i, y;
-    /* 主窗口子控件 */
-    g_tab = CreateWindowExW(0, WC_TABCONTROLW, L"", WS_CHILD | WS_VISIBLE | TCS_TABS,
-                            8, 8, 640, 452, g_hwnd, (HMENU)(INT_PTR)IDC_TAB, g_hinst, NULL);
-    SendMessageW(g_tab, WM_SETFONT, (WPARAM)g_font, TRUE);
-    {
-        TCITEMW ti; ZeroMemory(&ti, sizeof(ti)); ti.mask = TCIF_TEXT;
-        for (i = 0; i < 7; ++i) {
-            ti.pszText = (LPWSTR)TAB_NAMES[i];
-            SendMessageW(g_tab, TCM_INSERTITEMW, i, (LPARAM)&ti);
+    if (page == 1) {
+        HWND left = ctl(1, 2006), right = ctl(1, 2007);
+        if (id == 2004) {                 /* 新增：右侧（字典）选中项 → 左侧列表 */
+            int sel = (int)SendMessageW(right, LB_GETCURSEL, 0, 0);
+            if (sel != LB_ERR) {
+                wchar_t b[128]; b[0] = 0;
+                SendMessageW(right, LB_GETTEXT, sel, (LPARAM)b);
+                list_add(left, b, MAX_ITEMS);
+            }
+        } else if (id == 2005) {
+            list_del_sel(left);
+        } else if (id == 2024 || id == 2026) {   /* 上移 / 下移 */
+            int sel = (int)SendMessageW(left, LB_GETCURSEL, 0, 0);
+            int cnt = (int)SendMessageW(left, LB_GETCOUNT, 0, 0);
+            int to = sel + (id == 2024 ? -1 : 1);
+            if (sel != LB_ERR && to >= 0 && to < cnt && cnt > 0) {
+                wchar_t b[128]; b[0] = 0;
+                SendMessageW(left, LB_GETTEXT, sel, (LPARAM)b);
+                SendMessageW(left, LB_DELETESTRING, sel, 0);
+                SendMessageW(left, LB_INSERTSTRING, to, (LPARAM)b);
+                SendMessageW(left, LB_SETCURSEL, to, 0);
+            }
         }
+    } else if (page == 3) {
+        if (id == 2004) {
+            wchar_t b[128]; b[0] = 0;
+            get_text(ctl(3, 2003), b, 128);
+            if (b[0]) { list_add(ctl(3, 2006), b, MAX_ITEMS); SetWindowTextW(ctl(3, 2003), L""); }
+        } else if (id == 2005) {
+            list_del_sel(ctl(3, 2006));
+        } else if (id == 2008) { chk_set(ctl(3, 2008), 1); chk_set(ctl(3, 2009), 0); }
+        else if (id == 2009) { chk_set(ctl(3, 2008), 0); chk_set(ctl(3, 2009), 1); }
+    } else if (page == 4) {
+        if (id == 2004) {
+            wchar_t b[160]; b[0] = 0;
+            get_text(ctl(4, 2002), b, 160);
+            if (b[0]) { list_add(ctl(4, 2006), b, MAX_ITEMS); SetWindowTextW(ctl(4, 2002), L""); }
+        } else if (id == 2005) {
+            list_del_sel(ctl(4, 2006));
+        }
+    } else if (page == 6) {
+        int k;
+        for (k = 0; k < 6; ++k)
+            if (id == k_tm_rd[k]) { g_last_timer[k] = GetTickCount(); break; }
     }
-    g_status = CreateWindowExW(0, L"STATIC", L"", WS_CHILD | WS_VISIBLE | SS_LEFT,
-                               8, 466, 640, 24, g_hwnd, (HMENU)(INT_PTR)IDC_STATUS, g_hinst, NULL);
-    SendMessageW(g_status, WM_SETFONT, (WPARAM)g_font, TRUE);
-
-    /* ---------- 页0 喝水 ---------- */
-    for (i = 0; i < 6; ++i) {
-        y = 36 + i * 34;
-        mk_static(0, 18, y + 4, 48, 18, L"HP小於", -1);
-        h_hp_th[i] = mk_edit(0, 70, y, 50, 22, IDC_HP_TH0 + i, 1);
-        h_hp_item[i] = mk_combo(0, 128, y - 2, 300, 200, IDC_HP_ITEM0 + i);
-        combo_fill(h_hp_item[i], g_dict_hp, g_dict_hp_n);
-    }
-    y = 36 + 6 * 34 + 6;
-    mk_static(0, 18, y + 4, 80, 18, L"洗魔HP大於", -1);
-    h_hpmp_hp = mk_edit(0, 104, y, 50, 22, IDC_HPMP_HP, 1);
-    mk_static(0, 160, y + 4, 48, 18, L"及MP小於", -1);
-    h_hpmp_mp = mk_edit(0, 214, y, 50, 22, IDC_HPMP_MP, 1);
-    h_hpmp_item = mk_combo(0, 272, y - 2, 300, 200, IDC_HPMP_ITEM);
-    combo_fill(h_hpmp_item, g_dict_hp, g_dict_hp_n);
-    h_chk_showitem = mk_chk(0, 18, y + 32, 200, 20, L"顯示身上道具（未遷移）", IDC_CHK_SHOWITEM);
-    mk_static(0, 18, y + 64, 600, 40, L"說明：HP 低於門檻觸發動作。動作可寫 /KEY=F1、/DKEY=F2、/Talk=文字 等；\r\n道具/技能名直用（原版模擬背包點擊）尚未遷移，將在狀態列提示。", -1);
-
-    /* ---------- 页1 輔助(原 State) ---------- */
-    h_state_en = mk_chk(1, 18, 40, 80, 20, L"啟用", IDC_STATE_EN);
-    h_state_noicon = mk_chk(1, 110, 40, 110, 20, L"圖示消失", IDC_STATE_NOICON);
-    h_state_list = mk_list(1, 18, 70, 380, 330, IDC_STATE_LIST);
-    h_state_edit = mk_edit(1, 410, 70, 210, 22, IDC_STATE_EDIT, 0);
-    mk_btn(1, 410, 100, 100, 26, L"新增", IDC_STATE_ADD);
-    mk_btn(1, 520, 100, 100, 26, L"移除", IDC_STATE_DEL);
-    mk_btn(1, 410, 134, 100, 26, L"上移", IDC_STATE_UP);
-    mk_btn(1, 520, 134, 100, 26, L"下移", IDC_STATE_DOWN);
-    mk_static(1, 18, 410, 600, 20, L"註：此頁設定可保存到角色 INI；自動續狀態（監測圖示）尚未遷移。", -1);
-
-    /* ---------- 页2 狀態 ---------- */
-    h_poly_chk = mk_chk(2, 18, 44, 60, 20, L"變身", IDC_POLY_CHK);
-    h_poly_combo = mk_combo(2, 84, 42, 420, 240, IDC_POLY_COMBO);
-    combo_fill(h_poly_combo, g_dict_poly, g_dict_poly_n);
-    h_anti_chk = mk_chk(2, 18, 78, 60, 20, L"解毒", IDC_ANTI_CHK);
-    h_anti_combo = mk_combo(2, 84, 76, 420, 200, IDC_ANTI_COMBO);
-    combo_fill(h_anti_combo, g_dict_anti, g_dict_anti_n);
-    h_grind = mk_chk(2, 18, 112, 140, 20, L"磨刀石修武器", IDC_GRIND);
-    h_viewexp = mk_chk(2, 170, 112, 140, 20, L"顯示經驗值", IDC_VIEWEXP);
-    for (i = 0; i < 4; ++i) {
-        wchar_t nm[8]; wsprintfW(nm, L"F%d", i + 1);
-        mk_static(2, 18, 146 + i * 34, 30, 18, nm, -1);
-        h_f[i] = mk_edit(2, 56, 142 + i * 34, 380, 22, IDC_F1 + i, 0);
-    }
-    mk_static(2, 18, 290, 600, 40, L"註：F1–F4 填入動作字串（如 /KEY=F5 或 /Talk=hi），進遊戲按 F1–F4 觸發；\r\n變身/解毒/修武器等自動化尚未遷移。", -1);
-
-    /* ---------- 页3 刪物 ---------- */
-    h_del_en = mk_chk(3, 18, 40, 80, 20, L"啟用", IDC_DEL_EN);
-    h_del_r1 = mk_radio(3, 110, 40, 70, 20, L"刪除", IDC_DEL_MODE_DEL);
-    h_del_r2 = mk_radio(3, 190, 40, 70, 20, L"溶解", IDC_DEL_MODE_MELT);
-    h_del_list = mk_list(3, 18, 70, 460, 330, IDC_DEL_LIST);
-    h_del_edit = mk_edit(3, 490, 70, 140, 22, IDC_DEL_EDIT, 0);
-    mk_btn(3, 490, 100, 130, 26, L"新增", IDC_DEL_ADD);
-    mk_btn(3, 490, 134, 130, 26, L"移除", IDC_DEL_REMOVE);
-    mk_static(3, 18, 410, 600, 20, L"註：此頁設定可保存；自動丟物/溶解尚未遷移。", -1);
-
-    /* ---------- 页4 喊話 ---------- */
-    h_talk_en = mk_chk(4, 18, 40, 80, 20, L"啟用", IDC_TALK_EN);
-    mk_static(4, 110, 42, 70, 18, L"間隔秒數", -1);
-    h_talk_interval = mk_edit(4, 186, 38, 50, 22, IDC_TALK_INTERVAL, 1);
-    h_talk_list = mk_list(4, 18, 70, 460, 330, IDC_TALK_LIST);
-    h_talk_edit = mk_edit(4, 490, 70, 140, 22, IDC_TALK_EDIT, 0);
-    mk_btn(4, 490, 100, 130, 26, L"新增", IDC_TALK_ADD);
-    mk_btn(4, 490, 134, 130, 26, L"移除", IDC_TALK_REMOVE);
-    mk_static(4, 18, 410, 600, 20, L"註：啟用後每隔 N 秒依序以 /Talk 方式送出列表文字。", -1);
-
-    /* ---------- 页5 其他 ---------- */
-    for (i = 0; i < 7; ++i) {
-        h_opt[i] = mk_chk(5, 18 + (i % 3) * 200, 44 + (i / 3) * 34, 190, 22, OPT_NAMES[i], IDC_OPT0 + i);
-    }
-    mk_static(5, 18, 160, 600, 40, L"註：以上選項對應 INI [Other] Option1–7，目前僅保存設定；\r\n涉及改遊戲記憶體的自動功能（全白天/可穿人/血條/降低CPU…）尚未遷移。", -1);
-
-    /* ---------- 页6 定時 ---------- */
-    for (i = 0; i < 6; ++i) {
-        y = 44 + i * 44;
-        mk_static(6, 18, y + 4, 34, 18, L"間隔", -1);
-        h_tint[i] = mk_edit(6, 56, y, 44, 22, IDC_TIMER_INT0 + i, 1);
-        h_ttxt[i] = mk_edit(6, 108, y, 420, 22, IDC_TIMER_TXT0 + i, 0);
-        mk_btn(6, 536, y, 70, 24, L"重計", IDC_TIMER_REDO0 + i);
-    }
-    mk_static(6, 18, 318, 600, 40, L"註：填入間隔秒數與動作（/KEY=… /DKEY=… /Talk=…），遊戲中每 N 秒執行；\r\n「重計」重新開始計時。", -1);
-
-    show_page(0);
 }
 
-/* ================= 状态栏刷新 ================= */
-static void refresh_status(void)
-{
-    wchar_t buf[512], msg[256];
-    const wchar_t *sn = L"";
-    int st = g_state;
-    if (!g_status) return;
-    switch (st) {
-    case 0: sn = L"啟動中"; break;
-    case 1: sn = L"連線中"; break;
-    case 2: sn = L"等待登入"; break;
-    case 3: sn = L"遊戲中"; break;
-    case 7: case 8: case 9: sn = L"登入畫面"; break;
-    default: break;
-    }
-    EnterCriticalSection(&g_cs);
-    lstrcpynW(msg, g_msg, 256);
-    LeaveCriticalSection(&g_cs);
-    if (st == 3)
-        wsprintfW(buf, L"狀態=%d(%s) HP=%d MP=%d 角色INI=%s  %s", st, sn, g_hp, g_mp,
-                  g_ini_path[0] ? g_ini_path : L"(未識別)", msg);
-    else
-        wsprintfW(buf, L"狀態=%d(%s)  Home=開/關  %s", st, sn, msg);
-    SetWindowTextW(g_status, buf);
-}
-
-/* ================= 窗口过程 ================= */
-static LRESULT CALLBACK wndproc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
+static INT_PTR CALLBACK page_dlgproc(HWND h, UINT msg, WPARAM wp, LPARAM lp)
 {
     switch (msg) {
+    case WM_INITDIALOG:
+        SetWindowLongPtrW(h, GWLP_USERDATA, (LONG_PTR)lp);
+        return TRUE;
+    case WM_COMMAND:
+        if (HIWORD(wp) == BN_CLICKED)
+            page_button((int)GetWindowLongPtrW(h, GWLP_USERDATA), LOWORD(wp));
+        return TRUE;
+    case WM_CLOSE:
+        return TRUE;
+    }
+    return FALSE;
+}
+
+static INT_PTR CALLBACK main_dlgproc(HWND h, UINT msg, WPARAM wp, LPARAM lp)
+{
+    switch (msg) {
+    case WM_INITDIALOG: {
+        RECT rc;
+        TCITEMW ti;
+        int i;
+        g_dlg = h;
+        g_tab = GetDlgItem(h, 2000);
+        ZeroMemory(&ti, sizeof(ti));
+        ti.mask = TCIF_TEXT;
+        for (i = 0; i < 7; ++i) {
+            ti.pszText = (LPWSTR)TAB_NAMES[i];
+            SendMessageW(g_tab, TCM_INSERTITEMW, (WPARAM)i, (LPARAM)&ti);
+        }
+        g_page[0] = CreateDialogIndirectParamW(g_hinst, (LPCDLGTEMPLATEW)TMPL_PAGE_HP, g_tab, page_dlgproc, 0);
+        g_page[1] = CreateDialogIndirectParamW(g_hinst, (LPCDLGTEMPLATEW)TMPL_PAGE_AID, g_tab, page_dlgproc, 1);
+        g_page[2] = CreateDialogIndirectParamW(g_hinst, (LPCDLGTEMPLATEW)TMPL_PAGE_STATUS, g_tab, page_dlgproc, 2);
+        g_page[3] = CreateDialogIndirectParamW(g_hinst, (LPCDLGTEMPLATEW)TMPL_PAGE_DEL, g_tab, page_dlgproc, 3);
+        g_page[4] = CreateDialogIndirectParamW(g_hinst, (LPCDLGTEMPLATEW)TMPL_PAGE_TALK, g_tab, page_dlgproc, 4);
+        g_page[5] = CreateDialogIndirectParamW(g_hinst, (LPCDLGTEMPLATEW)TMPL_PAGE_OTHER, g_tab, page_dlgproc, 5);
+        g_page[6] = CreateDialogIndirectParamW(g_hinst, (LPCDLGTEMPLATEW)TMPL_PAGE_TIMER, g_tab, page_dlgproc, 6);
+        GetClientRect(h, &rc);
+        for (i = 0; i < 7; ++i)
+            if (g_page[i])
+                SetWindowPos(g_page[i], NULL, 10, 30, rc.right - 20, rc.bottom - 40,
+                             i == 0 ? SWP_SHOWWINDOW : SWP_HIDEWINDOW);
+        g_cur_page = 0;
+        if (g_ini_loaded) ui_refresh_from_cfg();
+        SetTimer(h, 10, 100, NULL);
+        return TRUE;
+    }
     case WM_NOTIFY: {
         LPNMHDR nh = (LPNMHDR)lp;
-        if (nh->idFrom == IDC_TAB && nh->code == TCN_SELCHANGE) {
+        if (nh && nh->idFrom == 2000 && nh->code == TCN_SELCHANGE) {
             int sel = (int)SendMessageW(g_tab, TCM_GETCURSEL, 0, 0);
-            if (sel != g_cur_page) {
+            if (sel != g_cur_page && sel >= 0 && sel < 7) {
                 ui_sync_to_cfg();
                 cfg_save();
                 show_page(sel);
                 ui_refresh_from_cfg();
             }
         }
-        return 0;
+        return TRUE;
     }
-    case WM_COMMAND: {
-        int id = LOWORD(wp), code = HIWORD(wp);
-        if (code == BN_CLICKED) {
-            if (id == IDC_STATE_ADD) { wchar_t b[128]; get_text(h_state_edit, b, 128); list_add(h_state_list, b, MAX_ITEMS); SetWindowTextW(h_state_edit, L""); }
-            else if (id == IDC_STATE_DEL) list_del_sel(h_state_list);
-            else if (id == IDC_STATE_UP || id == IDC_STATE_DOWN) {
-                int sel = (int)SendMessageW(h_state_list, LB_GETCURSEL, 0, 0);
-                int cnt = (int)SendMessageW(h_state_list, LB_GETCOUNT, 0, 0);
-                int to = sel + (id == IDC_STATE_UP ? -1 : 1);
-                if (sel != LB_ERR && to >= 0 && to < cnt) {
-                    wchar_t b[128];
-                    SendMessageW(h_state_list, LB_GETTEXT, sel, (LPARAM)b);
-                    SendMessageW(h_state_list, LB_DELETESTRING, sel, 0);
-                    SendMessageW(h_state_list, LB_INSERTSTRING, to, (LPARAM)b);
-                    SendMessageW(h_state_list, LB_SETCURSEL, to, 0);
-                }
-            }
-            else if (id == IDC_DEL_ADD) { wchar_t b[128]; get_text(h_del_edit, b, 128); list_add(h_del_list, b, MAX_ITEMS); SetWindowTextW(h_del_edit, L""); }
-            else if (id == IDC_DEL_REMOVE) list_del_sel(h_del_list);
-            else if (id == IDC_TALK_ADD) { wchar_t b[160]; get_text(h_talk_edit, b, 160); list_add(h_talk_list, b, MAX_ITEMS); SetWindowTextW(h_talk_edit, L""); }
-            else if (id == IDC_TALK_REMOVE) list_del_sel(h_talk_list);
-            else if (id >= IDC_TIMER_REDO0 && id <= IDC_TIMER_REDO_END) {
-                int idx = id - IDC_TIMER_REDO0;
-                g_last_timer[idx] = GetTickCount();
-                set_msg(L"定時%d 已重計", idx + 1);
-            }
-        }
-        return 0;
-    }
-    case WM_CLOSE:
-        ui_sync_to_cfg(); cfg_save();
-        ShowWindow(hwnd, SW_HIDE);
-        return 0;
-    case WM_DESTROY:
-        if (g_font) { DeleteObject(g_font); g_font = NULL; }
-        if (g_font_bold) { DeleteObject(g_font_bold); g_font_bold = NULL; }
-        return 0;
     case WM_TIMER:
-        refresh_status();
-        return 0;
+        return TRUE;
+    case WM_APP + 1:
+        ui_refresh_from_cfg();
+        return TRUE;
+    case WM_CLOSE:
+        ui_sync_to_cfg();
+        cfg_save();
+        ShowWindow(h, SW_HIDE);
+        return TRUE;
+    case WM_DESTROY:
+        g_dlg = NULL;
+        return TRUE;
     }
-    return DefWindowProcW(hwnd, msg, wp, lp);
+    return FALSE;
+}
+
+static void dbg_logf(const wchar_t *fmt, ...)
+{
+    wchar_t path[MAX_PATH + 32], buf[1024];
+    va_list ap;
+    HANDLE f;
+    DWORD w;
+    int n;
+    wsprintfW(path, L"%sLinHelperZ_dbg.log", g_dir);
+    f = CreateFileW(path, FILE_APPEND_DATA, FILE_SHARE_READ | FILE_SHARE_WRITE, NULL,
+                    OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
+    if (f == INVALID_HANDLE_VALUE) return;
+    va_start(ap, fmt);
+    wvsprintfW(buf, fmt, ap);
+    va_end(ap);
+    n = lstrlenW(buf);
+    if (n > 0) WriteFile(f, buf, (DWORD)(n * 2), &w, NULL);
+    WriteFile(f, L"\r\n", 4, &w, NULL);
+    CloseHandle(f);
 }
 
 static void create_helper_window(void)
 {
-    WNDCLASSEXW wc;
-    if (g_hwnd) return;
-    ZeroMemory(&wc, sizeof(wc));
-    wc.cbSize = sizeof(wc);
-    wc.style = CS_HREDRAW | CS_VREDRAW;
-    wc.lpfnWndProc = wndproc;
-    wc.hInstance = g_hinst;
-    wc.hIcon = LoadIconW(NULL, MAKEINTRESOURCEW(32512));
-    wc.hCursor = LoadCursorW(NULL, MAKEINTRESOURCEW(32512));
-    wc.hbrBackground = (HBRUSH)(COLOR_BTNFACE + 1);
-    wc.lpszClassName = L"LinHelperZ";
-    RegisterClassExW(&wc);
-
-    g_font = CreateFontW(-13, 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE, DEFAULT_CHARSET,
-                         OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, CLEARTYPE_QUALITY,
-                         DEFAULT_PITCH | FF_SWISS, L"Microsoft JhengHei");
-    if (!g_font) g_font = (HFONT)GetStockObject(DEFAULT_GUI_FONT);
-
-    g_hwnd = CreateWindowExW(WS_EX_TOOLWINDOW, L"LinHelperZ", L"LinHelperZ-執行中",
-                             WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX,
-                             120, 80, 672, 534, NULL, NULL, g_hinst, NULL);
-    if (!g_hwnd) return;
-    g_nctrls = 0;
-    build_ui();
-    if (g_ini_loaded) ui_refresh_from_cfg();
-    SetTimer(g_hwnd, 1, 500, NULL);
-    refresh_status();
+    DWORD err;
+    if (g_dlg) return;
+    g_dlg = CreateDialogIndirectParamW(g_hinst, (LPCDLGTEMPLATEW)TMPL_MAIN, NULL, main_dlgproc, 0);
+    err = GetLastError();
+    if (!g_dlg) { dbg_logf(L"CreateDialog(TMPL_MAIN) FAILED err=%lu", err); return; }
+    SetWindowTextW(g_dlg, L"LinHelperZ-執行中");
+    dbg_logf(L"dialog created hwnd=%p tab=%p pages=%p,%p,%p,%p,%p,%p,%p", g_dlg, g_tab,
+             g_page[0], g_page[1], g_page[2], g_page[3], g_page[4], g_page[5], g_page[6]);
 }
 
 static void toggle_window(void)
 {
     int st = read_game_state();
-    if (!g_hwnd || !IsWindow(g_hwnd)) {
-        if (st != 3) { return; }   /* 原版：需遊戲中才建立 */
+    if (!g_dlg || !IsWindow(g_dlg)) {
+        if (st != 3) return;   /* 原版：需遊戲中才建立 */
         create_helper_window();
-        if (!g_hwnd) return;
-        ShowWindow(g_hwnd, SW_SHOW);
-        SetForegroundWindow(g_hwnd);
+        if (!g_dlg) return;
+        ShowWindow(g_dlg, SW_SHOW);
+        SetForegroundWindow(g_dlg);
         return;
     }
-    if (IsWindowVisible(g_hwnd)) {
+    if (IsWindowVisible(g_dlg)) {
         ui_sync_to_cfg();
         cfg_save();
-        ShowWindow(g_hwnd, SW_HIDE);
+        ShowWindow(g_dlg, SW_HIDE);
     } else {
         if (st != 3) return;
         ui_refresh_from_cfg();
-        ShowWindow(g_hwnd, SW_SHOW);
-        SetForegroundWindow(g_hwnd);
+        ShowWindow(g_dlg, SW_SHOW);
+        SetForegroundWindow(g_dlg);
     }
 }
 
@@ -1064,10 +977,7 @@ static DWORD WINAPI worker(LPVOID lp)
             detect_char_ini();
             if (g_ini_path[0] && !g_ini_loaded) {
                 cfg_load();
-                if (g_hwnd) {
-                    /* UI 线程外更新控件前先同步（可能用户正在编辑）：谨慎处理 */
-                    ui_refresh_from_cfg();
-                }
+                if (g_dlg) PostMessageW(g_dlg, WM_APP + 1, 0, 0);
                 set_msg(L"已載入角色設定");
             }
             if (read_obf(ADDR_HP_OBF, &v)) hp = (int)v;
@@ -1075,7 +985,7 @@ static DWORD WINAPI worker(LPVOID lp)
             g_hp = hp; g_mp = mp;
 
             /* 若窗口开着，把控件改动同步到内存配置 */
-            if (g_hwnd) ui_sync_to_cfg();
+            if (g_dlg) ui_sync_to_cfg();
 
             /* 自动喝水 */
             if (hp >= 0) {
@@ -1128,10 +1038,6 @@ static DWORD WINAPI worker(LPVOID lp)
             g_hp = -1; g_mp = -1;
         }
 
-        if (g_hwnd) {
-            /* 通过窗口消息在自己线程刷新（跨线程 SetWindowText 对 static 是允许的） */
-            refresh_status();
-        }
     }
     return 0;
 }
