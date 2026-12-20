@@ -11,7 +11,8 @@
 | 游戏本体 | `TW13032701.bin` 已**无壳重建**：9,159,168 B、md5 `4883a70e87a95dce72f29deddc8e58f0`、5 节 `.text/.data/.pack/.shell/.imp`、OEP `0x6CDA75`、PE 头 5.0；`tools/unpack/build.py` 可逐字节复现（md5 自检） |
 | 与原版一致性 | 与原版基线截图逐像素比对：公告框外 **0 像素差**，框内 76,968 px 差异仅来自公告滚动相位；带 1200×900 窗口模式 `lineage.cfg` 时窗口 1206×929（客户区 1200×900，PE 头 5.0 修复后的边框度量），无 `lineage.cfg` 时与原版一样以 1920×1080 全屏打开；标题栏 Lineage 红标、公告字色/行距一致 |
 | 启动链 | 自研 `Login.exe`（Rust）直启 `TW13032701.bin <十进制IP>`，等登录前阶段后**劫持主线程** `LoadLibraryW(login.dll)`（主线程 DllMain 才装得上 LinHelperZ 的 Home 钩子）；**厂商登录器外壳 `login_old.exe` / `quiet.dll` / `servers.ini` 已退役** |
-| login.dll | 游戏登录已不依赖它：实测不加载 login.dll 也能进登录界面并由游戏原生代码完成与 L1J 服务端的握手（抓包与厂商链逐字节一致）。`src/login_self/` 为自研替代（v1：Home 呼出 LinHelperZ 窗口，登录走原生；厂商内挂的自动喝水/状态/删物/喊话/定时等待逐项迁移） |
+| login.dll | 已替换为自研 `src/login_self/` **v2**（45,056 B / md5 `e9f47a03d36a7ef8a1371de9353524cb`）：登录走游戏原生（实测不加载 login.dll 也能登录，首包与厂商链逐字节一致）；v2 重建 LinHelperZ 7 页窗口、角色 `<名>.ini` 配置兼容、Home/F1-F4、HP/MP 读取、喝水指令/定時/喊話；道具名直用等见 README |
+| 其他闭源件 | 已全部移出部署目录：`Mss32.dll`→自研 `src/mss32_self`（静音兼容，23 个 `AIL_*` 导出）；`libpng13.dll`/`zlib1.dll`→`src/third_party` 开源源码自编译；`ddraw/D3DImm/dgVoodoo`、`IJL15`、`mssmp3.asi`、`npkcrypt/Oreans/RegLin`、`msvcp100/110` 等已移除；仅保留 `Microsoft.VC90.CRT`（游戏静态导入的 MS 运行库） |
 | 客户端安装目录 | `E:/天堂备份文件/自研客户端`（当前部署 `TW13032701.bin` = md5 `4883a70e…`，`Login.exe` = 2,824,192 B / md5 `0860fbb525a12adb1dd9ba7fb5d788cf`，对应 `src/launcher` = l1j-launcher `700c062`） |
 | 部署配置 | `launcher.json`（仓库根目录留有一份与部署一致的副本；`public_key` 与 `src/launcher/keys/ed25519-signing.pub` 一致） |
 
@@ -24,7 +25,9 @@ launcher.json    部署用配置（update_base / public_key / servers / game_exe
 docs/            架构总览、脱壳与重建、资源格式、启动与登录链、逆向方法论、保护件
 src/
   game/          游戏本体全量反编译 C（17,057 函数，Ghidra 导出，按 64KB 地址段分文件 + functions.tsv 索引）
-  login_self/    自研 login.dll（纯 Win32：Home 呼出 LinHelperZ 窗口；v1）
+  login_self/    自研 login.dll v2（纯 Win32：LinHelperZ 7 页窗口 / 角色 INI / 热键 / 喝水指令 / 定時 / 喊話）
+  mss32_self/    自研 Mss32.dll 兼容库（Miles 静音实现，23 个 AIL_* 导出）
+  third_party/   开源源码副本：zlib 1.2.13 / libpng 1.2.13（自编译 zlib1.dll / libpng13.dll）
   login_old/     厂商登录器 login_old.exe 反编译（已退役，仅作历史/参考）
   login_dll/     厂商 login.dll / login_old.dll 反编译（阶段 2 自研替换的参考）
   quiet_dll/     厂商 quiet.dll 反编译（已退役）
@@ -32,7 +35,7 @@ src/
   dlls/          D3DImm / IJL15 / Mss32 / RegLin / npkcrypt / Oreans 等附属模块反编译
   launcher/      自研启动器完整源码（Rust，与 l1j-launcher 仓库 main 同步：直启链 + 更新 + 选区 + l1pak）
 tools/
-  build_client.py  一键从仓库源码构建客户端三件套（TW13032701.bin / Login.exe / login.dll）并可 --install 装入客户端目录
+  build_client.py  一键从仓库源码构建全套（TW13032701.bin / Login.exe / login.dll / Mss32.dll / libpng13.dll / zlib1.dll / launcher.json）并可 --install 装入客户端目录
   unpack/        脱壳与无壳重建工具链（OEP 干净转储 → 调用点重映射 → 组装 PE）+ 数据表（oepdump/oep_clean.bin 已入库）
   ghidra/        Ghidra headless 反编译脚本
   resource/      资源容器（Sprite/Tile/Text pak+idx、map s32）解析工具（l1eat / paktools / pakcore）
@@ -154,13 +157,14 @@ JAVA_HOME=<jdk11> <ghidra>/support/analyzeHeadless.bat <projDir> <proj> \
 > **从仓库构建客户端（不依赖被忽略的本地产物）**
 >
 > ```bash
-> python tools/build_client.py --out dist_client            # 产出 TW13032701.bin + Login.exe + login.dll + launcher.json
+> python tools/build_client.py --out dist_client            # 产出 TW13032701.bin + Login.exe + login.dll + Mss32.dll + libpng13.dll + zlib1.dll + launcher.json
 > python tools/build_client.py --out dist_client --install E:/天堂备份文件/自研客户端   # 再复制进已有客户端目录（资源保留）
 > ```
 >
 > - `TW13032701.bin`：`tools/unpack/build.py` 读**已入库的** `tools/unpack/oepdump/oep_clean.bin`（9,113,600 B）重建，md5 自检 `4883a70e…`；
 > - `Login.exe`：`src/launcher`（Rust，`tools/win7/build-win7.sh`，脚本自动拷到 ASCII 临时目录；设 `L1J_LAUNCHER_WORK=<温热的 launcher 构建目录>` 可复用 target 缓存）；
-> - `login.dll`：`src/login_self`（mingw32 gcc，见 `src/login_self/README.md`；v1 只提供 Home 呼出 LinHelperZ 窗口，登录走游戏原生）。
+> - `login.dll`：`src/login_self`（mingw32 gcc，见 `src/login_self/README.md`；v2 LinHelperZ，登录走游戏原生）；
+> - `Mss32.dll`：`src/mss32_self`（静音兼容）；`libpng13.dll`/`zlib1.dll`：`src/third_party` 开源源码自编译。
 > - 复现可选跑 `fix_slots.py`：`data/calls_new.json` 已应用 35 个槽位修正，再跑会对不上旧断言，**不需要也不应重跑**。
 
 ---

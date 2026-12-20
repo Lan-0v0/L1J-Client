@@ -10,8 +10,8 @@
      + data/calls_new.json / data/slot_map.json，产出 9,159,168 B md5 4883a70e...
   2) Login.exe —— src/launcher（Rust）用 tools/win7/build-win7.sh 构建（i686-win7-windows-gnu）
      构建目录必须在纯 ASCII 路径（-Z build-std 经 GNU ld 处理不了中文路径），脚本自动拷到临时 ASCII 目录。
-  3) login.dll —— 若 src/login_self 存在：mingw32 gcc 编译自研 login.dll；
-     否则用 --login-dll 指定；都没有则跳过并提示。
+  3) login.dll —— src/login_self（纯 Win32，mingw32 gcc）编译自研 login.dll（LinHelperZ v2）
+  4) Mss32.dll / libpng13.dll / zlib1.dll —— src/mss32_self 自研兼容库 + src/third_party（zlib 1.2.13 / libpng 1.2.13 开源）
 
 环境变量:
   MINGW  mingw32 bin 目录（默认 D:/l1log/tc/mingw32/bin）
@@ -136,12 +136,33 @@ def build_login_dll(out, prebuilt):
         raise SystemExit('没有产出 login.dll')
 
 
+def build_open_deps(out):
+    log('== [4/4] 构建开源兼容依赖 Mss32.dll / libpng13.dll / zlib1.dll')
+    env = dict(os.environ)
+    env['PATH'] = MINGW + os.pathsep + env.get('PATH', '')
+    # 1) 自研 Mss32.dll（Miles 兼容静音实现）
+    ms_dir = ROOT / 'src' / 'mss32_self'
+    r = subprocess.run(['bash', str(ms_dir / 'build.sh'), str(out / 'Mss32.dll')], cwd=str(ms_dir), env=env)
+    if r.returncode != 0:
+        raise SystemExit('mss32_self/build.sh 失败')
+    # 2) 开源 zlib / libpng 自编译
+    tp_dir = ROOT / 'src' / 'third_party'
+    r = subprocess.run(['bash', str(tp_dir / 'build.sh'), str(out)], cwd=str(tp_dir), env=env)
+    if r.returncode != 0:
+        raise SystemExit('third_party/build.sh 失败')
+    for n in ('Mss32.dll', 'libpng13.dll', 'zlib1.dll'):
+        f = out / n
+        if not f.is_file():
+            raise SystemExit('缺少依赖产物 %s' % n)
+        log('   OK %s  %d B  md5 %s' % (n, f.stat().st_size, md5(f)))
+
+
 def install(out, target):
     log('== 安装到 %s' % target)
     tdir = Path(target)
     if not tdir.is_dir():
         raise SystemExit('目标目录不存在: %s' % tdir)
-    names = ['TW13032701.bin', 'Login.exe', 'login.dll', 'launcher.json']
+    names = ['TW13032701.bin', 'Login.exe', 'login.dll', 'launcher.json', 'Mss32.dll', 'libpng13.dll', 'zlib1.dll']
     for n in names:
         src = out / n
         if not src.exists():
@@ -173,6 +194,7 @@ def main():
         build_game(out)
     build_launcher(out, args.launcher_exe)
     build_login_dll(out, args.login_dll)
+    build_open_deps(out)
     # launcher.json 随产物一起带出（部署配置，与仓库根一致）
     shutil.copyfile(ROOT / 'launcher.json', out / 'launcher.json')
     if args.install:
