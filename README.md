@@ -11,7 +11,7 @@
 | 游戏本体 | `TW13032701.bin` 已**无壳重建**：9,159,168 B、md5 `4883a70e87a95dce72f29deddc8e58f0`、5 节 `.text/.data/.pack/.shell/.imp`、OEP `0x6CDA75`、PE 头 5.0；`tools/unpack/build.py` 可逐字节复现（md5 自检） |
 | 与原版一致性 | 与原版基线截图逐像素比对：公告框外 **0 像素差**，框内 76,968 px 差异仅来自公告滚动相位；带 1200×900 窗口模式 `lineage.cfg` 时窗口 1206×929（客户区 1200×900，PE 头 5.0 修复后的边框度量），无 `lineage.cfg` 时与原版一样以 1920×1080 全屏打开；标题栏 Lineage 红标、公告字色/行距一致 |
 | 启动链 | 自研 `Login.exe`（Rust）直启 `TW13032701.bin <十进制IP>`，等登录前阶段后**劫持主线程** `LoadLibraryW(login.dll)`（主线程 DllMain 才装得上 LinHelperZ 的 Home 钩子）；**厂商登录器外壳 `login_old.exe` / `quiet.dll` / `servers.ini` 已退役** |
-| login.dll | 已替换为自研 `src/login_self/` **v4**（48,128 B / md5 `bd149fb82a9fe76dcc6a426e15f41339`）：装厂商同款 `0x5EB8F7` 登录钩子（明文登录包，密码 rotl 链逆推）；LinHelperZ 界面改为**原版 DLGTEMPLATEEX 模板**（`src/dlgtmpl.h`，IDD 1000+1001..1007）创建，窗口/字体/控件布局与原版一致；角色 `<名>.ini` 兼容、Home/F1-F4、喝水/定時/喊話；道具名直用等未迁移见 README |
+| login.dll | 已替换为自研 `src/login_self/` **v6**（62,976 B / md5 `98f8b0946914b083c82eb4472503313c`）：装厂商同款 `0x5EB8F7` 登录钩子（明文登录包，密码 rotl 链逆推）；LinHelperZ 界面=原版 DLGTEMPLATEEX 模板；**功能层 1:1 复刻**：动作引擎（/KEY= /DKEY= /Talk= /Info /ME /M /IME /G= 及道具/技能名直用，走原版背包/技能容器与 0x566EE0 发包）、喝水/洗魔、自動續狀態（0x8BF388/0x8BF568 标志）、變身/解毒/磨刀石、刪物（0xD1 删除 / 溶解劑 0x2C）、喊話（0xBE/0x3E 聊天包，不注入键盘）、其他页 7 项代码补丁（全白天/可穿人/物件血條/魂體後瞬移/怪物等級色彩/降低CPU/海底抽水）、定時 6 组、F1-F4、主线程动作派发（WH_GETMESSAGE） |
 | 其他闭源件 | 已全部移出部署目录：`Mss32.dll`→自研 `src/mss32_self`（静音兼容，23 个 `AIL_*` 导出）；`libpng13.dll`/`zlib1.dll`→`src/third_party` 开源源码自编译；`ddraw/D3DImm/dgVoodoo`、`IJL15`、`mssmp3.asi`、`npkcrypt/Oreans/RegLin`、`msvcp100/110` 等已移除；仅保留 `Microsoft.VC90.CRT`（游戏静态导入的 MS 运行库） |
 | 客户端安装目录 | `E:/天堂备份文件/自研客户端`（当前部署 `TW13032701.bin` = md5 `4883a70e…`，`Login.exe` = 2,824,704 B / md5 `42fdc6f5da4639fd68d35e7e5213f6d5`，对应 `src/launcher`（双开上限 2 + 中文提示）） |
 | 部署配置 | `launcher.json`（仓库根目录留有一份与部署一致的副本；`public_key` 与 `src/launcher/keys/ed25519-signing.pub` 一致） |
@@ -25,7 +25,7 @@ launcher.json    部署用配置（update_base / public_key / servers / game_exe
 docs/            架构总览、脱壳与重建、资源格式、启动与登录链、逆向方法论、保护件
 src/
   game/          游戏本体全量反编译 C（17,057 函数，Ghidra 导出，按 64KB 地址段分文件 + functions.tsv 索引）
-  login_self/    自研 login.dll v4（纯 Win32：0x5EB8F7 明文登录钩子 + 原版对话框模板 LinHelperZ / 角色 INI / 热键 / 喝水 / 定時 / 喊話）
+  login_self/    自研 login.dll v6（纯 Win32：0x5EB8F7 明文登录钩子 + 原版对话框模板 LinHelperZ + 完整功能层（动作引擎/喝水/自動續狀態/狀態/刪物/喊話/其他 7 补丁/定時/热键））
   mss32_self/    自研 Mss32.dll 兼容库（Miles 静音实现，23 个 AIL_* 导出）
   third_party/   开源源码副本：zlib 1.2.13 / libpng 1.2.13（自编译 zlib1.dll / libpng13.dll）
   login_old/     厂商登录器 login_old.exe 反编译（已退役，仅作历史/参考）
