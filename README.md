@@ -13,7 +13,7 @@
 | 启动链 | 自研 `Login.exe`（Rust）直启 `TW13032701.bin <十进制IP>`，等登录前阶段后**劫持主线程** `LoadLibraryW(login.dll)`（主线程 DllMain 才装得上 LinHelperZ 的 Home 钩子）；**厂商登录器外壳 `login_old.exe` / `quiet.dll` / `servers.ini` 已退役** |
 | login.dll | 已替换为自研 `src/login_self/` **v2**（45,056 B / md5 `e9f47a03d36a7ef8a1371de9353524cb`）：登录走游戏原生（实测不加载 login.dll 也能登录，首包与厂商链逐字节一致）；v2 重建 LinHelperZ 7 页窗口、角色 `<名>.ini` 配置兼容、Home/F1-F4、HP/MP 读取、喝水指令/定時/喊話；道具名直用等见 README |
 | 其他闭源件 | 已全部移出部署目录：`Mss32.dll`→自研 `src/mss32_self`（静音兼容，23 个 `AIL_*` 导出）；`libpng13.dll`/`zlib1.dll`→`src/third_party` 开源源码自编译；`ddraw/D3DImm/dgVoodoo`、`IJL15`、`mssmp3.asi`、`npkcrypt/Oreans/RegLin`、`msvcp100/110` 等已移除；仅保留 `Microsoft.VC90.CRT`（游戏静态导入的 MS 运行库） |
-| 客户端安装目录 | `E:/天堂备份文件/自研客户端`（当前部署 `TW13032701.bin` = md5 `4883a70e…`，`Login.exe` = 2,824,704 B / md5 `9982e686bfd92f57f58dcb5f5a74de8f`，对应 `src/launcher`（双开上限 2 + 中文提示）） |
+| 客户端安装目录 | `E:/天堂备份文件/自研客户端`（当前部署 `TW13032701.bin` = md5 `4883a70e…`，`Login.exe` = 2,824,704 B / md5 `42fdc6f5da4639fd68d35e7e5213f6d5`，对应 `src/launcher`（双开上限 2 + 中文提示）） |
 | 部署配置 | `launcher.json`（仓库根目录留有一份与部署一致的副本；`public_key` 与 `src/launcher/keys/ed25519-signing.pub` 一致） |
 
 ---
