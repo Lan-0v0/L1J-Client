@@ -15,6 +15,12 @@
   DllMain 装登录钩子并在当前线程装 `WH_KEYBOARD` 钩子（Home 开/关窗口，F1–F4 可配置动作）。
 
 
+## v5：窗口归属 / 生命周期 / 喊話泄漏
+- 主窗口以游戏主窗口为 owner（`CreateDialogIndirectParamW(..., owner=FindWindow("Lineage"))`），
+  `WS_EX_TOOLWINDOW|WS_EX_TOPMOST`：任务栏/Alt-Tab 不单独出现，并盖在 DirectDraw 画面之上（防黑屏闪烁）。
+- `state != 3`（回选角/登录）时 worker 发 `WM_APP+2` → 保存配置并 `DestroyWindow`；再进游戏按新角色 `.inv` 重新加载对应 `<角色名>.ini`。
+- 喊話仅在游戏窗口为前台时发送（`game_is_foreground()`），避免向浏览器等其它程序误注按键。
+
 ## v4 修正点：原版主模板 class="LinHelperZ" 与公用控件初始化
 
 - 主模板（IDD 1000）的 class 字段是宽串 `"LinHelperZ"`（自定义类名），直接交 `CreateDialogIndirectParamW` 会失败：

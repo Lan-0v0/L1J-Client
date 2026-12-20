@@ -893,17 +893,26 @@ static INT_PTR CALLBACK main_dlgproc(HWND h, UINT msg, WPARAM wp, LPARAM lp)
     }
     case WM_TIMER:
         return TRUE;
-    case WM_APP + 1:
+    case WM_APP + 1:                     /* worker: 已载入新角色配置 → 刷新界面 */
         ui_refresh_from_cfg();
+        return TRUE;
+    case WM_APP + 2:                     /* worker: 离开游戏画面(回选角/登录) → 保存并销毁窗口 */
+        if (g_dlg) { ui_sync_to_cfg(); cfg_save(); }
+        DestroyWindow(h);
         return TRUE;
     case WM_CLOSE:
         ui_sync_to_cfg();
         cfg_save();
         ShowWindow(h, SW_HIDE);
         return TRUE;
-    case WM_DESTROY:
+    case WM_DESTROY: {
+        int i;
         g_dlg = NULL;
+        g_tab = NULL;
+        for (i = 0; i < 7; ++i) g_page[i] = NULL;
+        g_cur_page = -1;
         return TRUE;
+    }
     }
     return FALSE;
 }
@@ -946,14 +955,31 @@ static void build_main_default_class_template(void)
 static void create_helper_window(void)
 {
     DWORD err;
+    HWND owner;
+    LONG_PTR ex;
     if (g_dlg) return;
     build_main_default_class_template();
-    g_dlg = CreateDialogIndirectParamW(g_hinst, (LPCDLGTEMPLATEW)g_main_tmpl, NULL, main_dlgproc, 0);
+    /* 归属游戏主窗口：不单独出现在任务栏/Alt-Tab（原版同样是挂在游戏进程内的辅助窗）；
+     * 加 WS_EX_TOPMOST 保证盖在 DirectDraw 渲染的游戏画面之上不被反复覆盖（黑屏/闪烁）。 */
+    owner = game_window();
+    g_dlg = CreateDialogIndirectParamW(g_hinst, (LPCDLGTEMPLATEW)g_main_tmpl, owner, main_dlgproc, 0);
     err = GetLastError();
     if (!g_dlg) { dbg_logf(L"CreateDialog(TMPL_MAIN) FAILED err=%lu", err); return; }
+    ex = GetWindowLongPtrW(g_dlg, GWL_EXSTYLE);
+    SetWindowLongPtrW(g_dlg, GWL_EXSTYLE, ex | WS_EX_TOOLWINDOW | WS_EX_TOPMOST);
     SetWindowTextW(g_dlg, L"LinHelperZ-執行中");
-    dbg_logf(L"dialog created hwnd=%p tab=%p pages=%p,%p,%p,%p,%p,%p,%p", g_dlg, g_tab,
+    dbg_logf(L"dialog created hwnd=%p owner=%p tab=%p pages=%p,%p,%p,%p,%p,%p,%p", g_dlg, owner, g_tab,
              g_page[0], g_page[1], g_page[2], g_page[3], g_page[4], g_page[5], g_page[6]);
+}
+
+/* 是否由游戏窗口（或其子窗口）处于前台 */
+static int game_is_foreground(void)
+{
+    HWND gw = game_window();
+    HWND fg = GetForegroundWindow();
+    if (!gw || !fg) return 0;
+    if (fg == gw) return 1;
+    return GetAncestor(fg, GA_ROOT) == GetAncestor(gw, GA_ROOT);
 }
 
 static int test_bypass_state(void)
@@ -971,6 +997,7 @@ static void toggle_window(void)
         if (!st_ok) return;   /* 原版：需遊戲中才建立 */
         create_helper_window();
         if (!g_dlg) return;
+        SetWindowPos(g_dlg, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_SHOWWINDOW);
         ShowWindow(g_dlg, SW_SHOW);
         SetForegroundWindow(g_dlg);
         dbg_logf(L"toggle: shown visible=%d", IsWindowVisible(g_dlg));
@@ -984,6 +1011,7 @@ static void toggle_window(void)
     } else {
         if (!st_ok) return;
         ui_refresh_from_cfg();
+        SetWindowPos(g_dlg, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_SHOWWINDOW);
         ShowWindow(g_dlg, SW_SHOW);
         SetForegroundWindow(g_dlg);
         dbg_logf(L"toggle: re-shown");
@@ -1002,6 +1030,11 @@ static DWORD WINAPI worker(LPVOID lp)
 
         st = read_game_state();
         g_state = st;
+
+        /* 不在游戏中（选角/登录界面）：销毁辅助窗口（不同角色配置不同，回选角即消失） */
+        if (st != 3 && !test_bypass_state()) {
+            if (g_dlg) PostMessageW(g_dlg, WM_APP + 2, 0, 0);
+        }
 
         /* 识别角色并加载配置 */
         if (st == 3) {
@@ -1052,8 +1085,8 @@ static DWORD WINAPI worker(LPVOID lp)
                         }
                     }
                 }
-                /* 喊話 */
-                if (g_cfg.talk_en && g_cfg.talk_n > 0) {
+                /* 喊話（仅游戏窗口在前台时才发送，避免向后台的其它软件输入框误发按键） */
+                if (g_cfg.talk_en && g_cfg.talk_n > 0 && game_is_foreground()) {
                     if (now - g_last_talk >= (DWORD)g_cfg.talk_int * 1000) {
                         g_last_talk = now;
                         if (g_talk_idx >= g_cfg.talk_n) g_talk_idx = 0;
