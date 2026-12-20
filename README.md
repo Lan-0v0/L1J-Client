@@ -4,21 +4,23 @@
 游戏本体全量反编译（17,057 函数）、脱壳重建工具链、资源容器工具、自研启动器（Rust）完整源码，
 全部以源码 / 可复现脚本给出。
 
-> 版本：2026-12-19 终版
+> 版本：2026-12-20（启动器修复 LinHelperZ/Home）
 
 | 项 | 现状 |
 |---|---|
 | 游戏本体 | `TW13032701.bin` 已**无壳重建**：9,159,168 B、md5 `4883a70e87a95dce72f29deddc8e58f0`、5 节 `.text/.data/.pack/.shell/.imp`、OEP `0x6CDA75`、PE 头 5.0；`tools/unpack/build.py` 可逐字节复现（md5 自检） |
 | 与原版一致性 | 与原版基线截图逐像素比对：公告框外 **0 像素差**，框内 76,968 px 差异仅来自公告滚动相位；带 1200×900 窗口模式 `lineage.cfg` 时窗口 1206×929（客户区 1200×900，PE 头 5.0 修复后的边框度量），无 `lineage.cfg` 时与原版一样以 1920×1080 全屏打开；标题栏 Lineage 红标、公告字色/行距一致 |
-| 启动链 | 自研 `Login.exe`（Rust）直启 `TW13032701.bin <十进制IP>` + 挂起注入 `login.dll`；**厂商登录器外壳 `login_old.exe` / `quiet.dll` / `servers.ini` 已退役** |
+| 启动链 | 自研 `Login.exe`（Rust）直启 `TW13032701.bin <十进制IP>`，等登录前阶段后**劫持主线程** `LoadLibraryW(login.dll)`（主线程 DllMain 才装得上 LinHelperZ 的 Home 钩子）；**厂商登录器外壳 `login_old.exe` / `quiet.dll` / `servers.ini` 已退役** |
 | 仍为厂商件 | 只剩 `login.dll`（656 KB，登录窗 + 本地中继；反编译在 `src/login_dll/`，阶段 2 用自研实现替换） |
-| 客户端安装目录 | `E:/天堂备份文件/自研客户端`（当前部署 `TW13032701.bin` = md5 `4883a70e…`，`Login.exe` = md5 `0be9ca99…`） |
+| 客户端安装目录 | `E:/天堂备份文件/自研客户端`（当前部署 `TW13032701.bin` = md5 `4883a70e…`，`Login.exe` = 2,824,192 B / md5 `0860fbb525a12adb1dd9ba7fb5d788cf`，对应 `src/launcher` = l1j-launcher `700c062`） |
+| 部署配置 | `launcher.json`（仓库根目录留有一份与部署一致的副本；`public_key` 与 `src/launcher/keys/ed25519-signing.pub` 一致） |
 
 ---
 
 ## 目录结构
 
 ```
+launcher.json    部署用配置（update_base / public_key / servers / game_exe）
 docs/            架构总览、脱壳与重建、资源格式、启动与登录链、逆向方法论、保护件
 src/
   game/          游戏本体全量反编译 C（17,057 函数，Ghidra 导出，按 64KB 地址段分文件 + functions.tsv 索引）

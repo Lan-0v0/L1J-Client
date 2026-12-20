@@ -1,0 +1,21 @@
+{
+  "update_base": "http://124.222.172.24:1999/",
+  "game_exe": "TW13032701.bin",
+  "client_dir": ".",
+  "public_key": "c74b4736487feb5dc600252ca6b65ff761bd27b06e36cc2ab0b1c8b1e3578cf0",
+  "launch_on_error": true,
+  "servers": [
+    {
+      "name": "龙潭天堂·新区",
+      "ip": "124.222.172.24",
+      "enabled": true,
+      "port": 2000
+    },
+    {
+      "name": "龙潭天堂·合区",
+      "ip": "124.222.172.24",
+      "enabled": true,
+      "port": 2001
+    }
+  ]
+}
