@@ -1,9 +1,10 @@
 //! 自研 login.dll (v2) —— 替代厂商 login.dll 的 LinHelperZ 辅助窗口
 //!
 //! 说明：
-//!   - 2026-12-20 实测：TW13032701.bin 自带完整原生登录界面与登录协议，不加载任何
-//!     login.dll 也能进登录界面并完成与 L1J 服务端握手且首包逐字节一致。因此本 DLL
-//!     不挂钩任何游戏代码、不改登录流程。
+//!   - 登录协议：TW13032701.bin 原生登录函数 FUN_005eb690 会把帐号/密码做 RSA 加密
+//!     （3.63 协议），L1J-CN 服务端只认明文登录包。厂商 login.dll 在 0x5EB8F7 打钩子
+//!     改为发送明文包；本 DLL 以同样方式（v3）复刻：明文帐号取自栈帧、密码由
+//!     混淆单元按 rotl 链逆向还原，组包经游戏自身的 FUN_00566ee0 发送。
 //!   - 本 DLL 以纯 Win32（不依赖 MFC/ATL）重建 LinHelperZ 辅助窗口：
 //!       * Home 开/关窗口；F1-F4 可配置动作；
 //!       * 按角色名读写原版同名配置 <角色名>.ini（[HP] [State] [OtherState]
@@ -16,7 +17,7 @@
 //!         鼠标点击）、狀態/輔助自動續狀態、刪物、其餘記憶體修改類選項。
 //!     详见同目录 README.md。
 //!
-//! 版本：v2（2026-12-20）
+//! 版本：v3（2026-12-20，含开源登录协议钩子）
 
 #define _CRT_SECURE_NO_WARNINGS
 #include <windows.h>
@@ -37,6 +38,18 @@
 #define ADDR_CHARINV   0x007A90D0u   /* "<角色名>.inv"（GBK） */
 
 #define OBF_KEY        0xC0017921u
+
+/* ===== 原生登录协议钩子（复刻厂商 login.dll 的 0x5EB8F7 处登录包构造） =====
+ * TW13032701.bin 的原生登录函数 FUN_005eb690 用 RSA 加密帐号/密码（3.63 协议），
+ * L1J-CN 服务端只认明文「39h 帐号\0 密码\0 ...」。厂商 login.dll 在 0x5EB8F7
+ * （memset(ebp-0x3dc,0,0x38) 的 5 字节：6A 38 6A 00 8D）打 JMP 钩子，自行按明文
+ * 组包经 FUN_00566ee0 发出后跳回 0x5EB967。本 DLL 以同样方式实现，保持纯开源。 */
+#define ADDR_LOGIN_HOOK_SITE  0x005EB8F7u  /* FUN_005eb690 内：6A 38 6A 00 8D */
+#define ADDR_LOGIN_RESUME     0x005EB967u  /* 原函数发包调用之后（清理并返回） */
+#define ADDR_SEND_PACKET      0x00566EE0u  /* void __cdecl FUN_00566ee0(fmt, ...) 组包+发送 */
+#define ADDR_DEC_OBF          0x00402800u  /* uint __fastcall FUN_00402800(cell*) 解混淆单元 */
+#define ADDR_PWD_OBF_KEY      0x009DC748u  /* 混淆单元：密码编码全局异或键 K */
+#define ADDR_LOGIN_FLAGS      0x007AAFE8u  /* 位 0x80 = 密码单元链式轮转编码 */
 
 /* 控件 ID 起点 */
 enum {
@@ -1146,6 +1159,97 @@ static LRESULT CALLBACK kb_proc(int code, WPARAM wp, LPARAM lp)
 /* 空导出：与厂商 login.dll 导出表同名（ordinal 1 = "fn"） */
 __declspec(dllexport) void fn(void) {}
 
+/* ================= 登录协议钩子（明文帐号/密码 → L1J 登录包） ================= */
+
+/* 跳板：进入时保存寄存器 → 以 ebp 调 C 处理 → 恢复寄存器 → 跳到原函数 0x5EB967 */
+extern void login_hook_entry(void);
+__asm__(
+".text\n"
+".globl _login_hook_entry\n"
+"_login_hook_entry:\n"
+"  pushfl\n"
+"  pushal\n"
+"  movl %ebp, %eax\n"
+"  pushl %eax\n"
+"  call _login_hook_c\n"
+"  addl $4, %esp\n"
+"  popal\n"
+"  popfl\n"
+"  pushl $0x005EB967\n"
+"  ret\n"
+);
+
+static unsigned int __fastcall dec_obf(const void *cell)
+{
+    typedef unsigned int (__fastcall *dec_fn)(const void *);
+    return ((dec_fn)(ULONG_PTR)ADDR_DEC_OBF)(cell);
+}
+
+/* 登录函数 FUN_005eb690 栈帧内：帐号明文在 ebp-0x3A4（<=13 字节 C 串），
+ * 密码 14 个已解混淆的 dword 单元在 ebp-0x3DC，服务端 IP 在 [ebp+8]。
+ * 密码单元算法（实测还原，见 docs/03_启动与登录链.md）：
+ *   K     = dec_obf(0x9DC748)
+ *   X_i   = K ^ c_i
+ *   链式(标志 0x7AAFE8 & 0x80)时 token[i] = rotl(X_i, i) ^ token[i-1]，否则 token[i] = X_i
+ * 逆推：X_i = rotr(token[i] ^ token[i-1], i)（i=0 时 rotr 0），c_i = X_i ^ K 低字节。 */
+__attribute__((used)) void __cdecl login_hook_c(unsigned int ebp_val)
+{
+    unsigned char *ebp = (unsigned char *)(ULONG_PTR)ebp_val;
+    const unsigned char *acct_src = ebp - 0x3A4;
+    const unsigned int *tokens = (const unsigned int *)(ebp - 0x3DC);
+    unsigned int ip = *(const unsigned int *)(ebp + 8);
+    unsigned int d0 = *(const unsigned int *)(ebp - 0x3F4);
+    unsigned int d1 = *(const unsigned int *)(ebp - 0x3F0);
+    unsigned int d2 = *(const unsigned int *)(ebp - 0x3EC);
+    unsigned int d3 = *(const unsigned int *)(ebp - 0x3E8);
+    unsigned int k = dec_obf((const void *)(ULONG_PTR)ADDR_PWD_OBF_KEY);
+    int chain = ((*(const unsigned int *)(ULONG_PTR)ADDR_LOGIN_FLAGS) & 0x80u) != 0;
+    char acct[16];
+    char pwd[20];
+    unsigned int prev = 0;
+    int i, n = 0;
+    typedef void (__cdecl *send_fn)(const char *fmt, ...);
+
+    /* 帐号：原样拷贝（原生登录函数已把首字母大写并写入该缓冲） */
+    for (i = 0; i < 13 && acct_src[i] != 0; ++i) acct[i] = (char)acct_src[i];
+    acct[i] = 0;
+
+    /* 密码还原 */
+    for (i = 0; i < 14 && n < (int)sizeof(pwd) - 1; ++i) {
+        unsigned int t = tokens[i];
+        unsigned int x;
+        unsigned char c;
+        if (chain) {
+            x = t ^ prev;
+            if (i) x = (x >> i) | (x << (32 - i));
+            prev = t;
+        } else {
+            x = t;
+        }
+        c = (unsigned char)((x ^ k) & 0xFFu);
+        if (c == 0) break;
+        pwd[n++] = (char)c;
+    }
+    pwd[n] = 0;
+
+    /* 与厂商 login.dll 相同的 45 字节负载：39h + 帐号\0 + 密码\0 + IP + 0 + 4×dword + 1Fh
+     * （长度头/4 字节对齐填充/流加密由 FUN_00566ee0 内部完成） */
+    ((send_fn)(ULONG_PTR)ADDR_SEND_PACKET)("cssddddddd", 0x39, acct, pwd, ip, 0, d0, d1, d2, d3, 0x1F);
+}
+
+static void install_login_hook(void)
+{
+    static const unsigned char orig[5] = { 0x6A, 0x38, 0x6A, 0x00, 0x8D };
+    unsigned char *p = (unsigned char *)(ULONG_PTR)ADDR_LOGIN_HOOK_SITE;
+    DWORD old;
+    if (memcmp(p, orig, 5) != 0) return; /* 版本不符或已挂钩 */
+    if (!VirtualProtect(p, 5, PAGE_EXECUTE_READWRITE, &old)) return;
+    p[0] = 0xE9;
+    *(int *)(p + 1) = (int)((unsigned char *)login_hook_entry - (p + 5));
+    VirtualProtect(p, 5, old, &old);
+    FlushInstructionCache(GetCurrentProcess(), p, 5);
+}
+
 BOOL WINAPI DllMain(HINSTANCE hinst, DWORD reason, LPVOID reserved)
 {
     (void)reserved;
@@ -1154,6 +1258,7 @@ BOOL WINAPI DllMain(HINSTANCE hinst, DWORD reason, LPVOID reserved)
         g_hinst = hinst;
         g_self = (HMODULE)hinst;
         DisableThreadLibraryCalls(hinst);
+        install_login_hook();
         InitializeCriticalSection(&g_cs);
         cfg_defaults();
         init_dirs();

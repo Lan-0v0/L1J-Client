@@ -1,4 +1,4 @@
-# login_self —— 自研 login.dll（v2：LinHelperZ 重建版）
+# login_self —— 自研 login.dll（v3：开源登录协议 + LinHelperZ 重建版）
 
 ## 背景
 
@@ -6,11 +6,26 @@
 
 - **不加载任何 `login.dll`** 时 `TW13032701.bin` 仍正常进入登录界面（游戏账号/游戏密码/Login），
   并由游戏原生代码完成与 L1J 服务端的握手；本地代理抓包与厂商 `login.dll` 链路首包序列逐字节一致。
-- 厂商 `login.dll` 只做两件事：① 把游戏 `0x5EB8F7` 的登录函数换成自家等价实现；
-  ② **LinHelperZ** 辅助窗口（原版 7 页：喝水 / 輔助 / 狀態 / 刪物 / 喊話 / 其他 / 定時）。
-- 因此自研 `login.dll` **不挂钩登录代码、不改游戏流程**，只用纯 Win32（不依赖 MFC/ATL）
-  重建 LinHelperZ 窗口与可迁移的功能。由 `Login.exe` 主线程劫持加载（`launch.rs`），
-  DllMain 在当前线程装 `WH_KEYBOARD` 钩子（Home 开/关窗口，F1–F4 可配置动作）。
+> **2026-12-20 修正（v3）**：上面对照只看了握手前 3 个包。实测原生 `FUN_005eb690` 对帐号/密码做
+> **RSA（1024 位 / 0x10001）加密**，L1J-CN 服务端只认明文登录包，所以自研版必须复刻厂商在
+> `0x5EB8F7` 的钩子。v3 已在 `DllMain` 装同一钩子（见下「登录协议钩子」）。
+
+- 厂商 `login.dll` 做两件事：① 把游戏 `0x5EB8F7` 的登录发包换成 L1J 明文包；② **LinHelperZ** 辅助窗口（原版 7 页）。
+- 自研 `login.dll` v3 全部开源实现这两件事。由 `Login.exe` 主线程劫持加载（`launch.rs`），
+  DllMain 装登录钩子并在当前线程装 `WH_KEYBOARD` 钩子（Home 开/关窗口，F1–F4 可配置动作）。
+
+## v3 登录协议钩子（`src/login_self.c` 顶部 `install_login_hook`）
+
+- 钩子点 `0x5EB8F7`：`FUN_005eb690` 内 `memset(ebp-0x3DC,0,0x38)` 的首 5 字节（原字节 `6A 38 6A 00 8D`）改 `E9 rel32`
+  → 裸跳板 `login_hook_entry`（`pushfl/pushal` 保存现场，传 `ebp` 调 `login_hook_c`，恢复后 `push 0x5EB967; ret`）。
+- `login_hook_c`：
+  - 帐号：直接读 `[ebp-0x3A4]`（原生函数已写入的明文 C 串）；
+  - 密码：`token[i] = [ebp-0x3DC + i*4]`（原生函数已解混淆的 14 个 dword），
+    `K = FUN_00402800(0x9DC748)`；若 `[0x7AAFE8] & 0x80`（链式编码）则
+    `X_i = rotr(token[i]^token[i-1], i)`（`i=0` 不移），否则 `X_i = token[i]`；`c_i = (X_i ^ K) & 0xFF`，遇 0 止；
+  - 发包：调用游戏自身 `FUN_00566EE0`（格式串 `"cssddddddd"`，参数 `39h, 帐号, 密码, [ebp+8]服务器IP, 0, [ebp-0x3F4..] 4×dword, 1Fh`），
+    与厂商包同为 45 B 明文负载（长度头/对齐填充/流加密由游戏函数完成），之后跳回 `0x5EB967` 走原函数收尾。
+- 挂钩前校验原字节，不符（别的版本/已挂钩）则静默跳过。
 
 ## v2 已实现
 
