@@ -3,3 +3,5 @@ oepdump/*.bin
 oepdump/*.dll
 oepdump/*.json
 oepdump/*.txt
+# OEP 干净转储：重建 TW13032701.bin 的必需输入（入库，勿忽略）
+!oepdump/oep_clean.bin

@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""从仓库源码/素材构建自研客户端产物（可选用 --install 复制进客户端目录）。
+
+用法:
+  python tools/build_client.py --out out_dir
+  python tools/build_client.py --out out_dir --install E:/天堂备份文件/自研客户端
+
+构建步骤:
+  1) TW13032701.bin —— tools/unpack/build.py 读 tools/unpack/oepdump/oep_clean.bin（已入库）
+     + data/calls_new.json / data/slot_map.json，产出 9,159,168 B md5 4883a70e...
+  2) Login.exe —— src/launcher（Rust）用 tools/win7/build-win7.sh 构建（i686-win7-windows-gnu）
+     构建目录必须在纯 ASCII 路径（-Z build-std 经 GNU ld 处理不了中文路径），脚本自动拷到临时 ASCII 目录。
+  3) login.dll —— 若 src/login_self 存在：mingw32 gcc 编译自研 login.dll；
+     否则用 --login-dll 指定；都没有则跳过并提示。
+
+环境变量:
+  MINGW  mingw32 bin 目录（默认 D:/l1log/tc/mingw32/bin）
+  L1J_LAUNCHER_WORK  现有温热的 launcher 构建目录（如 D:/l1log/build/l1j-launcher）；不设则用临时目录冷编译
+"""
+import argparse
+import hashlib
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+EXPECT_BIN_MD5 = '4883a70e87a95dce72f29deddc8e58f0'
+MINGW = os.environ.get('MINGW', r'D:/l1log/tc/mingw32/bin')
+
+
+def md5(p):
+    h = hashlib.md5()
+    with open(p, 'rb') as f:
+        for b in iter(lambda: f.read(1 << 20), b''):
+            h.update(b)
+    return h.hexdigest()
+
+
+def log(m):
+    print(m, flush=True)
+
+
+def build_game(out):
+    log('== [1/3] 重建 TW13032701.bin')
+    unpack = ROOT / 'tools' / 'unpack'
+    oep = unpack / 'oepdump' / 'oep_clean.bin'
+    if not oep.is_file():
+        raise SystemExit('缺少 %s（OEP 干净转储，应在仓库内）' % oep)
+    out_bin = out / 'TW13032701.bin'
+    r = subprocess.run([sys.executable, str(unpack / 'build.py'), '--oepdump', str(oep),
+                        '--out', str(out_bin)], cwd=str(unpack))
+    if r.returncode != 0 or not out_bin.is_file():
+        raise SystemExit('build.py 失败')
+    got = md5(out_bin)
+    if got != EXPECT_BIN_MD5:
+        raise SystemExit('重建 md5 不符: %s (期望 %s)' % (got, EXPECT_BIN_MD5))
+    log('   OK %s  %d B  md5 %s' % (out_bin.name, out_bin.stat().st_size, got))
+
+
+def build_launcher(out, prebuilt):
+    log('== [2/3] 构建 Login.exe')
+    if prebuilt:
+        dst = out / 'Login.exe'
+        shutil.copyfile(prebuilt, dst)
+        os.chmod(dst, 0o755)
+        log('   使用 --launcher-exe: %s  %d B  md5 %s' % (Path(prebuilt).name, dst.stat().st_size, md5(dst)))
+        return
+    src = ROOT / 'src' / 'launcher'
+    work_env = os.environ.get('L1J_LAUNCHER_WORK')
+    tmp_created = False
+    if work_env:
+        work = Path(work_env)
+    else:
+        work = Path(tempfile.mkdtemp(prefix='l1jclient_launcher_'))
+        tmp_created = True
+    try:
+        if work_env:
+            # 同步仓库源码进已有工作目录（保留 target/ 缓存）
+            for d in ('src', 'crates', 'assets', 'tools', '.cargo', 'keys'):
+                if (work / d).exists():
+                    shutil.rmtree(work / d)
+                if (src / d).exists():
+                    shutil.copytree(src / d, work / d)
+            for f in ('Cargo.toml', 'Cargo.lock', 'build.rs', 'icon.rc', 'README.md', '.gitignore'):
+                if (src / f).exists():
+                    shutil.copyfile(src / f, work / f)
+        else:
+            shutil.copytree(src, work, dirs_exist_ok=True,
+                            ignore=shutil.ignore_patterns('target', 'dist*'))
+        log('   构建目录: %s' % work)
+        r = subprocess.run(['bash', 'tools/win7/build-win7.sh', 'dist-win7'], cwd=str(work))
+        if r.returncode != 0:
+            raise SystemExit('build-win7.sh 失败')
+        built = work / 'dist-win7' / 'l1j-launcher.exe'
+        dst = out / 'Login.exe'
+        shutil.copyfile(built, dst)
+        os.chmod(dst, 0o755)
+        log('   OK %s  %d B  md5 %s' % (dst.name, dst.stat().st_size, md5(dst)))
+    finally:
+        if tmp_created:
+            shutil.rmtree(work, ignore_errors=True)
+
+
+def build_login_dll(out, prebuilt):
+    log('== [3/3] 构建 login.dll')
+    if prebuilt:
+        dst = out / 'login.dll'
+        shutil.copyfile(prebuilt, dst)
+        log('   使用 --login-dll: %s  %d B  md5 %s' % (Path(prebuilt).name, dst.stat().st_size, md5(dst)))
+        return
+    self_dir = ROOT / 'src' / 'login_self'
+    if not self_dir.is_dir():
+        log('   跳过：src/login_self 不存在（用 --login-dll 指定；或保留客户端目录现有 login.dll）')
+        return
+    env = dict(os.environ)
+    env['PATH'] = MINGW + os.pathsep + env.get('PATH', '')
+    script = self_dir / 'build.sh'
+    if script.is_file():
+        r = subprocess.run(['bash', str(script), str(out / 'login.dll')], cwd=str(self_dir), env=env)
+        if r.returncode != 0:
+            raise SystemExit('login_self/build.sh 失败')
+    else:
+        srcs = sorted(str(p) for p in self_dir.glob('*.c'))
+        cmd = [os.path.join(MINGW, 'gcc.exe'), '-shared', '-O2', '-s', '-o', str(out / 'login.dll'),
+               '-Isrc', '-Wl,--kill-at', '-Wl,--enable-stdcall-fixup'] + [str(p) for p in self_dir.glob('src/*.c')]
+        r = subprocess.run(cmd, env=env)
+        if r.returncode != 0:
+            raise SystemExit('gcc 编译 login.dll 失败')
+    dst = out / 'login.dll'
+    if dst.is_file():
+        log('   OK %s  %d B  md5 %s' % (dst.name, dst.stat().st_size, md5(dst)))
+    else:
+        raise SystemExit('没有产出 login.dll')
+
+
+def install(out, target):
+    log('== 安装到 %s' % target)
+    tdir = Path(target)
+    if not tdir.is_dir():
+        raise SystemExit('目标目录不存在: %s' % tdir)
+    names = ['TW13032701.bin', 'Login.exe', 'login.dll', 'launcher.json']
+    for n in names:
+        src = out / n
+        if not src.exists():
+            if n == 'login.dll':
+                log('   (跳过 %s：未构建)' % n)
+                continue
+            raise SystemExit('产物缺少 %s' % n)
+        shutil.copyfile(src, tdir / n)
+        if n.endswith('.exe') or n.endswith('.dll') or n.endswith('.bin'):
+            os.chmod(tdir / n, 0o755)
+        log('   -> %s  md5 %s' % (n, md5(tdir / n)))
+    # 首次部署若无 launcher.json 已由仓库带上；LinHelperZ.txt 等资源按需自带
+    if not (tdir / 'LinHelperZ.txt').exists() and (ROOT / 'LinHelperZ.txt').exists():
+        shutil.copyfile(ROOT / 'LinHelperZ.txt', tdir / 'LinHelperZ.txt')
+        log('   -> LinHelperZ.txt')
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--out', required=True, help='产物输出目录')
+    ap.add_argument('--install', default='', help='可选：构建后复制进已有客户端目录（资源保留）')
+    ap.add_argument('--launcher-exe', default='', help='可选：跳过编译直接用现成登录器 exe')
+    ap.add_argument('--login-dll', default='', help='可选：跳过编译直接用现成 login.dll')
+    ap.add_argument('--skip-game', action='store_true', help='跳过 TW13032701.bin 重建')
+    args = ap.parse_args()
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    if not args.skip_game:
+        build_game(out)
+    build_launcher(out, args.launcher_exe)
+    build_login_dll(out, args.login_dll)
+    # launcher.json 随产物一起带出（部署配置，与仓库根一致）
+    shutil.copyfile(ROOT / 'launcher.json', out / 'launcher.json')
+    if args.install:
+        install(out, args.install)
+    log('== 完成: %s' % out)
+
+
+if __name__ == '__main__':
+    main()

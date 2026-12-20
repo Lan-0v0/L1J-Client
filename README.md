@@ -11,7 +11,7 @@
 | 游戏本体 | `TW13032701.bin` 已**无壳重建**：9,159,168 B、md5 `4883a70e87a95dce72f29deddc8e58f0`、5 节 `.text/.data/.pack/.shell/.imp`、OEP `0x6CDA75`、PE 头 5.0；`tools/unpack/build.py` 可逐字节复现（md5 自检） |
 | 与原版一致性 | 与原版基线截图逐像素比对：公告框外 **0 像素差**，框内 76,968 px 差异仅来自公告滚动相位；带 1200×900 窗口模式 `lineage.cfg` 时窗口 1206×929（客户区 1200×900，PE 头 5.0 修复后的边框度量），无 `lineage.cfg` 时与原版一样以 1920×1080 全屏打开；标题栏 Lineage 红标、公告字色/行距一致 |
 | 启动链 | 自研 `Login.exe`（Rust）直启 `TW13032701.bin <十进制IP>`，等登录前阶段后**劫持主线程** `LoadLibraryW(login.dll)`（主线程 DllMain 才装得上 LinHelperZ 的 Home 钩子）；**厂商登录器外壳 `login_old.exe` / `quiet.dll` / `servers.ini` 已退役** |
-| 仍为厂商件 | 只剩 `login.dll`（656 KB，登录窗 + 本地中继；反编译在 `src/login_dll/`，阶段 2 用自研实现替换） |
+| login.dll | 游戏登录已不依赖它：实测不加载 login.dll 也能进登录界面并由游戏原生代码完成与 L1J 服务端的握手（抓包与厂商链逐字节一致）。`src/login_self/` 为自研替代（v1：Home 呼出 LinHelperZ 窗口，登录走原生；厂商内挂的自动喝水/状态/删物/喊话/定时等待逐项迁移） |
 | 客户端安装目录 | `E:/天堂备份文件/自研客户端`（当前部署 `TW13032701.bin` = md5 `4883a70e…`，`Login.exe` = 2,824,192 B / md5 `0860fbb525a12adb1dd9ba7fb5d788cf`，对应 `src/launcher` = l1j-launcher `700c062`） |
 | 部署配置 | `launcher.json`（仓库根目录留有一份与部署一致的副本；`public_key` 与 `src/launcher/keys/ed25519-signing.pub` 一致） |
 
@@ -24,6 +24,7 @@ launcher.json    部署用配置（update_base / public_key / servers / game_exe
 docs/            架构总览、脱壳与重建、资源格式、启动与登录链、逆向方法论、保护件
 src/
   game/          游戏本体全量反编译 C（17,057 函数，Ghidra 导出，按 64KB 地址段分文件 + functions.tsv 索引）
+  login_self/    自研 login.dll（纯 Win32：Home 呼出 LinHelperZ 窗口；v1）
   login_old/     厂商登录器 login_old.exe 反编译（已退役，仅作历史/参考）
   login_dll/     厂商 login.dll / login_old.dll 反编译（阶段 2 自研替换的参考）
   quiet_dll/     厂商 quiet.dll 反编译（已退役）
@@ -31,7 +32,8 @@ src/
   dlls/          D3DImm / IJL15 / Mss32 / RegLin / npkcrypt / Oreans 等附属模块反编译
   launcher/      自研启动器完整源码（Rust，与 l1j-launcher 仓库 main 同步：直启链 + 更新 + 选区 + l1pak）
 tools/
-  unpack/        脱壳与无壳重建工具链（OEP 干净转储 → 调用点重映射 → 组装 PE）+ 数据表
+  build_client.py  一键从仓库源码构建客户端三件套（TW13032701.bin / Login.exe / login.dll）并可 --install 装入客户端目录
+  unpack/        脱壳与无壳重建工具链（OEP 干净转储 → 调用点重映射 → 组装 PE）+ 数据表（oepdump/oep_clean.bin 已入库）
   ghidra/        Ghidra headless 反编译脚本
   resource/      资源容器（Sprite/Tile/Text pak+idx、map s32）解析工具（l1eat / paktools / pakcore）
   verify/        回归验证脚本（图标/窗口尺寸、截图像素比对）
@@ -89,6 +91,10 @@ python build.py --oepdump oepdump/oep_clean.bin --out TW13032701_unpacked.exe
 
 每一步的输入输出、数据表含义与踩坑见 `tools/unpack/README.md` 与 `docs/01_脱壳与重建.md`。
 
+> 注：`data/calls_new.json` 已包含 `fix_slots.py` 的 35 个槽位修正（31 个 win32u 误归因 + 4 个槽名），
+> 复现时**直接跳到第 4 步 `build.py`** 即可；第 3 步只在回头跑旧表 / 重做修正时才用（当前表重跑会断言失败）。
+> `tools/unpack/oepdump/oep_clean.bin`（9,113,600 B）已随仓库入库，仓库内可直接重建出 md5 `4883a70e…`。
+
 ### 踩坑记录（复现时必读）
 
 1. **PE 头版本影响窗口边框**：默认 6.0 时 `AdjustWindowRectEx` 给 1216×939；改写回原版的 5.0
@@ -144,6 +150,18 @@ JAVA_HOME=<jdk11> <ghidra>/support/analyzeHeadless.bat <projDir> <proj> \
 
 输出：`f_XXXXXX.c`（按 64KB 地址段分文件，`src/game/` 共 17,057 函数）+ `functions.tsv`（VA / 名称 / 大小 / 范围）。
 其余模块（login_old / login.dll / quiet.dll / ddraw / D3DImm / IJL15 / Mss32 / RegLin / npkcrypt / Oreans）的反编译在 `src/` 对应目录。
+
+> **从仓库构建客户端（不依赖被忽略的本地产物）**
+>
+> ```bash
+> python tools/build_client.py --out dist_client            # 产出 TW13032701.bin + Login.exe + login.dll + launcher.json
+> python tools/build_client.py --out dist_client --install E:/天堂备份文件/自研客户端   # 再复制进已有客户端目录（资源保留）
+> ```
+>
+> - `TW13032701.bin`：`tools/unpack/build.py` 读**已入库的** `tools/unpack/oepdump/oep_clean.bin`（9,113,600 B）重建，md5 自检 `4883a70e…`；
+> - `Login.exe`：`src/launcher`（Rust，`tools/win7/build-win7.sh`，脚本自动拷到 ASCII 临时目录；设 `L1J_LAUNCHER_WORK=<温热的 launcher 构建目录>` 可复用 target 缓存）；
+> - `login.dll`：`src/login_self`（mingw32 gcc，见 `src/login_self/README.md`；v1 只提供 Home 呼出 LinHelperZ 窗口，登录走游戏原生）。
+> - 复现可选跑 `fix_slots.py`：`data/calls_new.json` 已应用 35 个槽位修正，再跑会对不上旧断言，**不需要也不应重跑**。
 
 ---
 
