@@ -15,6 +15,15 @@
   DllMain 装登录钩子并在当前线程装 `WH_KEYBOARD` 钩子（Home 开/关窗口，F1–F4 可配置动作）。
 
 
+## v4 修正点：原版主模板 class="LinHelperZ" 与公用控件初始化
+
+- 主模板（IDD 1000）的 class 字段是宽串 `"LinHelperZ"`（自定义类名），直接交 `CreateDialogIndirectParamW` 会失败：
+  先 1407（类未注册），注册 DefDlgProcW 同名类后仍返回 NULL → Home 无反应。页模板（1001..1007）才是 class=0 默认类。
+- 现做法：`build_main_default_class_template()` 把模板第 28..49 字节的 class 串替换为 0x0000（默认类），
+  标题等其余字段原样；`DllMain` 里 `InitCommonControlsEx(ICC_TAB_CLASSES|…)` 注册 `SysTabControl32`。
+- 已在独立宿主（Win32 小程序加载本 DLL + 模拟 Home 键）实测：窗口 305×326 px、7 页均创建、页签点击切换、
+  再按 Home 隐藏均正常；日志 `<客户端目录>\LinHelperZ_dbg.log`。
+
 ## v4 界面：改用原版 DLGTEMPLATEEX 模板（`src/dlgtmpl.h`）
 
 - 厂商 DLL 的 `.rsrc` 里仍保留 8 个 DLGTEMPLATEEX 模板块（IDD 1000 主窗口 + 1001..1007 七页），

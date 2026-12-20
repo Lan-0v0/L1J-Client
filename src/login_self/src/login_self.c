@@ -98,6 +98,8 @@ static int   g_talk_idx;
 static wchar_t g_msg[256];
 static CRITICAL_SECTION g_cs;
 
+static void dbg_logf(const wchar_t *fmt, ...);
+
 
 /* ================= 小工具 ================= */
 static int rd_u32(unsigned int addr, unsigned int *out)
@@ -872,6 +874,8 @@ static INT_PTR CALLBACK main_dlgproc(HWND h, UINT msg, WPARAM wp, LPARAM lp)
         g_cur_page = 0;
         if (g_ini_loaded) ui_refresh_from_cfg();
         SetTimer(h, 10, 100, NULL);
+        dbg_logf(L"main init: hwnd=%p tab=%p client=%ldx%ld pages=%p,%p,%p,%p,%p,%p,%p", h, g_tab,
+                 rc.right, rc.bottom, g_page[0], g_page[1], g_page[2], g_page[3], g_page[4], g_page[5], g_page[6]);
         return TRUE;
     }
     case WM_NOTIFY: {
@@ -911,7 +915,7 @@ static void dbg_logf(const wchar_t *fmt, ...)
     HANDLE f;
     DWORD w;
     int n;
-    wsprintfW(path, L"%sLinHelperZ_dbg.log", g_dir);
+    wsprintfW(path, L"%s\\LinHelperZ_dbg.log", g_dir);
     f = CreateFileW(path, FILE_APPEND_DATA, FILE_SHARE_READ | FILE_SHARE_WRITE, NULL,
                     OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
     if (f == INVALID_HANDLE_VALUE) return;
@@ -924,11 +928,27 @@ static void dbg_logf(const wchar_t *fmt, ...)
     CloseHandle(f);
 }
 
+/* 原版主窗口模板的 class 字段是宽串 "LinHelperZ"（自定义类名，非默认 #32770）。
+ * 直接 CreateDialogIndirectParam 需该窗口类存在且对话框机制可用；为稳妥改为把
+ * 模板的 class 串替换为 2 字节 0x0000（默认对话框类），其余字段（含标题）原样保留。 */
+static unsigned char g_main_tmpl[sizeof(TMPL_MAIN)] __attribute__((aligned(4)));
+static void build_main_default_class_template(void)
+{
+    int n = 0;
+    /* 0..27: 头 + cdit/rect + menu(0000)；28..49 为 class "LinHelperZ\0"（22 B） */
+    memcpy(g_main_tmpl, TMPL_MAIN, 28);
+    n = 28;
+    g_main_tmpl[n++] = 0;
+    g_main_tmpl[n++] = 0;
+    memcpy(g_main_tmpl + n, TMPL_MAIN + 50, sizeof(TMPL_MAIN) - 50);
+}
+
 static void create_helper_window(void)
 {
     DWORD err;
     if (g_dlg) return;
-    g_dlg = CreateDialogIndirectParamW(g_hinst, (LPCDLGTEMPLATEW)TMPL_MAIN, NULL, main_dlgproc, 0);
+    build_main_default_class_template();
+    g_dlg = CreateDialogIndirectParamW(g_hinst, (LPCDLGTEMPLATEW)g_main_tmpl, NULL, main_dlgproc, 0);
     err = GetLastError();
     if (!g_dlg) { dbg_logf(L"CreateDialog(TMPL_MAIN) FAILED err=%lu", err); return; }
     SetWindowTextW(g_dlg, L"LinHelperZ-執行中");
@@ -936,26 +956,37 @@ static void create_helper_window(void)
              g_page[0], g_page[1], g_page[2], g_page[3], g_page[4], g_page[5], g_page[6]);
 }
 
+static int test_bypass_state(void)
+{
+    wchar_t b[8];
+    return GetEnvironmentVariableW(L"LHZ_TEST", b, 8) > 0;
+}
+
 static void toggle_window(void)
 {
     int st = read_game_state();
+    int st_ok = (st == 3) || test_bypass_state();
     if (!g_dlg || !IsWindow(g_dlg)) {
-        if (st != 3) return;   /* 原版：需遊戲中才建立 */
+        dbg_logf(L"toggle: create? st=%d dlg=%p", st, g_dlg);
+        if (!st_ok) return;   /* 原版：需遊戲中才建立 */
         create_helper_window();
         if (!g_dlg) return;
         ShowWindow(g_dlg, SW_SHOW);
         SetForegroundWindow(g_dlg);
+        dbg_logf(L"toggle: shown visible=%d", IsWindowVisible(g_dlg));
         return;
     }
     if (IsWindowVisible(g_dlg)) {
         ui_sync_to_cfg();
         cfg_save();
         ShowWindow(g_dlg, SW_HIDE);
+        dbg_logf(L"toggle: hidden");
     } else {
-        if (st != 3) return;
+        if (!st_ok) return;
         ui_refresh_from_cfg();
         ShowWindow(g_dlg, SW_SHOW);
         SetForegroundWindow(g_dlg);
+        dbg_logf(L"toggle: re-shown");
     }
 }
 
@@ -1049,6 +1080,7 @@ static LRESULT CALLBACK kb_proc(int code, WPARAM wp, LPARAM lp)
         if (((lp >> 16) & 0x8000) == 0) {
             int vk = (int)wp;
             if (vk == VK_HOME) {
+                dbg_logf(L"kb: HOME down");
                 toggle_window();
             } else if (vk >= VK_F1 && vk <= VK_F4) {
                 int i = vk - VK_F1;
@@ -1148,6 +1180,7 @@ static void install_login_hook(void)
     static const unsigned char orig[5] = { 0x6A, 0x38, 0x6A, 0x00, 0x8D };
     unsigned char *p = (unsigned char *)(ULONG_PTR)ADDR_LOGIN_HOOK_SITE;
     DWORD old;
+    if (IsBadReadPtr(p, 5)) return;      /* 宿主不是游戏本体（如测试宿主）*/
     if (memcmp(p, orig, 5) != 0) return; /* 版本不符或已挂钩 */
     if (!VirtualProtect(p, 5, PAGE_EXECUTE_READWRITE, &old)) return;
     p[0] = 0xE9;
@@ -1164,6 +1197,14 @@ BOOL WINAPI DllMain(HINSTANCE hinst, DWORD reason, LPVOID reserved)
         g_hinst = hinst;
         g_self = (HMODULE)hinst;
         DisableThreadLibraryCalls(hinst);
+        init_dirs();
+        {
+            INITCOMMONCONTROLSEX icc;
+            icc.dwSize = sizeof(icc);
+            icc.dwICC = ICC_TAB_CLASSES | ICC_STANDARD_CLASSES | ICC_LISTVIEW_CLASSES | ICC_BAR_CLASSES;
+            InitCommonControlsEx(&icc);   /* 注册 SysTabControl32 等公用控件类（原版 MFC 已做） */
+        }
+        dbg_logf(L"DllMain attach tid=%lu dir=%s", GetCurrentThreadId(), g_dir);
         install_login_hook();
         InitializeCriticalSection(&g_cs);
         cfg_defaults();
