@@ -1,4 +1,4 @@
-# login_self —— 自研 login.dll（v9：原版对话框模板复刻界面 + 开源登录协议）
+# login_self —— 自研 login.dll（v10：原版对话框模板复刻界面 + 开源登录协议）
 
 ## 背景
 
@@ -14,6 +14,20 @@
 - 自研 `login.dll` v3 全部开源实现这两件事。由 `Login.exe` 主线程劫持加载（`launch.rs`），
   DllMain 装登录钩子并在当前线程装 `WH_KEYBOARD` 钩子（Home 开/关窗口，F1–F4 可配置动作）。
 
+
+## v10：主窗显示修复（游戏翻转平面盖住客户区）
+
+- **现象**：游戏运行中按 Home，只看到 `LinHelperZ-執行中` 标题栏，客户区露出实时游戏画面（同一窗口的
+  WindowFromPoint / z-order / DWM 均正常：窗口 305×326、在上、未 cloaked，只是客户区像素被覆盖）。
+- **处置**：`show_helper_window()` 显示时给主窗加 `WS_EX_LAYERED`（`SetLayeredWindowAttributes(alpha=255)`）
+  并以 `HWND_TOPMOST` 显示，强制 DWM 走合成层画在游戏的 DirectDraw/DXGI 翻转平面之上；隐藏时 `HWND_NOTOPMOST`。
+  另加：显示时若外框尺寸被改则校正回模板 305×326；`WM_SIZE` 重排 7 个页面；显示后 `RedrawWindow(RDW_ALLCHILDREN|UPDATENOW)`。
+- **诊断日志**：新增 `main init: client/outer`、`show: ...`、`toggle: shown ... outer/client`、`WM_SIZE`、
+  `visible rect now ...`（写 `LinHelperZ_dbg.log`）。
+- **验证宿主**：`-DLHZ_TEST_VERIFY` 构建额外导出 `lhz_test_toggle()` / `lhz_test_hotkey(i)`，
+  宿主同线程直接调用（沙箱里游戏高完整性会锁前台，注入键盘不可靠）；`find_helper` 改为按本进程 PID 过滤；
+  新增 `shot` 场景采屏像素验证客户区已绘制（240/255 非单色）。10 场景 + shot 全过。
+- 部署 `login.dll` 71,168 B / md5 `9ce52c0fb8d5d03ed13d8edeb764e491`（旧 v9 `429dc0aa` 备份 `_backup/login_v9_429dc0aa.dll`）。
 
 ## v9：补齐原版剩余行为 + 可重复的全功能验证宿主
 

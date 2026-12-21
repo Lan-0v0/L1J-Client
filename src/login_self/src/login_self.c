@@ -1,4 +1,4 @@
-//! 自研 login.dll (v9) —— 纯开源替代厂商 login.dll：登录协议钩子 + LinHelperZ 完整复刻
+//! 自研 login.dll (v10) —— 纯开源替代厂商 login.dll：登录协议钩子 + LinHelperZ 完整复刻
 //!
 //! 说明：
 //!   - 登录协议：TW13032701.bin 原生登录函数 FUN_005eb690 会把帐号/密码做 RSA 加密，
@@ -14,8 +14,8 @@
 //!       * 其他页：Option1/5/6/7 = 全白天/怪物等級色彩/降低CPU/海底抽水（原版仅这 4 项读档生效；2/3/4 原版处理函数为空）
 //!       * 定時页 timer 7（1000ms）：每秒每行计数 >= 間隔 才执行；重計 清零该行计数
 //!   - 所有列表/下拉用 INSERTSTRING 保持 LinHelperZ.txt 原顺序（这些控件带 LBS_SORT/CBS_SORT）。
-//! 版本：v9（2026-12-21：补齐原版剩余行为 — 顯示經驗值写入聊天环（原版经验表/公式 1:1）、
-//!       载入后聊天下发 "LinHelperZ-執行中"、/Info 两行聊天输出、刪物同 tick 先溶解后删除）
+//! 版本：v10（2026-12-21：主窗显示防护 — 显示时校正尺寸/置顶 Z 序/强制整窗重绘；WM_SIZE 重排页面；
+//!       记录窗口尺寸与 WM_SIZE 便于诊断）+ v9（顯示經驗值/聊天环输出/刪物同 tick 顺序）
 //!
 
 #define _CRT_SECURE_NO_WARNINGS
@@ -136,6 +136,7 @@ static HWND      g_dlg;
 static HWND      g_tab;
 static HWND      g_page[7];
 static int       g_cur_page = -1;
+static int       g_dlg_w0, g_dlg_h0;   /* 首次创建时的外框尺寸（显示时校正被压扁/改动） */
 
 /* 字典（LinHelperZ.txt） */
 static wchar_t g_dict_gohome[MAX_DICT][128];  static int g_dict_gohome_n;  /* [AllHP] GoHome%d  → 喝水行0下拉 2003 */
@@ -2096,6 +2097,15 @@ static void main_tick(void)
     int st = read_game_state();
     if (test_bypass_state()) st = 3;
     g_state = st;
+    if (g_dlg && IsWindowVisible(g_dlg) && g_dlg_w0 > 0) {
+        static int lastw, lasth;
+        RECT r;
+        GetWindowRect(g_dlg, &r);
+        if ((r.right - r.left) != lastw || (r.bottom - r.top) != lasth) {
+            lastw = r.right - r.left; lasth = r.bottom - r.top;
+            dbg_logf(L"visible rect now %dx%d (init %dx%d)", lastw, lasth, g_dlg_w0, g_dlg_h0);
+        }
+    }
     if (st == 3) {
         if (!g_loaded) {
             detect_char_ini();
@@ -2124,11 +2134,22 @@ static void main_tick(void)
     }
 }
 
+/* 页面子对话框按客户区重排（原版 0x10001a00：10,30,rc.right-20,rc.bottom-40） */
+static void layout_pages(int cw, int ch)
+{
+    int i;
+    for (i = 0; i < 7; ++i)
+        if (g_page[i])
+            SetWindowPos(g_page[i], NULL, 10, 30, cw - 20, ch - 40,
+                         SWP_NOZORDER | SWP_NOACTIVATE |
+                         (i == g_cur_page ? SWP_SHOWWINDOW : SWP_HIDEWINDOW));
+}
+
 static INT_PTR CALLBACK main_dlgproc(HWND h, UINT msg, WPARAM wp, LPARAM lp)
 {
     switch (msg) {
     case WM_INITDIALOG: {
-        RECT rc;
+        RECT rc, wr;
         TCITEMW ti;
         int i;
         g_dlg = h;
@@ -2146,12 +2167,13 @@ static INT_PTR CALLBACK main_dlgproc(HWND h, UINT msg, WPARAM wp, LPARAM lp)
         g_page[4] = CreateDialogIndirectParamW(g_hinst, (LPCDLGTEMPLATEW)TMPL_PAGE_TALK, g_tab, page_dlgproc, 4);
         g_page[5] = CreateDialogIndirectParamW(g_hinst, (LPCDLGTEMPLATEW)TMPL_PAGE_OTHER, g_tab, page_dlgproc, 5);
         g_page[6] = CreateDialogIndirectParamW(g_hinst, (LPCDLGTEMPLATEW)TMPL_PAGE_TIMER, g_tab, page_dlgproc, 6);
-        GetClientRect(h, &rc);
-        for (i = 0; i < 7; ++i)
-            if (g_page[i])
-                SetWindowPos(g_page[i], NULL, 10, 30, rc.right - 20, rc.bottom - 40,
-                             i == 0 ? SWP_SHOWWINDOW : SWP_HIDEWINDOW);
         g_cur_page = 0;
+        GetClientRect(h, &rc);
+        layout_pages(rc.right, rc.bottom);
+        GetWindowRect(h, &wr);
+        g_dlg_w0 = wr.right - wr.left;
+        g_dlg_h0 = wr.bottom - wr.top;
+        dbg_logf(L"main init: client=%ldx%ld outer=%dx%d", rc.right, rc.bottom, g_dlg_w0, g_dlg_h0);
         /* 輔助页左列表 2006 = LinHelperZ.txt [AllState]（只填一次，LB_INSERTSTRING 保持原序） */
         list_fill_stride(ctl(1, 2006), &g_dict_state[0][0], sizeof(g_dict_state[0]), g_dict_state_n);
         ui_refresh_from_cfg();
@@ -2171,6 +2193,12 @@ static INT_PTR CALLBACK main_dlgproc(HWND h, UINT msg, WPARAM wp, LPARAM lp)
     }
     case WM_TIMER:
         if (wp == 10) main_tick();
+        return TRUE;
+    case WM_SIZE:
+        if (wp != SIZE_MINIMIZED) {
+            layout_pages(LOWORD(lp), HIWORD(lp));
+            dbg_logf(L"WM_SIZE: %ux%u", LOWORD(lp), HIWORD(lp));
+        }
         return TRUE;
     case WM_APP + 1:
         ui_refresh_from_cfg();
@@ -2240,6 +2268,38 @@ static void create_helper_window(void)
              g_page[0], g_page[1], g_page[2], g_page[3], g_page[4], g_page[5], g_page[6]);
 }
 
+/* 显示主窗：尺寸被系统改小时校正回模板尺寸 → 拉到 Z 序顶 → 强制整窗(含子控件)重绘，防草稿区残留/被遮 */
+static void show_helper_window(void)
+{
+    RECT wr, cr;
+    int w, h;
+    if (g_dlg_w0 > 0) {
+        GetWindowRect(g_dlg, &wr);
+        w = wr.right - wr.left; h = wr.bottom - wr.top;
+        if (w != g_dlg_w0 || h != g_dlg_h0) {
+            dbg_logf(L"show: rect %dx%d != init %dx%d, restore", w, h, g_dlg_w0, g_dlg_h0);
+            SetWindowPos(g_dlg, NULL, wr.left, wr.top, g_dlg_w0, g_dlg_h0, SWP_NOZORDER | SWP_NOACTIVATE);
+        }
+    }
+    /* 置顶 + 分层(alpha=255)：强制 DWM 以合成方式绘于 DirectDraw/DXGI 翻转呈现面之上，
+     * 否则游戏的翻转平面会盖住本窗客户区（只剩 DWM 绘的标题栏） */
+    {
+        LONG_PTR ex = GetWindowLongPtrW(g_dlg, GWL_EXSTYLE);
+        if (!(ex & WS_EX_LAYERED)) {
+            SetWindowLongPtrW(g_dlg, GWL_EXSTYLE, ex | WS_EX_LAYERED);
+            SetLayeredWindowAttributes(g_dlg, 0, 255, LWA_ALPHA);
+            dbg_logf(L"show: exstyle %08lx -> layered", (unsigned long)ex);
+        }
+    }
+    ShowWindow(g_dlg, SW_SHOW);
+    SetWindowPos(g_dlg, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
+    RedrawWindow(g_dlg, NULL, NULL, RDW_ERASE | RDW_INVALIDATE | RDW_ALLCHILDREN | RDW_UPDATENOW | RDW_FRAME);
+    GetWindowRect(g_dlg, &wr);
+    GetClientRect(g_dlg, &cr);
+    dbg_logf(L"toggle: shown visible=%d outer=%ldx%ld client=%ldx%ld", IsWindowVisible(g_dlg),
+             wr.right - wr.left, wr.bottom - wr.top, cr.right, cr.bottom);
+}
+
 static void toggle_window(void)
 {
     int st = read_game_state();
@@ -2248,24 +2308,40 @@ static void toggle_window(void)
         if (!st_ok) return;
         create_helper_window();
         if (!g_dlg) return;
-        ShowWindow(g_dlg, SW_SHOW);      /* 原版：CWnd::ShowWindow(SW_SHOW)，无 SetWindowPos/SetForegroundWindow */
-        dbg_logf(L"toggle: shown visible=%d", IsWindowVisible(g_dlg));
+        show_helper_window();
         return;
     }
     if (IsWindowVisible(g_dlg)) {
         ui_sync_to_cfg();
         cfg_save();
+        SetWindowPos(g_dlg, HWND_NOTOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
         ShowWindow(g_dlg, SW_HIDE);
         dbg_logf(L"toggle: hidden+saved");
     } else {
         if (!st_ok) return;
         ui_refresh_from_cfg();
-        ShowWindow(g_dlg, SW_SHOW);
+        show_helper_window();
         dbg_logf(L"toggle: re-shown");
     }
 }
 
 /* ================= 键盘钩子 ================= */
+static int hotkey_dispatch(int i)
+{
+    int st = read_game_state();
+    if (g_loaded && (st == 3 || test_bypass_state()) && g_cfg.hk_en[i] && g_cfg.hk[i][0]) {
+        run_action(g_cfg.hk[i]);
+        return 1;
+    }
+    return 0;
+}
+
+#ifdef LHZ_TEST_VERIFY
+/* 验证构建专用导出：宿主同线程直接触发（沙箱里游戏以高完整性运行会锁定前台，注入输入不可靠） */
+__declspec(dllexport) void lhz_test_toggle(void) { toggle_window(); }
+__declspec(dllexport) int lhz_test_hotkey(int i) { return (i >= 0 && i < 4) ? hotkey_dispatch(i) : 0; }
+#endif
+
 static LRESULT CALLBACK kb_proc(int code, WPARAM wp, LPARAM lp)
 {
     if (code == HC_ACTION && lp != 0) {
@@ -2274,13 +2350,7 @@ static LRESULT CALLBACK kb_proc(int code, WPARAM wp, LPARAM lp)
             if (vk == VK_HOME) {
                 toggle_window();
             } else if (vk >= VK_F1 && vk <= VK_F4) {
-                int i = vk - VK_F1;
-                int st = read_game_state();
-                if (g_loaded && (st == 3 || test_bypass_state()) &&
-                    g_cfg.hk_en[i] && g_cfg.hk[i][0]) {
-                    run_action(g_cfg.hk[i]);
-                    return 1; /* 原版命中時吞掉 */
-                }
+                if (hotkey_dispatch(vk - VK_F1)) return 1; /* 原版命中時吞掉 */
             }
         }
     }

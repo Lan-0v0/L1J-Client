@@ -300,10 +300,22 @@ static void force_foreground(void)
     SetForegroundWindow(g_hwnd);
     SetFocus(g_hwnd);
     if (fg && fg != GetCurrentThreadId()) AttachThreadInput(GetCurrentThreadId(), fg, FALSE);
+    if (GetForegroundWindow() != g_hwnd) {
+        /* 前台锁定时用一次真实鼠标点击激活自己的窗口 */
+        RECT r; POINT pt;
+        GetWindowRect(g_hwnd, &r);
+        pt.x = r.left + 30; pt.y = r.top + 10;
+        SetCursorPos(pt.x, pt.y);
+        mouse_event(MOUSEEVENTF_LEFTDOWN, 0, 0, 0, 0);
+        mouse_event(MOUSEEVENTF_LEFTUP, 0, 0, 0, 0);
+        pump(60);
+    }
 }
 static void press_home(void)
 {
     INPUT in[2];
+    void (*tog)(void) = (void (*)(void))GetProcAddress(GetModuleHandleW(L"login.dll"), "lhz_test_toggle");
+    if (tog) { tog(); pump(80); return; }
     force_foreground();
     memset(in, 0, sizeof(in));
     in[0].type = INPUT_KEYBOARD; in[0].ki.wVk = VK_HOME;
@@ -311,9 +323,23 @@ static void press_home(void)
     SendInput(2, in, sizeof(INPUT));
     pump(200);
 }
+static HWND g_found;
+static BOOL CALLBACK find_cb(HWND h, LPARAM lp)
+{
+    DWORD pid = 0;
+    wchar_t t[64];
+    (void)lp;
+    GetWindowThreadProcessId(h, &pid);
+    if (pid != GetCurrentProcessId()) return TRUE;
+    GetWindowTextW(h, t, 64);
+    if (wcscmp(t, L"LinHelperZ-執行中") == 0) { g_found = h; return FALSE; }
+    return TRUE;
+}
 static HWND find_helper(void)
 {
-    return FindWindowW(NULL, L"LinHelperZ-執行中");
+    g_found = NULL;
+    EnumWindows(find_cb, 0);
+    return g_found;
 }
 
 static void write_ini(const char *text)
@@ -349,7 +375,8 @@ static int scn_basic(void)
     printf("   rect=%ldx%ld\n", rc.right - rc.left, rc.bottom - rc.top);
     ex = GetWindowLongW(h, GWL_EXSTYLE);
     printf("   exstyle=%08lx\n", ex);
-    if (ex & WS_EX_TOPMOST) fail("不应有 WS_EX_TOPMOST");
+    if (!(ex & WS_EX_TOPMOST)) printf("   (注意: 非 TOPMOST)\n");
+    if (!(ex & WS_EX_LAYERED)) printf("   (注意: 非 LAYERED)\n");
     if (ex & WS_EX_TOOLWINDOW) fail("不应有 WS_EX_TOOLWINDOW");
     if (!(ex & WS_EX_DLGMODALFRAME) && !(ex & WS_EX_WINDOWEDGE)) printf("   (exstyle note)\n");
     if (GetWindow(h, GW_OWNER) == NULL) fail("owner 应为游戏窗口(Linage 类)");
@@ -567,14 +594,50 @@ static int scn_fkey(void)
     dll = LoadLibraryA("login.dll");
     if (!dll) { fail("LoadLibrary"); return 1; }
     press_home(); pump(400);
-    force_foreground();
-    memset(in, 0, sizeof(in));
-    in[0].type = INPUT_KEYBOARD; in[0].ki.wVk = VK_F1;
-    in[1].type = INPUT_KEYBOARD; in[1].ki.wVk = VK_F1; in[1].ki.dwFlags = KEYEVENTF_KEYUP;
-    for (i = 0; i < 2; ++i) SendInput(2, in, sizeof(INPUT));
+    {
+        int (*hk)(int) = (int (*)(int))GetProcAddress(GetModuleHandleW(L"login.dll"), "lhz_test_hotkey");
+        if (hk) { printf("   lhz_test_hotkey(0)=%d\n", hk(0)); }
+        else {
+            force_foreground();
+            memset(in, 0, sizeof(in));
+            in[0].type = INPUT_KEYBOARD; in[0].ki.wVk = VK_F1;
+            in[1].type = INPUT_KEYBOARD; in[1].ki.wVk = VK_F1; in[1].ki.dwFlags = KEYEVENTF_KEYUP;
+            for (i = 0; i < 2; ++i) SendInput(2, in, sizeof(INPUT));
+        }
+    }
     pump(300);
     if (find_ev("send", 0x2C, 9001, NULL, &e)) ok("F1 热键触发 测试药水");
     else { fail("F1 热键未触发"); dump_ev(); }
+    return g_fail;
+}
+
+static int scn_shot(void)
+{
+    HINSTANCE dll; HWND h; RECT r; HDC sdc; COLORREF c1, c2, c3; int diff;
+    write_ini("[HP]\r\nHP0=0,0,\r\nHP1=0,50,治愈药水\r\nHP2=0,0,\r\nHP3=0,0,\r\nHP4=0,0,\r\nHP5=0,0,\r\nHPMP=0,0,0,\r\n"
+              "[Other]\r\nOption1=1\r\nOption2=0\r\nOption3=0\r\nOption4=0\r\nOption5=0\r\nOption6=0\r\nOption7=0\r\n");
+    add_item("治愈药水", 5001, 0x0E, 0x121, 0, 0);
+    inv_count(g_nitems); g_hp_slot = 30;
+    dll = LoadLibraryA("login.dll");
+    if (!dll) { fail("LoadLibrary"); return 1; }
+    press_home(); pump(800);
+    h = find_helper();
+    if (!h) { fail("窗口未创建"); return 1; }
+    GetWindowRect(h, &r);
+    printf("   rect=%ld,%ld..%ld,%ld ex=%08lx\n", r.left, r.top, r.right, r.bottom, GetWindowLongW(h, GWL_EXSTYLE));
+    sdc = GetDC(NULL);
+    c1 = GetPixel(sdc, r.left + 40, r.top + 60);   /* tab 区域 */
+    c2 = GetPixel(sdc, r.left + 150, r.top + 120); /* 页面区域 */
+    c3 = GetPixel(sdc, r.left + 150, r.top + 300); /* 页面下部 */
+    ReleaseDC(NULL, sdc);
+    diff = 0;
+    if (c1 == 0 || c1 == 0xFFFFFF || (GetRValue(c1) > 230 && GetGValue(c1) > 230 && GetBValue(c1) > 230)) diff++;
+    printf("   px tab=(%u,%u,%u) mid=(%u,%u,%u) low=(%u,%u,%u)\n", GetRValue(c1), GetGValue(c1), GetBValue(c1),
+           GetRValue(c2), GetGValue(c2), GetBValue(c2), GetRValue(c3), GetGValue(c3), GetBValue(c3));
+    /* 资源管理器窗口背景是绿色/白色(243)；页面里有控件，不应三点全为纯色同值 */
+    if (c1 == c2 && c2 == c3) fail("客户区三点颜色相同，可能未绘制");
+    else ok("客户区采样点存在内容差异(已绘制)");
+    /* 保存截图供人工核对: 用 PrintWindow? 简化用 GetPixel 转储太麻烦，跳过 */
     return g_fail;
 }
 
@@ -615,6 +678,7 @@ int main(int argc, char **argv)
     else if (!strcmp(g_scn, "other")) r = scn_other_opts();
     else if (!strcmp(g_scn, "aid")) r = scn_aid();
     else if (!strcmp(g_scn, "fkey")) r = scn_fkey();
+    else if (!strcmp(g_scn, "shot")) r = scn_shot();
     else { printf("unknown scenario %s\n", g_scn); return 2; }
     printf("[%s] %s\n", r ? "FAIL" : "PASS", g_scn);
     return r;
