@@ -332,7 +332,7 @@ static BOOL CALLBACK find_cb(HWND h, LPARAM lp)
     GetWindowThreadProcessId(h, &pid);
     if (pid != GetCurrentProcessId()) return TRUE;
     GetWindowTextW(h, t, 64);
-    if (wcsncmp(t, L"LinHelperZ-執行中", 10) == 0) { g_found = h; return FALSE; }
+    if (wcscmp(t, L"LinHelperZ-執行中") == 0) { g_found = h; return FALSE; }
     return TRUE;
 }
 static HWND find_helper(void)
@@ -391,48 +391,6 @@ static int scn_basic(void)
     /* 再按 Home 隐藏 */
     press_home(); pump(200);
     if (IsWindowVisible(h)) fail("再按 Home 应隐藏"); else ok("再按 Home 隐藏");
-    return g_fail;
-}
-
-static int scn_modes(void)
-{
-    HWND h;
-    HINSTANCE dll;
-    void (*fm)(int) = NULL;
-    int m;
-    write_ini("[HP]\r\nHP0=0,0,\r\nHP1=0,0,\r\n");
-    dll = LoadLibraryA("login.dll");
-    if (!dll) { fail("LoadLibrary(login.dll)"); return 1; }
-    fm = (void (*)(int))GetProcAddress(GetModuleHandleW(L"login.dll"), "lhz_test_mode");
-    if (!fm) { fail("缺 lhz_test_mode 导出"); return 1; }
-    press_home(); pump(300);
-    h = find_helper();
-    if (!h) { fail("窗口未创建"); return 1; }
-    for (m = 1; m <= 5; m++) {
-        fm(m); pump(250);
-        if (m == 1) {
-            if ((GetWindowLongW(h, GWL_STYLE) & WS_CHILD) && GetParent(h) != NULL) ok("mode1: 子窗挂到游戏窗口");
-            else fail("mode1: 未成为子窗");
-        } else if (m == 2) {
-            if (!(GetWindowLongW(h, GWL_STYLE) & WS_CHILD) && GetWindow(h, GW_OWNER) != NULL &&
-                !(GetWindowLongW(h, GWL_EXSTYLE) & (WS_EX_LAYERED|WS_EX_TOPMOST))) ok("mode2: owner 普通弹窗(非 layered/topmost)");
-            else fail("mode2: 样式不对");
-        } else if (m == 3) {
-            if (GetWindow(h, GW_OWNER) == NULL && !(GetWindowLongW(h, GWL_EXSTYLE) & WS_EX_LAYERED)) ok("mode3: 无 owner 普通弹窗");
-            else fail("mode3: 样式不对");
-        } else if (m == 4) {
-            HWND t = FindWindowW(L"LhzHostTest", L"LHZ-THR-TEST");
-            if (t) ok("mode4: 新线程测试窗已创建"); else fail("mode4: 新线程测试窗未创建");
-        } else if (m == 5) {
-            HWND t = FindWindowW(L"LhzHostTest", L"LHZ-SAME-TEST");
-            if (t) ok("mode5: 同线程测试窗已创建"); else fail("mode5: 同线程测试窗未创建");
-        }
-    }
-    /* 回到 mode0 */
-    fm(0); pump(250);
-    if ((GetWindowLongW(h, GWL_EXSTYLE) & (WS_EX_LAYERED|WS_EX_TOPMOST)) == (WS_EX_LAYERED|WS_EX_TOPMOST) &&
-        GetWindow(h, GW_OWNER) != NULL) ok("mode0 复位: layered+topmost+owner");
-    else fail("mode0 复位失败");
     return g_fail;
 }
 
@@ -721,7 +679,6 @@ int main(int argc, char **argv)
     else if (!strcmp(g_scn, "aid")) r = scn_aid();
     else if (!strcmp(g_scn, "fkey")) r = scn_fkey();
     else if (!strcmp(g_scn, "shot")) r = scn_shot();
-    else if (!strcmp(g_scn, "modes")) r = scn_modes();
     else { printf("unknown scenario %s\n", g_scn); return 2; }
     printf("[%s] %s\n", r ? "FAIL" : "PASS", g_scn);
     return r;

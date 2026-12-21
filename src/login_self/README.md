@@ -1,4 +1,4 @@
-# login_self —— 自研 login.dll（v11：原版对话框模板复刻界面 + 开源登录协议）
+# login_self —— 自研 login.dll（v12：原版对话框模板复刻界面 + 开源登录协议）
 
 ## 背景
 
@@ -14,6 +14,21 @@
 - 自研 `login.dll` v3 全部开源实现这两件事。由 `Login.exe` 主线程劫持加载（`launch.rs`），
   DllMain 装登录钩子并在当前线程装 `WH_KEYBOARD` 钩子（Home 开/关窗口，F1–F4 可配置动作）。
 
+
+## v12：显示问题根因 = 自研客户端目录漏了原版 dgVoodoo2 DDraw 包装（已补回）
+
+- 事实：原闭源客户端目录（`龙潭天堂/`）里带着 **dgVoodoo2** 的 DirectDraw 包装三件套：
+  `ddraw.dll`(255,488 B, md5 c70a0ee6…) + `D3DImm.dll`(208,384 B, md5 71b3bf5a…) + `dgVoodoo.conf`。
+  自研客户端目录重新拼装时**没带这三件**，游戏改走 Windows 自带 `SysWOW64\ddraw.dll`（微软旧 GDI 模拟路径）。
+- 在 Win11 上走系统 ddraw 时，游戏画面会被写进同进程顶层窗口的表面（实测：DWM 缩略图里辅助窗客户区=同位置实时游戏画面；
+  跨进程窗口正常；v11 的 m0~m5 六种承载模式——owner 弹窗/子窗/无 owner/新线程/同线程绿测窗——全部被游戏画面占据）。
+  走 dgVoodoo2（D3D11/DXGI 换链）时与原闭源客户端一样正常合成，GDI 对话框可正常叠在游戏上。
+- v12 改动：
+  1. 部署时把 `ddraw.dll`、`D3DImm.dll`、`dgVoodoo.conf` 放回自研客户端目录（与 `龙潭天堂/` 逐字节一致）。
+  2. `login_self.c` 回退到原版显示方式：`show_helper_window` = 尺寸校正 + `ShowWindow(g_dlg, SW_SHOW)`，
+     去掉 v10 的 `WS_EX_LAYERED`/`HWND_TOPMOST` 权宜补丁（隐藏时也不再 NOTOPMOST）。
+  3. 去掉 v11 的 F9 模式循环/自绘 WM_PAINT 诊断与标题 ` [mN]` 后缀，标题恢复 `LinHelperZ-執行中`。
+- 验证：10 场景全过。部署 `login.dll` 70,656 B / md5 `cba9fa7ebd3cce4bf79e06cc0145ef5f`。
 
 ## v11：显示问题诊断构建（自绘 + 承载模式 F9 循环）
 
