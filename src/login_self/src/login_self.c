@@ -1,10 +1,10 @@
-//! 自研 login.dll (v7) —— 纯开源替代厂商 login.dll：登录协议钩子 + LinHelperZ 完整复刻
+//! 自研 login.dll (v8) —— 纯开源替代厂商 login.dll：登录协议钩子 + LinHelperZ 完整复刻
 //!
 //! 说明：
 //!   - 登录协议：TW13032701.bin 原生登录函数 FUN_005eb690 会把帐号/密码做 RSA 加密，
 //!     厂商 login.dll 在 0x5EB8F7 打钩子改为发送明文包；本 DLL 以同样方式（v3）复刻。
 //!   - 界面：原版 DLGTEMPLATEEX 对话框模板（src/dlgtmpl.h，IDD 1000 + 1001..1007）。
-//!   - 功能（v7，按厂商 login.dll 反编译 1:1 复刻，全部在游戏主线程的窗口定时器里驱动）：
+//!   - 功能（v8，按厂商 login.dll 反编译 1:1 复刻，全部在游戏主线程的窗口定时器里驱动）：
 //!       * 主定时器 10（100ms）：进游戏读 <角色名>.ini + 应用补丁；离场保存/隐藏/卸载配置
 //!       * 喝水页 timer 1（100ms）：6 档「HP小於」+ 洗魔 HP/MP 条件；顯示身上道具
 //!       * 輔助页 timer 2（1810ms）：自動續狀態（左字典 2006 / 右配置 2007，0x8BF388 / 0x8BF568）
@@ -14,7 +14,8 @@
 //!       * 其他页：Option1/5/6/7 = 全白天/怪物等級色彩/降低CPU/海底抽水（原版仅这 4 项读档生效；2/3/4 原版处理函数为空）
 //!       * 定時页 timer 7（1000ms）：每秒每行计数 >= 間隔 才执行；重計 清零该行计数
 //!   - 所有列表/下拉用 INSERTSTRING 保持 LinHelperZ.txt 原顺序（这些控件带 LBS_SORT/CBS_SORT）。
-//! 版本：v7（2026-12-21：窗口显示/列表顺序/复选框开关/定时与重計/磨刀石/主线程定时器等对齐原版）
+//! 版本：v8（2026-12-21：动作引擎对齐原版 — 仅遊戲中執行、技能行动冷却闸与 (HPx/MPy) 条件、
+//!       磨刀石按原版从背包头正向查找并补指针越界防护）
 //!
 
 #define _CRT_SECURE_NO_WARNINGS
@@ -131,6 +132,7 @@ static CRITICAL_SECTION g_cs;
 
 static void dbg_logf(const wchar_t *fmt, ...);
 static int run_action(const wchar_t *raw);
+static int skill_cond_ok(const wchar_t *raw);
 
 /* ================= 小工具 ================= */
 static int rd_u32(unsigned int addr, unsigned int *out)
@@ -354,6 +356,7 @@ static unsigned find_skill(const wchar_t *name)
         if (!obj_name_ansi(e, an, sizeof(an))) continue;
         a2w(an, raw, 256);
         if (!name_match(raw, name)) continue;
+        if (!skill_cond_ok(raw)) continue;
         if (!rd_u32(e + ITEM_OBJID, &oid) || !oid) continue;
         return oid;
     }
@@ -410,12 +413,41 @@ __asm__(
 "  ret\n"
 );
 
+/* 原版 FUN_1000dfa0：容器 B 技能/物品名可带条件后缀 "(HPx/MPy)"，当前 HP/MP 不足则不命中 */
+static int skill_cond_ok(const wchar_t *raw)
+{
+    const wchar_t *lp = wcschr(raw, L'(');
+    const wchar_t *rp;
+    unsigned hp = 0, mp = 0, req;
+    if (!lp) return 1;
+    rp = wcschr(lp, L')');
+    if (!rp) return 1;
+    read_obf(ADDR_HP_OBF, &hp);
+    read_obf(ADDR_MP_OBF, &mp);
+    {
+        const wchar_t *h = wcsstr(lp, L"HP");
+        const wchar_t *m = wcsstr(lp, L"MP");
+        if (h && h < rp) { req = (unsigned)_wtoi(h + 2); if (hp < req) return 0; }
+        if (m && m < rp) { req = (unsigned)_wtoi(m + 2); if (mp < req) return 0; }
+    }
+    return 1;
+}
+
+/* 原版 FUN_1000c220 冷却闸：当前时间必须 >= *(u32*)0x9DFAD4（游戏行动延迟） */
+static int action_gate_ok(void)
+{
+    unsigned gate = 0;
+    if (rd_u32(0x009DFAD4u, &gate) && gate != 0 && GetTickCount() < gate) return 0;
+    return 1;
+}
+
 static int cast_skill(const wchar_t *name, int flag)
 {
     unsigned oid, cont;
     if (!name || !name[0]) return 0;
     oid = find_skill(name);
     if (!oid) return 0;
+    if (!action_gate_ok()) return 0;
     cont = skill_container();
     if (!cont) return 0;
     call_skill_raw((void *)(ULONG_PTR)cont, oid, flag);
@@ -1236,6 +1268,7 @@ static int run_action(const wchar_t *raw)
     HWND gw;
 
     if (!raw) return 0;
+    if (read_game_state() != 3) return 0;   /* 原版 FUN_1000c240 首行：非遊戲中直接返回 */
     lstrcpynW(s, raw, 512);
     trim_w(s);
     if (!s[0]) return 0;
@@ -1493,7 +1526,8 @@ static void status_tick(void)
         }
     }
 
-    /* 磨刀石修武器 */
+    /* 磨刀石修武器（原版 FUN_1000d3f0：从背包头向后找 state==1、cat==1、已装备(equip&1) 的武器，
+     * 名字含 "損壞度 x.x" 且数值>0 即对石头发 0x2C+石头+武器） */
     if (g_cfg.grind) {
         unsigned stone, cont, cnt = 0, arr = 0, i;
         stone = find_inv_item(L"磨刀石");
@@ -1502,7 +1536,7 @@ static void status_tick(void)
             cont = inv_container();
             if (cont && rd_u32(cont + CONT_COUNT, &cnt) && cnt <= 4096u &&
                 rd_u32(cont + CONT_ITEMS, &arr) && arr >= 0x10000u) {
-                for (i = cnt; i > 0; --i) {
+                for (i = 0; i < cnt; ++i) {
                     unsigned item = 0;
                     unsigned char cat = 0, eq = 0;
                     int state = 0;
@@ -1510,12 +1544,20 @@ static void status_tick(void)
                     char an[256];
                     wchar_t raw[256], *p;
                     int dur;
-                    if (!rd_u32(arr + (i - 1) * 4, &item) || item < 0x10000u || item == stone) continue;
+                    if (!rd_u32(arr + i * 4, &item) || item < 0x10000u || item == stone) continue;
                     if (!rd_u8(item + ITEM_CAT, &cat) || cat != 1) continue;
                     if (!rd_i32(item + ITEM_STATE, &state) || state != 1) continue;
                     if (!rd_u8(item + ITEM_EQUIP, &eq) || !(eq & 1)) continue;
-                    if (!rd_u32(item + 0x78, &np) || np < 0x10000u || !*(const char *)(ULONG_PTR)np) continue;
-                    if (!obj_name_ansi(item, an, sizeof(an))) continue;
+                    if (!rd_u32(item + 0x78, &np) || np < 0x10000u ||
+                        IsBadReadPtr((const void *)(ULONG_PTR)np, 1) ||
+                        !*(const char *)(ULONG_PTR)np) continue;
+                    raw[0] = 0;
+                    if (!obj_name_ansi(item, an, sizeof(an)) || !an[0]) {
+                        const char *s = (const char *)(ULONG_PTR)np;
+                        int k;
+                        for (k = 0; k < 255 && s[k]; ++k) an[k] = s[k];
+                        an[k] = 0;
+                    }
                     a2w(an, raw, 256);
                     p = wcsstr(raw, L"損壞度 ");
                     if (!p) p = wcsstr(raw, L"损坏度 ");
