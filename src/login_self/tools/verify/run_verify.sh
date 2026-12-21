@@ -14,7 +14,7 @@ gcc -shared -O1 -s -DLHZ_TEST_VERIFY -o "$OUT/login.dll" "$SELF/src/login_self.c
 gcc -O1 -o "$OUT/harness3.exe" "$HERE/harness3.c" -luser32 -lgdi32
 cd "$OUT"
 fail=0
-for s in basic hp hpmp status del_talk_timer viewexp info other aid fkey; do
+for s in basic hp hpmp status del_talk_timer viewexp info other aid fkey modes; do
   rm -f lhztest.ini LinHelperZ_dbg.log
   if LHZ_SHIFT=0x1FC00000 ./harness3.exe "$s" > "out_$s.txt" 2>&1; then
     echo "PASS $s"

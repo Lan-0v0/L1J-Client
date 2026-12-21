@@ -1,4 +1,4 @@
-//! 自研 login.dll (v10) —— 纯开源替代厂商 login.dll：登录协议钩子 + LinHelperZ 完整复刻
+//! 自研 login.dll (v11) —— 纯开源替代厂商 login.dll：登录协议钩子 + LinHelperZ 完整复刻
 //!
 //! 说明：
 //!   - 登录协议：TW13032701.bin 原生登录函数 FUN_005eb690 会把帐号/密码做 RSA 加密，
@@ -14,8 +14,8 @@
 //!       * 其他页：Option1/5/6/7 = 全白天/怪物等級色彩/降低CPU/海底抽水（原版仅这 4 项读档生效；2/3/4 原版处理函数为空）
 //!       * 定時页 timer 7（1000ms）：每秒每行计数 >= 間隔 才执行；重計 清零该行计数
 //!   - 所有列表/下拉用 INSERTSTRING 保持 LinHelperZ.txt 原顺序（这些控件带 LBS_SORT/CBS_SORT）。
-//! 版本：v10（2026-12-21：主窗显示防护 — 显示时校正尺寸/置顶 Z 序/强制整窗重绘；WM_SIZE 重排页面；
-//!       记录窗口尺寸与 WM_SIZE 便于诊断）+ v9（顯示經驗值/聊天环输出/刪物同 tick 顺序）
+//! 版本：v11（2026-12-21：显示诊断 — 自绘 WM_PAINT/WM_ERASEBKGND 并记录；F9 循环承载模式
+//!       0=现状 1=游戏窗子窗 2=owner普通 3=无owner普通 4=新线程测试窗 5=同线程测试窗；标题带模式号）
 //!
 
 #define _CRT_SECURE_NO_WARNINGS
@@ -137,6 +137,12 @@ static HWND      g_tab;
 static HWND      g_page[7];
 static int       g_cur_page = -1;
 static int       g_dlg_w0, g_dlg_h0;   /* 首次创建时的外框尺寸（显示时校正被压扁/改动） */
+static int       g_host_mode;          /* v11 诊断：主窗承载模式（F9 循环，0=现状 1=游戏窗子窗 2=owner普通 3=无owner普通 4=新线程测试窗 5=同线程测试窗） */
+static int       g_paint_main, g_erase_main;
+static int       g_page_paint[7], g_page_erase[7];
+static HWND      g_test_same, g_test_thr;
+static DWORD     g_test_thr_id;
+static HANDLE    g_test_evt;
 
 /* 字典（LinHelperZ.txt） */
 static wchar_t g_dict_gohome[MAX_DICT][128];  static int g_dict_gohome_n;  /* [AllHP] GoHome%d  → 喝水行0下拉 2003 */
@@ -2069,6 +2075,20 @@ static INT_PTR CALLBACK page_dlgproc(HWND h, UINT msg, WPARAM wp, LPARAM lp)
     }
     case WM_CLOSE:
         return TRUE;
+    case WM_ERASEBKGND: {
+        HDC hdc = (HDC)wp; RECT rc;
+        GetClientRect(h, &rc);
+        FillRect(hdc, &rc, GetSysColorBrush(COLOR_BTNFACE));
+        if (page >= 0 && page < 7 && g_page_erase[page] < 2) { g_page_erase[page]++; dbg_logf(L"page%d WM_ERASEBKGND #%d", page, g_page_erase[page]); }
+        return 1;
+    }
+    case WM_PAINT: {
+        PAINTSTRUCT ps; HDC hdc = BeginPaint(h, &ps);
+        FillRect(hdc, &ps.rcPaint, GetSysColorBrush(COLOR_BTNFACE));
+        EndPaint(h, &ps);
+        if (page >= 0 && page < 7 && g_page_paint[page] < 2) { g_page_paint[page]++; dbg_logf(L"page%d WM_PAINT #%d", page, g_page_paint[page]); }
+        return 1;
+    }
     }
     return FALSE;
 }
@@ -2191,6 +2211,20 @@ static INT_PTR CALLBACK main_dlgproc(HWND h, UINT msg, WPARAM wp, LPARAM lp)
         }
         return TRUE;
     }
+    case WM_ERASEBKGND: {
+        HDC hdc = (HDC)wp; RECT rc;
+        GetClientRect(h, &rc);
+        FillRect(hdc, &rc, GetSysColorBrush(COLOR_BTNFACE));
+        if (g_erase_main < 3) { g_erase_main++; dbg_logf(L"main WM_ERASEBKGND #%d", g_erase_main); }
+        return 1;
+    }
+    case WM_PAINT: {
+        PAINTSTRUCT ps; HDC hdc = BeginPaint(h, &ps);
+        FillRect(hdc, &ps.rcPaint, GetSysColorBrush(COLOR_BTNFACE));
+        EndPaint(h, &ps);
+        if (g_paint_main < 3) { g_paint_main++; dbg_logf(L"main WM_PAINT #%d", g_paint_main); }
+        return 1;
+    }
     case WM_TIMER:
         if (wp == 10) main_tick();
         return TRUE;
@@ -2268,9 +2302,12 @@ static void create_helper_window(void)
              g_page[0], g_page[1], g_page[2], g_page[3], g_page[4], g_page[5], g_page[6]);
 }
 
+static void host_set_mode(int m);
+static void host_update_title(void);
 /* 显示主窗：尺寸被系统改小时校正回模板尺寸 → 拉到 Z 序顶 → 强制整窗(含子控件)重绘，防草稿区残留/被遮 */
 static void show_helper_window(void)
 {
+    if (g_host_mode != 0) { host_set_mode(g_host_mode); return; }
     RECT wr, cr;
     int w, h;
     if (g_dlg_w0 > 0) {
@@ -2325,6 +2362,118 @@ static void toggle_window(void)
     }
 }
 
+/* ================= v11 诊断：主窗承载模式（F9 循环） ================= */
+static LRESULT CALLBACK host_test_wndproc(HWND h, UINT m, WPARAM w, LPARAM l)
+{
+    return DefWindowProcW(h, m, w, l);
+}
+
+static DWORD WINAPI host_test_thread(LPVOID arg)
+{
+    MSG msg;
+    (void)arg;
+    g_test_thr = CreateWindowExW(0, L"LhzHostTest", L"LHZ-THR-TEST", WS_POPUP | WS_CAPTION | WS_SYSMENU,
+                                 720, 150, 240, 180, NULL, NULL, g_hinst, NULL);
+    if (g_test_evt) SetEvent(g_test_evt);
+    while (GetMessageW(&msg, NULL, 0, 0) > 0) {
+        TranslateMessage(&msg);
+        DispatchMessageW(&msg);
+    }
+    return 0;
+}
+
+/* 绿色测试窗：同线程 / 新线程各一个（用于判断"同进程窗口被游戏画面覆盖"是否与线程有关） */
+static void host_ensure_test_windows(void)
+{
+    static int reg;
+    HWND game = game_window();
+    if (!reg) {
+        WNDCLASSW wc;
+        ZeroMemory(&wc, sizeof(wc));
+        wc.lpfnWndProc = host_test_wndproc;
+        wc.hInstance = g_hinst;
+        wc.hbrBackground = CreateSolidBrush(RGB(0, 200, 0));
+        wc.lpszClassName = L"LhzHostTest";
+        RegisterClassW(&wc);
+        reg = 1;
+    }
+    if (!g_test_same)
+        g_test_same = CreateWindowExW(0, L"LhzHostTest", L"LHZ-SAME-TEST", WS_POPUP | WS_CAPTION | WS_SYSMENU,
+                                      720, 150, 240, 180, game, NULL, g_hinst, NULL);
+    if (!g_test_thr) {
+        HANDLE th;
+        g_test_evt = CreateEventW(NULL, TRUE, FALSE, NULL);
+        th = CreateThread(NULL, 0, host_test_thread, NULL, 0, &g_test_thr_id);
+        if (th) CloseHandle(th);
+        if (g_test_evt) WaitForSingleObject(g_test_evt, 800);
+    }
+}
+
+static void host_update_title(void)
+{
+    wchar_t t[64];
+    wsprintfW(t, L"LinHelperZ-執行中 [m%d]", g_host_mode);
+    if (g_dlg && IsWindow(g_dlg)) SetWindowTextW(g_dlg, t);
+}
+
+/* 0=owner+TOPMOST+LAYERED（现状） 1=游戏窗子窗 2=owner普通 3=无owner普通 4=新线程绿色测试窗 5=同线程绿色测试窗 */
+static void host_set_mode(int m)
+{
+    const LONG_PTR ex0 = 0x00010101;
+    LONG_PTR st, ex;
+    HWND game = game_window();
+    if (!g_dlg || !IsWindow(g_dlg)) { dbg_logf(L"host_set_mode(%d): no dlg", m); return; }
+    g_host_mode = m;
+    if (g_test_same && IsWindow(g_test_same)) ShowWindow(g_test_same, SW_HIDE);
+    if (g_test_thr && IsWindow(g_test_thr)) ShowWindow(g_test_thr, SW_HIDE);
+    /* 先复位到普通顶级弹窗 + owner=游戏窗 */
+    st = GetWindowLongPtrW(g_dlg, GWL_STYLE);
+    if (st & WS_CHILD) SetParent(g_dlg, NULL);
+    SetWindowLongPtrW(g_dlg, GWL_HWNDPARENT, 0);
+    SetWindowLongPtrW(g_dlg, GWL_STYLE, (st & ~WS_CHILD) | WS_POPUP | WS_CAPTION | WS_SYSMENU);
+    SetWindowLongPtrW(g_dlg, GWL_EXSTYLE, ex0);
+    SetWindowLongPtrW(g_dlg, GWL_HWNDPARENT, (LONG_PTR)game);
+    switch (m) {
+    case 0:
+        SetWindowLongPtrW(g_dlg, GWL_EXSTYLE, ex0 | WS_EX_LAYERED);
+        SetLayeredWindowAttributes(g_dlg, 0, 255, LWA_ALPHA);
+        ShowWindow(g_dlg, SW_SHOW);
+        SetWindowPos(g_dlg, HWND_TOPMOST, 283, 277, 305, 326, SWP_SHOWWINDOW | SWP_NOACTIVATE);
+        break;
+    case 1:
+        SetWindowLongPtrW(g_dlg, GWL_HWNDPARENT, 0);
+        SetWindowLongPtrW(g_dlg, GWL_STYLE, (GetWindowLongPtrW(g_dlg, GWL_STYLE) & ~WS_POPUP) | WS_CHILD);
+        SetParent(g_dlg, game);
+        SetWindowPos(g_dlg, HWND_TOP, 60, 60, 305, 326, SWP_SHOWWINDOW | SWP_FRAMECHANGED);
+        break;
+    case 2:
+        ShowWindow(g_dlg, SW_SHOW);
+        SetWindowPos(g_dlg, HWND_NOTOPMOST, 283, 277, 305, 326, SWP_SHOWWINDOW | SWP_NOACTIVATE);
+        break;
+    case 3:
+        SetWindowLongPtrW(g_dlg, GWL_HWNDPARENT, 0);
+        ShowWindow(g_dlg, SW_SHOW);
+        SetWindowPos(g_dlg, NULL, 283, 277, 305, 326, SWP_NOZORDER | SWP_SHOWWINDOW);
+        break;
+    case 4:
+        host_ensure_test_windows();
+        if (g_test_thr) ShowWindow(g_test_thr, SW_SHOW);
+        break;
+    case 5:
+        host_ensure_test_windows();
+        if (g_test_same) ShowWindow(g_test_same, SW_SHOW);
+        break;
+    }
+    host_update_title();
+    InvalidateRect(g_dlg, NULL, TRUE);
+    UpdateWindow(g_dlg);
+    RedrawWindow(g_dlg, NULL, NULL, RDW_ERASE | RDW_INVALIDATE | RDW_ALLCHILDREN | RDW_UPDATENOW | RDW_FRAME);
+    st = GetWindowLongPtrW(g_dlg, GWL_STYLE);
+    ex = GetWindowLongPtrW(g_dlg, GWL_EXSTYLE);
+    dbg_logf(L"host mode -> %d style=%08lx ex=%08lx parent=%p owner=%p vis=%d", m,
+             (unsigned long)st, (unsigned long)ex, GetParent(g_dlg), GetWindow(g_dlg, GW_OWNER), IsWindowVisible(g_dlg));
+}
+
 /* ================= 键盘钩子 ================= */
 static int hotkey_dispatch(int i)
 {
@@ -2340,6 +2489,7 @@ static int hotkey_dispatch(int i)
 /* 验证构建专用导出：宿主同线程直接触发（沙箱里游戏以高完整性运行会锁定前台，注入输入不可靠） */
 __declspec(dllexport) void lhz_test_toggle(void) { toggle_window(); }
 __declspec(dllexport) int lhz_test_hotkey(int i) { return (i >= 0 && i < 4) ? hotkey_dispatch(i) : 0; }
+__declspec(dllexport) void lhz_test_mode(int m) { host_set_mode(m); }
 #endif
 
 static LRESULT CALLBACK kb_proc(int code, WPARAM wp, LPARAM lp)
@@ -2351,6 +2501,8 @@ static LRESULT CALLBACK kb_proc(int code, WPARAM wp, LPARAM lp)
                 toggle_window();
             } else if (vk >= VK_F1 && vk <= VK_F4) {
                 if (hotkey_dispatch(vk - VK_F1)) return 1; /* 原版命中時吞掉 */
+            } else if (vk == VK_F9) {
+                if (g_dlg && IsWindow(g_dlg)) host_set_mode((g_host_mode + 1) % 6);
             }
         }
     }

@@ -1,4 +1,4 @@
-# login_self —— 自研 login.dll（v10：原版对话框模板复刻界面 + 开源登录协议）
+# login_self —— 自研 login.dll（v11：原版对话框模板复刻界面 + 开源登录协议）
 
 ## 背景
 
@@ -14,6 +14,23 @@
 - 自研 `login.dll` v3 全部开源实现这两件事。由 `Login.exe` 主线程劫持加载（`launch.rs`），
   DllMain 装登录钩子并在当前线程装 `WH_KEYBOARD` 钩子（Home 开/关窗口，F1–F4 可配置动作）。
 
+
+## v11：显示问题诊断构建（自绘 + 承载模式 F9 循环）
+
+- 现象（实测）：主窗表面(DWM 缩略图可见)客户区是**同位置实时游戏画面**；窗口 305×326、z 序、visible、样式均正确；跨进程窗口盖在游戏上正常（分层/置顶都正常）。说明游戏画面被写进了同进程顶层窗的表面。
+- v11 改动：
+  1. 主窗 / 7 页子对话框自行处理 `WM_ERASEBKGND`、`WM_PAINT`（填 COLOR_BTNFACE），并在日志里记录首次收到次数（`main WM_PAINT #n` / `pageN WM_PAINT #n`）——判断绘制消息是否到达。
+  2. 标题栏显示 `LinHelperZ-執行中 [mN]`，`F9` 循环切换承载模式（不改配置、不重启）：
+     - m0 现状：owner=游戏窗 + TOPMOST + LAYERED（ShowWindow 时施加）
+     - m1 游戏窗的**子窗口**（WS_CHILD + SetParent，放在游戏客户区 (60,60)）
+     - m2 owner=游戏窗，普通弹窗（非 layered / 非 topmost）
+     - m3 无 owner 普通弹窗
+     - m4 新线程绿色测试窗 `LHZ-THR-TEST`(720,150,240×180)
+     - m5 同线程绿色测试窗 `LHZ-SAME-TEST`
+  3. 每次切档：InvalidateRect + UpdateWindow + RedrawWindow(UPDATENOW|ALLCHILDREN) 并写日志
+     `host mode -> N style=... ex=... parent=... owner=... vis=...`。
+- 验证：宿主新增 `modes` 场景（6 档切换 + 复位），10 场景 + modes 全过。
+- 部署 `login.dll` 76,288 B / md5 `aaeec9bf009772a1745fcab965fa5acb`。
 
 ## v10：主窗显示修复（游戏翻转平面盖住客户区）
 
