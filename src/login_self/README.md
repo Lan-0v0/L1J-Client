@@ -1,4 +1,4 @@
-# login_self —— 自研 login.dll（v12：原版对话框模板复刻界面 + 开源登录协议）
+# login_self —— 自研 login.dll（v13：原版对话框模板复刻界面 + 开源登录协议）
 
 ## 背景
 
@@ -14,6 +14,17 @@
 - 自研 `login.dll` v3 全部开源实现这两件事。由 `Login.exe` 主线程劫持加载（`launch.rs`），
   DllMain 装登录钩子并在当前线程装 `WH_KEYBOARD` 钩子（Home 开/关窗口，F1–F4 可配置动作）。
 
+
+## v13：清理 v10/v11 显示调试残留（代码回到 v9 显示逻辑）
+
+- 根因（缺 dgVoodoo2 包装）修复后，把之前为排查显示问题加入但无用的补丁全部删除：
+  - 去掉 `g_dlg_w0/g_dlg_h0` 外框尺寸记录与 `show_helper_window` 的尺寸校正/重绘/置顶/layered/尺寸日志；
+  - 去掉 `layout_pages()`、`WM_SIZE` 处理及 `main init`、`visible rect now`、`toggle: shown outer/client` 日志；
+  - `toggle_window()` 显示路径恢复为 v9 原样：`ShowWindow(g_dlg, SW_SHOW)`（原版 CDialog/CWnd 行为）。
+- 与 v9 的源码差异现在只剩：版本头注释、`hotkey_dispatch()` 小重构（F1–F4 逻辑不变）、
+  `-DLHZ_TEST_VERIFY` 验证构建专用的 `lhz_test_toggle/lhz_test_hotkey` 导出（正式版不编译）。
+- 验证宿主 `tools/verify/` 的测试侧增强（PID 过滤 `find_helper`、`lhz_test_toggle/hotkey` 调用、`shot` 场景）保留，仅测试用。
+- 部署 `login.dll` 69,120 B / md5 `1623ea269996545ac819237dd9b00fba`。
 
 ## v12：显示问题根因 = 自研客户端目录漏了原版 dgVoodoo2 DDraw 包装（已补回）
 

@@ -1,4 +1,4 @@
-//! 自研 login.dll (v12) —— 纯开源替代厂商 login.dll：登录协议钩子 + LinHelperZ 完整复刻
+//! 自研 login.dll (v13) —— 纯开源替代厂商 login.dll：登录协议钩子 + LinHelperZ 完整复刻
 //!
 //! 说明：
 //!   - 登录协议：TW13032701.bin 原生登录函数 FUN_005eb690 会把帐号/密码做 RSA 加密，
@@ -14,9 +14,9 @@
 //!       * 其他页：Option1/5/6/7 = 全白天/怪物等級色彩/降低CPU/海底抽水（原版仅这 4 项读档生效；2/3/4 原版处理函数为空）
 //!       * 定時页 timer 7（1000ms）：每秒每行计数 >= 間隔 才执行；重計 清零该行计数
 //!   - 所有列表/下拉用 INSERTSTRING 保持 LinHelperZ.txt 原顺序（这些控件带 LBS_SORT/CBS_SORT）。
-//! 版本：v12（2026-12-21：显示问题根因定位——自研客户端目录漏原版的 dgVoodoo2 DDraw 包装
-//!       ddraw.dll+D3DImm.dll+dgVoodoo.conf；补回后主窗回归原版普通弹出窗 ShowWindow(5)，
-//!       去掉 v10 的 LAYERED/TOPMOST 权宜补丁）+ v10（尺寸校正/WM_SIZE 重排）+ v9 功能层
+//! 版本：v13（2026-12-21：清理 v10/v11 显示调试残留 — 去掉 g_dlg_w0 尺寸校正/还原、layout_pages、
+//!       WM_SIZE、main init/visible rect 日志，show 路径与 v9 完全一致：仅 ShowWindow(SW_SHOW)；
+//!       显示问题根因在客户端目录缺原版 dgVoodoo2 包装 ddraw.dll+D3DImm.dll+dgVoodoo.conf，已补回）
 //!
 
 #define _CRT_SECURE_NO_WARNINGS
@@ -137,7 +137,6 @@ static HWND      g_dlg;
 static HWND      g_tab;
 static HWND      g_page[7];
 static int       g_cur_page = -1;
-static int       g_dlg_w0, g_dlg_h0;   /* 首次创建时的外框尺寸（显示时校正被压扁/改动） */
 
 /* 字典（LinHelperZ.txt） */
 static wchar_t g_dict_gohome[MAX_DICT][128];  static int g_dict_gohome_n;  /* [AllHP] GoHome%d  → 喝水行0下拉 2003 */
@@ -2098,15 +2097,6 @@ static void main_tick(void)
     int st = read_game_state();
     if (test_bypass_state()) st = 3;
     g_state = st;
-    if (g_dlg && IsWindowVisible(g_dlg) && g_dlg_w0 > 0) {
-        static int lastw, lasth;
-        RECT r;
-        GetWindowRect(g_dlg, &r);
-        if ((r.right - r.left) != lastw || (r.bottom - r.top) != lasth) {
-            lastw = r.right - r.left; lasth = r.bottom - r.top;
-            dbg_logf(L"visible rect now %dx%d (init %dx%d)", lastw, lasth, g_dlg_w0, g_dlg_h0);
-        }
-    }
     if (st == 3) {
         if (!g_loaded) {
             detect_char_ini();
@@ -2135,22 +2125,11 @@ static void main_tick(void)
     }
 }
 
-/* 页面子对话框按客户区重排（原版 0x10001a00：10,30,rc.right-20,rc.bottom-40） */
-static void layout_pages(int cw, int ch)
-{
-    int i;
-    for (i = 0; i < 7; ++i)
-        if (g_page[i])
-            SetWindowPos(g_page[i], NULL, 10, 30, cw - 20, ch - 40,
-                         SWP_NOZORDER | SWP_NOACTIVATE |
-                         (i == g_cur_page ? SWP_SHOWWINDOW : SWP_HIDEWINDOW));
-}
-
 static INT_PTR CALLBACK main_dlgproc(HWND h, UINT msg, WPARAM wp, LPARAM lp)
 {
     switch (msg) {
     case WM_INITDIALOG: {
-        RECT rc, wr;
+        RECT rc;
         TCITEMW ti;
         int i;
         g_dlg = h;
@@ -2168,13 +2147,12 @@ static INT_PTR CALLBACK main_dlgproc(HWND h, UINT msg, WPARAM wp, LPARAM lp)
         g_page[4] = CreateDialogIndirectParamW(g_hinst, (LPCDLGTEMPLATEW)TMPL_PAGE_TALK, g_tab, page_dlgproc, 4);
         g_page[5] = CreateDialogIndirectParamW(g_hinst, (LPCDLGTEMPLATEW)TMPL_PAGE_OTHER, g_tab, page_dlgproc, 5);
         g_page[6] = CreateDialogIndirectParamW(g_hinst, (LPCDLGTEMPLATEW)TMPL_PAGE_TIMER, g_tab, page_dlgproc, 6);
-        g_cur_page = 0;
         GetClientRect(h, &rc);
-        layout_pages(rc.right, rc.bottom);
-        GetWindowRect(h, &wr);
-        g_dlg_w0 = wr.right - wr.left;
-        g_dlg_h0 = wr.bottom - wr.top;
-        dbg_logf(L"main init: client=%ldx%ld outer=%dx%d", rc.right, rc.bottom, g_dlg_w0, g_dlg_h0);
+        for (i = 0; i < 7; ++i)
+            if (g_page[i])
+                SetWindowPos(g_page[i], NULL, 10, 30, rc.right - 20, rc.bottom - 40,
+                             i == 0 ? SWP_SHOWWINDOW : SWP_HIDEWINDOW);
+        g_cur_page = 0;
         /* 輔助页左列表 2006 = LinHelperZ.txt [AllState]（只填一次，LB_INSERTSTRING 保持原序） */
         list_fill_stride(ctl(1, 2006), &g_dict_state[0][0], sizeof(g_dict_state[0]), g_dict_state_n);
         ui_refresh_from_cfg();
@@ -2194,12 +2172,6 @@ static INT_PTR CALLBACK main_dlgproc(HWND h, UINT msg, WPARAM wp, LPARAM lp)
     }
     case WM_TIMER:
         if (wp == 10) main_tick();
-        return TRUE;
-    case WM_SIZE:
-        if (wp != SIZE_MINIMIZED) {
-            layout_pages(LOWORD(lp), HIWORD(lp));
-            dbg_logf(L"WM_SIZE: %ux%u", LOWORD(lp), HIWORD(lp));
-        }
         return TRUE;
     case WM_APP + 1:
         ui_refresh_from_cfg();
@@ -2269,29 +2241,6 @@ static void create_helper_window(void)
              g_page[0], g_page[1], g_page[2], g_page[3], g_page[4], g_page[5], g_page[6]);
 }
 
-/* 显示主窗：尺寸被系统改小时校正回模板尺寸 → 拉到 Z 序顶 → 强制整窗(含子控件)重绘，防草稿区残留/被遮 */
-static void show_helper_window(void)
-{
-    RECT wr, cr;
-    int w, h;
-    if (g_dlg_w0 > 0) {
-        GetWindowRect(g_dlg, &wr);
-        w = wr.right - wr.left; h = wr.bottom - wr.top;
-        if (w != g_dlg_w0 || h != g_dlg_h0) {
-            dbg_logf(L"show: rect %dx%d != init %dx%d, restore", w, h, g_dlg_w0, g_dlg_h0);
-            SetWindowPos(g_dlg, NULL, wr.left, wr.top, g_dlg_w0, g_dlg_h0, SWP_NOZORDER | SWP_NOACTIVATE);
-        }
-    }
-    /* 与原版一致：CWnd::ShowWindow(5)，无 TOPMOST / 无 LAYERED / 无 SetWindowPos。
-     * （此前客户区被游戏画面占据的根因是自研客户端目录漏了原版的 dgVoodoo2 DDraw 包装
-     *   ddraw.dll + D3DImm.dll + dgVoodoo.conf；补回后走 D3D11/DXGI 合成，普通弹窗即可正常叠加） */
-    ShowWindow(g_dlg, SW_SHOW);
-    GetWindowRect(g_dlg, &wr);
-    GetClientRect(g_dlg, &cr);
-    dbg_logf(L"toggle: shown visible=%d outer=%ldx%ld client=%ldx%ld", IsWindowVisible(g_dlg),
-             wr.right - wr.left, wr.bottom - wr.top, cr.right, cr.bottom);
-}
-
 static void toggle_window(void)
 {
     int st = read_game_state();
@@ -2300,7 +2249,8 @@ static void toggle_window(void)
         if (!st_ok) return;
         create_helper_window();
         if (!g_dlg) return;
-        show_helper_window();
+        ShowWindow(g_dlg, SW_SHOW);      /* 原版：CWnd::ShowWindow(SW_SHOW)，无 SetWindowPos/SetForegroundWindow */
+        dbg_logf(L"toggle: shown visible=%d", IsWindowVisible(g_dlg));
         return;
     }
     if (IsWindowVisible(g_dlg)) {
@@ -2311,7 +2261,7 @@ static void toggle_window(void)
     } else {
         if (!st_ok) return;
         ui_refresh_from_cfg();
-        show_helper_window();
+        ShowWindow(g_dlg, SW_SHOW);
         dbg_logf(L"toggle: re-shown");
     }
 }
