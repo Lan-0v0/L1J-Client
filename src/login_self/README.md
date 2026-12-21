@@ -15,6 +15,36 @@
   DllMain 装登录钩子并在当前线程装 `WH_KEYBOARD` 钩子（Home 开/关窗口，F1–F4 可配置动作）。
 
 
+## v7：按厂商反编译逐项校准（窗口/顺序/开关/定时）
+
+- **窗口显示**：按厂商 `CDialog::Create(1000, 游戏窗口)` —— owner=游戏主窗口（`FindWindowEx("Lineage")`），
+  **不再设置 `WS_EX_TOPMOST`/`WS_EX_TOOLWINDOW`**，Home 切换只 `ShowWindow(SW_SHOW/SW_HIDE)`（不再 SetWindowPos/SetForegroundWindow）。
+  （v4 无 owner 导致黑屏闪烁；v5/v6 加了 TOPMOST 导致盖住游戏时画面被放大叠加；v7 与闭源原版一致。）
+- **字典顺序**：原版模板列表框带 `LBS_SORT`，厂商填充用 `LB_INSERTSTRING(0x181)` 保持 LinHelperZ.txt 原序；
+  v7 所有列表改用 `LB_INSERTSTRING`（輔助左 2006 = `[AllState]` 原序；下拉框仍 `CB_ADDSTRING` 由 `CBS_SORT` 排序，同原版）。
+- **喝水**（timer 1, 100ms，原版 10003470）：row0 额外条件 `hp < 阈值 && hp < helper+0x324(上次触发 HP)`，
+  row1–5 仅 `hp < 阈值`；动作文本每次直接从下拉框读取；成功后 `+0x324 = hp` 并结束本 tick；
+  洗魔 `hp > hpmp_hp && mp < hpmp_mp` 无成功判定/不改 +0x324；「顯示身上道具」原版无处理函数 → 同样空操作。
+- **輔助**（timer 2, 1810ms，原版 10004a70）：启用读控件；右列表 2007 配置项 `"N_动作"` 读 `0x8BF388`(NoIcon=0) 或
+  `0x8BF568`(NoIcon=1) 第 N 字节为 0 才执行，首个成功即停；左 2006 只填一次 `[AllState]`。
+  原版读档恒把 NoIcon 置 0（v7 同样）。
+- **狀態**（timer 3, 1830ms，原版 10006310）：
+  - 變身：combo 2003 选中项 → gfx 与玩家 `+0x18`(ushort) 比较，`0x8BF388[0x27]==0 || 不一致` 时，
+    背包 `cat=0x10 id=0x1D8`(變形卷軸) → `"<卷轴名>/G=<AllPolymorphs 第二段>"`；
+  - 解毒：`player+0x20 == 0x20` 时执行 combo 2004 文本；
+  - 磨刀石修武器：勾选时找「磨刀石」或 `cat=0x0E id=0x1DE`，遍历已装备武器(state=1,cat=1,+0x74&1,名含「損壞度 N.」N>0) → `0x2C+磨刀石+武器`；
+  - F1–F4：勾选 + 文本 + 游戏前台时执行并吞键。
+- **刪物**（timer 4, 2100ms，原版 10006ce0）：先溶解（`"1,"` → 溶解劑或 cat0x0E/0xA30，每 tick 1 件）后删除（`"0,"` → 0xD1，每 tick ≤10 件）；
+  下拉候选来自背包显示名，过滤含 `+`、`金幣`、`(使用中)`、`(揮舞)`。
+- **喊話**（timer 5，默认 2000ms；間隔 0→1、≥101→100 立即重設；不读不写 INI）：每次先 `++idx`，未越界发 item[idx]，越界发 item[0] 并归零；
+  走聊天包 `0xBE/0x3E`（`! @ & $ % /` 前缀），不注入键盘。
+- **其他**：仅 Option1(2001 全白天 4E4320)、Option5(2016 怪物等級色彩 4E5D94)、Option6(2019 降低CPU 4D6C49)、
+  Option7(2022 海底抽水 4E4CC4) 读档/点击生效；Option2/3/4 原版处理函数为空且不读档 → 同样不补丁。
+- **定時**（timer 7, 1000ms，原版 10009900）：`Enable` 且行勾选时计数 +1，`間隔 <= 计数` 才执行（动作先过 10009ee0 前置检查，
+  成功才清零）；「重計」= 该行计数清零 **并立即执行该行动作**（原版 10009c70…）；勾选行启用复选框也清零计数。
+- 所有自动行为改在**各页对话框 WM_TIMER** 中运行（游戏主线程消息循环驱动），移除后台 worker 线程与 WH_GETMESSAGE 队列。
+- 部署 `login.dll` 66,048 B / md5 `a56f260da4ef38d721bd371873362ec6`（旧 v6 `98f8b094` 备份 `_backup/login_v6_98f8b094.dll`）。
+
 ## v6：功能层完整移植（对照厂商 login.dll 反编译 1:1）
 
 > 对照来源：`src/login_dll/logindll/f_000000.c`（厂商 helper 引擎 0x1000b000–0x1000ffa0）。
