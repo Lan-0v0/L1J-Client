@@ -4,14 +4,14 @@
 游戏本体全量反编译（17,057 函数）、脱壳重建工具链、资源容器工具、自研启动器（Rust）完整源码，
 全部以源码 / 可复现脚本给出。
 
-> 版本：2026-12-20（启动器修复 LinHelperZ/Home）
+> 版本：2026-12-21（login.dll v13；修复 LinHelperZ 显示 / dgVoodoo 三件套）
 
 | 项 | 现状 |
 |---|---|
 | 游戏本体 | `TW13032701.bin` 已**无壳重建**：9,159,168 B、md5 `4883a70e87a95dce72f29deddc8e58f0`、5 节 `.text/.data/.pack/.shell/.imp`、OEP `0x6CDA75`、PE 头 5.0；`tools/unpack/build.py` 可逐字节复现（md5 自检） |
 | 与原版一致性 | 与原版基线截图逐像素比对：公告框外 **0 像素差**，框内 76,968 px 差异仅来自公告滚动相位；带 1200×900 窗口模式 `lineage.cfg` 时窗口 1206×929（客户区 1200×900，PE 头 5.0 修复后的边框度量），无 `lineage.cfg` 时与原版一样以 1920×1080 全屏打开；标题栏 Lineage 红标、公告字色/行距一致 |
 | 启动链 | 自研 `Login.exe`（Rust）直启 `TW13032701.bin <十进制IP>`，等登录前阶段后**劫持主线程** `LoadLibraryW(login.dll)`（主线程 DllMain 才装得上 LinHelperZ 的 Home 钩子）；**厂商登录器外壳 `login_old.exe` / `quiet.dll` / `servers.ini` 已退役** |
-| login.dll | 已替换为自研 `src/login_self/` **v7**（66,048 B / md5 `a56f260da4ef38d721bd371873362ec6`）：0x5EB8F7 明文登录钩子；LinHelperZ 界面=原版 DLGTEMPLATEEX 模板；**功能层按厂商反编译逐项校准**：主窗 owner=游戏窗（无 TOPMOST/TOOLWINDOW，同厂商 CDialog::Create）、各页独立窗口定时器（1/2/3/4/5/7/10）、列表 LB_INSERTSTRING 保持字典原序、喝水 row0 特殊判定/row1-5 阈值、輔助自動續狀態读右列表 2007、變身(0x8BF388[0x27]+gfx 对比+變形卷軸/G=第二段)、解毒(+0x20==0x20)、磨刀石、刪物(先溶解後刪除)、喊話(聊天包，間隔默认2不落盘)、其他页仅 Option1/5/6/7 生效、定時(每秒计数/重計=清零并立即执行/前置检查) |
+| login.dll | 已替换为自研 `src/login_self/` **v13**（69,120 B / md5 `1623ea269996545ac819237dd9b00fba`，清理 v10/v11 调试残留，显示路径与 v9 一致）：0x5EB8F7 明文登录钩子；LinHelperZ 界面=原版 DLGTEMPLATEEX 模板；**功能层按厂商反编译逐项校准**：主窗 owner=游戏窗（无 TOPMOST/TOOLWINDOW，同厂商 CDialog::Create）、各页独立窗口定时器（1/2/3/4/5/7/10）、列表 LB_INSERTSTRING 保持字典原序、喝水 row0 特殊判定/row1-5 阈值、輔助自動續狀態读右列表 2007、變身(0x8BF388[0x27]+gfx 对比+變形卷軸/G=第二段)、解毒(+0x20==0x20)、磨刀石、刪物(先溶解後刪除)、喊話(聊天包，間隔默认2不落盘)、其他页仅 Option1/5/6/7 生效、定時(每秒计数/重計=清零并立即执行/前置检查) |
 | 其他闭源件 | 已全部移出部署目录：`Mss32.dll`→自研 `src/mss32_self`（静音兼容，23 个 `AIL_*` 导出）；`libpng13.dll`/`zlib1.dll`→`src/third_party` 开源源码自编译；`ddraw/D3DImm/dgVoodoo`、`IJL15`、`mssmp3.asi`、`npkcrypt/Oreans/RegLin`、`msvcp100/110` 等已移除；仅保留 `Microsoft.VC90.CRT`（游戏静态导入的 MS 运行库） |
 | 客户端安装目录 | `E:/天堂备份文件/自研客户端`（当前部署 `TW13032701.bin` = md5 `4883a70e…`，`Login.exe` = 2,824,704 B / md5 `42fdc6f5da4639fd68d35e7e5213f6d5`，对应 `src/launcher`（双开上限 2 + 中文提示）） |
 | 部署配置 | `launcher.json`（仓库根目录留有一份与部署一致的副本；`public_key` 与 `src/launcher/keys/ed25519-signing.pub` 一致） |
@@ -25,7 +25,7 @@ launcher.json    部署用配置（update_base / public_key / servers / game_exe
 docs/            架构总览、脱壳与重建、资源格式、启动与登录链、逆向方法论、保护件
 src/
   game/          游戏本体全量反编译 C（17,057 函数，Ghidra 导出，按 64KB 地址段分文件 + functions.tsv 索引）
-  login_self/    自研 login.dll v6（纯 Win32：0x5EB8F7 明文登录钩子 + 原版对话框模板 LinHelperZ + 完整功能层（动作引擎/喝水/自動續狀態/狀態/刪物/喊話/其他 7 补丁/定時/热键））
+  login_self/    自研 login.dll v13（纯 Win32：0x5EB8F7 明文登录钩子 + 原版对话框模板 LinHelperZ + 完整功能层（动作引擎/喝水/自動續狀態/狀態/刪物/喊話/其他 7 补丁/定時/热键））
   mss32_self/    自研 Mss32.dll 兼容库（Miles 静音实现，23 个 AIL_* 导出）
   third_party/   开源源码副本：zlib 1.2.13 / libpng 1.2.13（自编译 zlib1.dll / libpng13.dll）
   login_old/     厂商登录器 login_old.exe 反编译（已退役，仅作历史/参考）
@@ -133,9 +133,8 @@ Login.exe（自研，Rust，需 UAC）
 
 - `launcher.json` 关键字段：`game_exe: "TW13032701.bin"`、`servers`（新区/合区 ip:port 与 ServerData）、`update_base`、`public_key`。
 - **已退役的厂商链**：`login_old.exe` / `login_old.dll` / `login_old.ini` / `login_old.cfg` / `quiet.dll` / `servers.ini`
-  已全部移出客户端目录（备份：`D:/tmp/emu/backup_client_20261219/`）。
-- **仍为厂商件的只有 `login.dll`**（md5 `7cf9a46bdb5c7bdf78b50b163403a03c`）：登录 UI + 127.0.0.1 随机端口中继；
-  阶段 2 按 `src/login_dll/` 的反编译结果做自研同名 DLL 替换。
+  已全部移出客户端目录（备份：`D:/Game/天堂/_backup/tmp_emu_20261219/backup_client_20261219/`）。
+- **login.dll 已替换为自研 `src/login_self/` v13**（69,120 B / md5 `1623ea269996545ac819237dd9b00fba`）：0x5EB8F7 明文登录钩子 + LinHelperZ；厂商原版备份在 `_backup/closed_src_20261220/orig_login.dll`。
 - 窗口尺寸/模式由客户端目录 `lineage.cfg`（游戏自己的视频设置存档）决定：干净目录无此文件 → 1920×1080 全屏；
   带 1200×900 窗口 cfg → 1206×929（客户区 1200×900）。正常退出游戏会自动写回 `lineage.cfg`。
 - 回归验证脚本：`tools/verify/window_check.py`（图标/窗口尺寸/存活/截图）、`tools/verify/shot_compare.py`（截图逐像素差分）。
@@ -163,7 +162,7 @@ JAVA_HOME=<jdk11> <ghidra>/support/analyzeHeadless.bat <projDir> <proj> \
 >
 > - `TW13032701.bin`：`tools/unpack/build.py` 读**已入库的** `tools/unpack/oepdump/oep_clean.bin`（9,113,600 B）重建，md5 自检 `4883a70e…`；
 > - `Login.exe`：`src/launcher`（Rust，`tools/win7/build-win7.sh`，脚本自动拷到 ASCII 临时目录；设 `L1J_LAUNCHER_WORK=<温热的 launcher 构建目录>` 可复用 target 缓存）；
-> - `login.dll`：`src/login_self`（mingw32 gcc，见 `src/login_self/README.md`；v2 LinHelperZ，登录走游戏原生）；
+> - `login.dll`：`src/login_self`（mingw32 gcc，见 `src/login_self/README.md`；v13 LinHelperZ，登录走游戏原生）；
 > - `Mss32.dll`：`src/mss32_self`（静音兼容）；`libpng13.dll`/`zlib1.dll`：`src/third_party` 开源源码自编译。
 > - 复现可选跑 `fix_slots.py`：`data/calls_new.json` 已应用 35 个槽位修正，再跑会对不上旧断言，**不需要也不应重跑**。
 
