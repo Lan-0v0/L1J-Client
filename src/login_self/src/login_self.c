@@ -1,4 +1,4 @@
-//! 自研 login.dll (v8) —— 纯开源替代厂商 login.dll：登录协议钩子 + LinHelperZ 完整复刻
+//! 自研 login.dll (v9) —— 纯开源替代厂商 login.dll：登录协议钩子 + LinHelperZ 完整复刻
 //!
 //! 说明：
 //!   - 登录协议：TW13032701.bin 原生登录函数 FUN_005eb690 会把帐号/密码做 RSA 加密，
@@ -14,8 +14,8 @@
 //!       * 其他页：Option1/5/6/7 = 全白天/怪物等級色彩/降低CPU/海底抽水（原版仅这 4 项读档生效；2/3/4 原版处理函数为空）
 //!       * 定時页 timer 7（1000ms）：每秒每行计数 >= 間隔 才执行；重計 清零该行计数
 //!   - 所有列表/下拉用 INSERTSTRING 保持 LinHelperZ.txt 原顺序（这些控件带 LBS_SORT/CBS_SORT）。
-//! 版本：v8（2026-12-21：动作引擎对齐原版 — 仅遊戲中執行、技能行动冷却闸与 (HPx/MPy) 条件、
-//!       磨刀石按原版从背包头正向查找并补指针越界防护）
+//! 版本：v9（2026-12-21：补齐原版剩余行为 — 顯示經驗值写入聊天环（原版经验表/公式 1:1）、
+//!       载入后聊天下发 "LinHelperZ-執行中"、/Info 两行聊天输出、刪物同 tick 先溶解后删除）
 //!
 
 #define _CRT_SECURE_NO_WARNINGS
@@ -32,21 +32,62 @@
 #define MAX_ITEMS 128
 #define MAX_DICT  1024
 
+/* 验证构建（-DLHZ_TEST_VERIFY）用：环境变量 LHZ_SHIFT 把伪游戏内存整体平移到可用地址；
+ * 正式构建 SH(a)=a，零改动。 */
+#ifdef LHZ_TEST_VERIFY
+unsigned g_addr_shift;
+static unsigned SH(unsigned a) { return a + g_addr_shift; }
+#else
+#define SH(a) (a)
+#endif
+
 /* 游戏全局（TW13032701.bin 固定镜像基址 0x400000） */
-#define ADDR_STATE          0x007AB4C4u  /* 游戏状态：3=遊戲中, 7..9=登入畫面 */
-#define ADDR_HP_OBF         0x009DC6E8u  /* 混淆指针单元 → 当前 HP */
-#define ADDR_MP_OBF         0x009DC6F4u  /* 混淆指针单元 → 当前 MP */
-#define ADDR_CHARINV        0x007A90D0u  /* "<角色名>.inv"（GBK） */
-#define ADDR_INV_PTR        0x007A9128u  /* 全局：背包容器指针 */
-#define ADDR_SKILL_PTR      0x009DFAE4u  /* 全局：技能（魔法）容器指针（56F410 的 ecx） */
-#define ADDR_SKILL_CNT      0x009DFEECu  /* 全局：技能目录条数 */
-#define ADDR_SKILL_ARR      0x009DFEF4u  /* 全局：技能目录数组 */
-#define ADDR_PLAYER_PTR     0x009DFEC8u  /* 全局：玩家对象指针 */
-#define ADDR_MAP_ID         0x007686CCu  /* 当前地图编号 */
-#define ADDR_BUFF_FLAG_ICON 0x008BF388u  /* 狀態圖示标志数组（按技能/图标记） */
-#define ADDR_BUFF_FLAG_EFF  0x008BF568u  /* 狀態效果标志数组（圖示消失选项用） */
-#define ADDR_CAST_SKILL     0x0056F410u  /* 游戏：施放技能(容器, objid, flag) */
-#define ADDR_SEND_PKT_FMT   0x00566EE0u  /* 游戏：按格式组包并发送 */
+#define ADDR_STATE          SH(0x007AB4C4u)  /* 游戏状态：3=遊戲中, 7..9=登入畫面 */
+#define ADDR_HP_OBF         SH(0x009DC6E8u)  /* 混淆指针单元 → 当前 HP */
+#define ADDR_MP_OBF         SH(0x009DC6F4u)  /* 混淆指针单元 → 当前 MP */
+#define ADDR_CHARINV        SH(0x007A90D0u)  /* "<角色名>.inv"（GBK） */
+#define ADDR_INV_PTR        SH(0x007A9128u)  /* 全局：背包容器指针 */
+#define ADDR_SKILL_PTR      SH(0x009DFAE4u)  /* 全局：技能（魔法）容器指针（56F410 的 ecx） */
+#define ADDR_SKILL_CNT      SH(0x009DFEECu)  /* 全局：技能目录条数 */
+#define ADDR_SKILL_ARR      SH(0x009DFEF4u)  /* 全局：技能目录数组 */
+#define ADDR_PLAYER_PTR     SH(0x009DFEC8u)  /* 全局：玩家对象指针 */
+#define ADDR_MAP_ID         SH(0x007686CCu)  /* 当前地图编号 */
+#define ADDR_BUFF_FLAG_ICON SH(0x008BF388u)  /* 狀態圖示标志数组（按技能/图标记） */
+#define ADDR_BUFF_FLAG_EFF  SH(0x008BF568u)  /* 狀態效果标志数组（圖示消失选项用） */
+#define ADDR_CAST_SKILL     SH(0x0056F410u)  /* 游戏：施放技能(容器, objid, flag) */
+#define ADDR_SEND_PKT_FMT   SH(0x00566EE0u)  /* 游戏：按格式组包并发送 */
+#define ADDR_USE_SPECIAL      SH(0x004AC2C0u)  /* 游戏：特例 item id==0x4B 的使用入口 */
+#define ADDR_ACT_GATE         SH(0x009DFAD4u)  /* 游戏：行动延迟时间戳（现在<该值则不能动作） */
+
+/* 經驗值 / 等級 / 聊天記錄環（原版 10006310「顯示經驗值」與 FUN_1000f760 聊天行） */
+#define ADDR_EXP            SH(0x009E2E2Cu)  /* 當前經驗值(int) */
+#define ADDR_OBJ_BASE       SH(0x007A8BA4u)  /* 對象基址指針 → +0x3C0 存混淆單元指針(等級) */
+#define OFF_LVL_CELL        0x3C0u
+#define ADDR_CHAT_BUF       SH(0x00796C10u)  /* 綜合聊天記錄環：150 槽 × 0x126 */
+#define ADDR_CHAT_WIDX      SH(0x00780DB0u)  /* 寫指針(0..149) */
+#define ADDR_CHAT_RIDX      SH(0x00780DACu)  /* 讀/滾動指針(0..149) */
+#define CHAT_SLOT_SZ        0x126
+#define CHAT_SLOT_N         150
+#define CHAT_TYPE_LHZ       0x7D0        /* 原版寫入 slot+0x60 的類型值 */
+
+/* 原版 login.dll 內嵌經驗表 0x1004d570（0..149 級，逐字節自 orig_login.dll 拷出，與原版一致） */
+static const int k_exp_table[150] = {
+    0, 125, 300, 500, 750, 1296, 2401, 4096, 6561, 10000,
+    14641, 20736, 28561, 38416, 50625, 65536, 83521, 104976, 130321, 160000,
+    194481, 234256, 279841, 331776, 390625, 456976, 531441, 614656, 707281, 810000,
+    923521, 1048576, 1185921, 1336336, 1500625, 1679616, 1874161, 2085136, 2313441, 2560000,
+    2825761, 3111696, 3418801, 3748096, 4100625, 4829985, 6338401, 9833664, 19745853, 55810945,
+    91876037, 127941129, 164006221, 200071313, 236136405, 272201497, 308266589, 344331681, 380396773, 416461865,
+    452526957, 488592049, 524657141, 560722233, 596787325, 632852417, 668917509, 704982601, 741047693, 777112785,
+    813177877, 849242969, 885308061, 921373153, 957438245, 993503337, 1029568429, 1065633521, 1101698613, 1137763705,
+    1173828797, 1209893889, 1245958981, 1282024073, 1318089165, 1354154257, 1390219349, 1426284441, 1462349533, 1498414625,
+    1534479717, 1570544809, 1606609901, 1642674993, 1678740085, 1714805177, 1750870269, 1786935361, 1823000453, 1859065545,
+    1895130637, 1931195729, 1967260821, 2003325913, 2039391005, 2075456097, 2111521189, -2147381015, -2111315923, -2075250831,
+    -2039185739, -2003120647, -1967055555, -1930990463, -1894925371, -1858860279, -1822795187, -1786730095, -1750665003, -1714599911,
+    -1678534819, -1642469727, -1606404635, -1570339543, -1534274451, -1498209359, -1462144267, -1426079175, -1390014083, -1353948991,
+    -1317883899, -1281818807, -1245753715, -1209688623, -1173623531, -1137558439, -1101493347, -1065428255, -1029363163, -993298071,
+    -957232979, -921167887, -885102795, -849037703, -812972611, -776907519, -740842427, -704777335, -668712243, -632647151,
+};
 
 /* 容器/物品字段偏移 */
 #define CONT_COUNT   0x2C
@@ -68,18 +109,18 @@
  *   Option6 降低CPU      0x4D6C49  on 90 90          / off EB 06
  *   Option7 海底抽水     0x4E4CC4  on EB             / off 74
  *   Option2/3/4（可穿人/物件血條/魂體後瞬移）原版载入不恢复、点击处理函数为空 → 不实施补丁 */
-#define PATCH_OPT1   0x004E4320u
-#define PATCH_OPT5   0x004E5D94u
-#define PATCH_OPT6   0x004D6C49u
-#define PATCH_OPT7   0x004E4CC4u
+#define PATCH_OPT1   SH(0x004E4320u)
+#define PATCH_OPT5   SH(0x004E5D94u)
+#define PATCH_OPT6   SH(0x004D6C49u)
+#define PATCH_OPT7   SH(0x004E4CC4u)
 
 /* ===== 原生登录协议钩子（复刻厂商 login.dll 的 0x5EB8F7 处登录包构造） ===== */
-#define ADDR_LOGIN_HOOK_SITE  0x005EB8F7u
-#define ADDR_LOGIN_RESUME     0x005EB967u
-#define ADDR_SEND_PACKET      0x00566EE0u
-#define ADDR_DEC_OBF          0x00402800u
-#define ADDR_PWD_OBF_KEY      0x009DC748u
-#define ADDR_LOGIN_FLAGS      0x007AAFE8u
+#define ADDR_LOGIN_HOOK_SITE  SH(0x005EB8F7u)
+#define ADDR_LOGIN_RESUME     SH(0x005EB967u)
+#define ADDR_SEND_PACKET      SH(0x00566EE0u)
+#define ADDR_DEC_OBF          SH(0x00402800u)
+#define ADDR_PWD_OBF_KEY      SH(0x009DC748u)
+#define ADDR_LOGIN_FLAGS      SH(0x007AAFE8u)
 
 /* ================= 全局 ================= */
 static HINSTANCE g_hinst;
@@ -126,6 +167,8 @@ static int g_talk_idx;                            /* 喊話轮转下标（原版
 static int g_timer_cnt[6];                        /* 定時每行计数（原版 +0x74..+0x88） */
 static int g_talk_interval = 2;                   /* 喊話間隔秒数（原版默认 2，不落盘） */
 static DWORD g_item_cd_next;                      /* 特殊物品冷却闸（FUN_1000dee0） */
+static unsigned g_exp_prev = 0;                   /* 顯示經驗值：上次經驗（原版 helper+0x328） */
+static int g_exp_acc = 0;                         /* 顯示經驗值：本次累計增量（原版 helper+0x32c） */
 static int g_refreshing;                           /* ui_refresh_from_cfg 期间忽略 EN_CHANGE 回写 */
 static wchar_t g_msg[256];
 static CRITICAL_SECTION g_cs;
@@ -398,6 +441,7 @@ static void pkt_send_chat(int opcode, int chat_type, const char *ansi)
 
 /* 技能施放：游戏 FUN_0056f410 为 __thiscall(ecx=技能容器, stack=objid, flag) */
 extern void call_skill_raw(void *container, unsigned objid, int flag);
+void *g_cast_fn __attribute__((used));
 __asm__(
 ".text\n"
 ".globl _call_skill_raw\n"
@@ -407,7 +451,7 @@ __asm__(
 "  movl 8(%ebp), %ecx\n"
 "  pushl 16(%ebp)\n"
 "  pushl 12(%ebp)\n"
-"  movl $0x0056F410, %eax\n"
+"  movl _g_cast_fn, %eax\n"
 "  call *%eax\n"
 "  leave\n"
 "  ret\n"
@@ -437,7 +481,7 @@ static int skill_cond_ok(const wchar_t *raw)
 static int action_gate_ok(void)
 {
     unsigned gate = 0;
-    if (rd_u32(0x009DFAD4u, &gate) && gate != 0 && GetTickCount() < gate) return 0;
+    if (rd_u32(ADDR_ACT_GATE, &gate) && gate != 0 && GetTickCount() < gate) return 0;
     return 1;
 }
 
@@ -497,7 +541,7 @@ static int use_item_obj(unsigned item, const wchar_t *text)
     }
     if (iid == 0x4b) {   /* 原版特例：直接调用游戏 0x4AC2C0 处理 */
         typedef void (__cdecl *use_fn)(unsigned);
-        ((use_fn)(ULONG_PTR)0x004AC2C0u)(item);
+        ((use_fn)(ULONG_PTR)ADDR_USE_SPECIAL)(item);
         return 1;
     }
     if (!item_cooldown_ok(iid)) return 0;
@@ -532,6 +576,69 @@ static void talk_send(const wchar_t *text)
     if (!text[0]) return;
     w2a(text, an, sizeof(an));
     pkt_send_chat(op, type, an);
+}
+
+/* 原版 FUN_1000f760：把一行文字写进游戏「综合聊天记录环」并设类型（slot+0x60），推进读写指针 */
+static void chat_add_line(const wchar_t *text, unsigned short type)
+{
+    unsigned idx = 0, ridx = 0;
+    unsigned char *slot;
+    char an[128];
+    size_t n;
+    if (!text || !text[0]) return;
+    if (!rd_u32(ADDR_CHAT_WIDX, &idx) || idx >= CHAT_SLOT_N) return;
+    slot = (unsigned char *)(ULONG_PTR)(ADDR_CHAT_BUF + idx * CHAT_SLOT_SZ);
+    if (IsBadWritePtr(slot, CHAT_SLOT_SZ)) return;
+    w2a(text, an, sizeof(an));
+    n = strlen(an);
+    if (n > 0x5fu) n = 0x5fu;             /* 不越界写到 slot+0x60 的类型字段 */
+    memcpy(slot, an, n + 1);
+    *(unsigned short *)(slot + 0x60) = type;
+    *(volatile unsigned int *)(ULONG_PTR)ADDR_CHAT_WIDX = (idx + 1) % CHAT_SLOT_N;
+    if (rd_u32(ADDR_CHAT_RIDX, &ridx))
+        *(volatile unsigned int *)(ULONG_PTR)ADDR_CHAT_RIDX = (ridx + 1) % CHAT_SLOT_N;
+}
+
+/* 原版 FUN_1000f730：当前等级（经对象基址 +0x3c0 的混淆单元解码） */
+static int exp_level(void)
+{
+    unsigned base = 0, cell = 0;
+    if (!rd_u32(ADDR_OBJ_BASE, &base) || base < 0x10000u) return -1;
+    if (!rd_u32(base + OFF_LVL_CELL, &cell) || cell < 0x10000u) return -1;
+    if (!read_obf(cell, &cell)) return -1;
+    return (int)(cell & 0xffu);
+}
+
+/* 原版 10006310「顯示經驗值」：經驗變化時往聊天記錄寫一行 "%d / %d / %d / %d"
+ *   (經驗, X, 距本級上限, 本次累計增量) ; X = trunc(span/100 * trunc(rem/(span/100)) - rem) */
+static void view_exp_tick(void)
+{
+    unsigned expv = 0;
+    int delta, level, t_cur, t_prev;
+    double span, rem, pct, dd;
+    int ip, x;
+    wchar_t buf[128];
+    if (!g_cfg.view_exp) return;
+    if (!rd_u32(ADDR_EXP, &expv)) return;
+    if (g_exp_prev == 0) g_exp_prev = expv;
+    delta = (int)(expv - g_exp_prev);
+    if (delta == 0) return;
+    level = exp_level();
+    if (level < 1 || level >= 150) { g_exp_prev = expv; return; }
+    t_cur = k_exp_table[level];
+    t_prev = k_exp_table[level - 1];
+    span = (double)(int)(t_cur - t_prev);
+    if (span < 0.0) span += 4294967296.0;      /* 原版 fild 负数时加 2^32 转无符号 */
+    rem = (double)(int)(t_cur - (int)expv);
+    if (span == 0.0) { g_exp_prev = expv; return; }
+    pct = rem / (span / 100.0);
+    ip = (int)pct;
+    dd = (span / 100.0) * (double)ip - rem;
+    x = (int)dd;
+    g_exp_acc += delta;
+    g_exp_prev = expv;
+    wsprintfW(buf, L"%d / %d / %d / %d", (int)expv, x, (int)(t_cur - (int)expv), g_exp_acc);
+    chat_add_line(buf, CHAT_TYPE_LHZ);
 }
 
 /* ================= 字典加载 ================= */
@@ -1299,20 +1406,46 @@ static int run_action(const wchar_t *raw)
         talk_send(s + 6);
         return 1;
     }
-    /* /Info */
+    /* /Info（原版打印两行到聊天記錄：Charname:... 类型 0x22b8；States:... 类型 0x15b3） */
     if (lstrcmpW(s, L"/Info") == 0) {
         wchar_t nm[64] = L"?";
         unsigned pp = player_ptr();
-        int map = 0, spr = 0;
+        int map = 0, spr = 0, n;
+        unsigned v = 0;
+        int hp = 0, mp = 0;
+        wchar_t line[512], st[400];
         if (g_dir[0]) {
             char inv[64];
             lstrcpynA(inv, (const char *)(ULONG_PTR)ADDR_CHARINV, sizeof(inv));
-            if (inv[0]) { inv[sizeof(inv) - 1] = 0; a2w(inv, nm, 64); }
+            if (inv[0]) {
+                inv[sizeof(inv) - 1] = 0;
+                n = (int)strlen(inv);
+                if (n > 4 && _stricmp(inv + n - 4, ".inv") == 0) inv[n - 4] = 0;
+                a2w(inv, nm, 64);
+            }
         }
         rd_i32(ADDR_MAP_ID, &map);
         if (pp) { unsigned short sv = 0; rd_u16(pp + 0x18, &sv); spr = (int)sv; }
-        set_msg(L"Charname:%s HP:%d MP:%d Map:%d Lock:%d Spr:%d", nm, g_hp, g_mp, map, 0, spr);
-        dbg_logf(L"Info: name=%s hp=%d mp=%d map=%d spr=%d", nm, g_hp, g_mp, map, spr);
+        if (read_obf(ADDR_HP_OBF, &v)) hp = (int)v;
+        if (read_obf(ADDR_MP_OBF, &v)) mp = (int)v;
+        g_hp = hp; g_mp = mp;
+        wsprintfW(line, L"Charname:%s HP:%d MP:%d Map:%d Lock:%d Spr:%d", nm, hp, mp, map, 0, spr);
+        chat_add_line(line, 0x22b8);
+        st[0] = 0;
+        lstrcpynW(st, L"States:", 400);
+        for (n = 0; n < 0x1e0; ++n) {
+            unsigned char fl = 0;
+            if (!rd_u8(ADDR_BUFF_FLAG_ICON + (unsigned)n, &fl)) break;
+            if (fl) {
+                wchar_t num[16];
+                int l = lstrlenW(st);
+                wsprintfW(num, L"%d,", n);
+                if (l + lstrlenW(num) + 2 < 400) lstrcatW(st, num);
+            }
+        }
+        chat_add_line(st, 0x15b3);
+        lstrcpynW(g_msg, line, 256);
+        dbg_logf(L"Info: %s", line);
         return 1;
     }
 
@@ -1463,6 +1596,7 @@ static void dict_poly_middle(const wchar_t *entry, wchar_t *out, int cap)
 static void status_tick(void)
 {
     if (!g_loaded) return;
+    view_exp_tick();      /* 原版顺序：顯示經驗值 → 變身 → 解毒 → 磨刀石 */
 
     /* 變身（原版：combo 2003 选中项；玩家 +0x18 与 combo 目标 gfx 比较；
      * 條件 0x8BF388[0x27]==0 || 不一致；背包 cat=0x10 id=0x1D8 變形卷軸 → "<卷轴名>/G=<第二段>"） */
@@ -1607,7 +1741,8 @@ static void delete_tick(void)
     if (!rd_u32(cont + CONT_COUNT, &cnt) || cnt > 4096u) return;
     if (!rd_u32(cont + CONT_ITEMS, &arr) || arr < 0x10000u) return;
 
-    /* 溶解（原版 1000db20）：从背包末尾向前找匹配 "1," 的；每 tick 只成功 1 件 */
+    /* 溶解（原版 1000db20）：从背包末尾向前找匹配 "1," 的；每 tick 只成功 1 件。
+     * 原版刪物定时器（10006ce0）：同一 tick 先调溶解再调删除，两者互不跳过。 */
     {
         unsigned stone = find_inv_item(L"溶解劑");
         if (!stone) stone = find_inv_by_catid(0x0E, 0xA30);
@@ -1628,7 +1763,7 @@ static void delete_tick(void)
                     if (!del_list_has(l, L"1,", nm)) continue;
                     if (rd_u32(item + ITEM_OBJID, &to) && to) {
                         pkt_send_use_item_target(so, to);
-                        return;
+                        break;
                     }
                 }
             }
@@ -1964,16 +2099,21 @@ static void main_tick(void)
     if (st == 3) {
         if (!g_loaded) {
             detect_char_ini();
+            g_exp_prev = 0;
+            g_exp_acc = 0;
             cfg_load();
             g_loaded = 1;
             if (g_dlg) ui_refresh_from_cfg();
             dbg_logf(L"cfg loaded: %s", g_ini_path);
+            chat_add_line(L"LinHelperZ-執行中", CHAT_TYPE_LHZ);   /* 原版 10001613 載入後寫一行 */
         }
     } else if (g_loaded) {
         int i;
         g_loaded = 0;
         g_last_hp_trigger = 0;
         g_talk_idx = 0;
+        g_exp_prev = 0;
+        g_exp_acc = 0;
         for (i = 0; i < 6; ++i) g_timer_cnt[i] = 0;
         if (g_dlg && IsWindowVisible(g_dlg)) {
             ui_sync_to_cfg();
@@ -2233,6 +2373,13 @@ BOOL WINAPI DllMain(HINSTANCE hinst, DWORD reason, LPVOID reserved)
 {
     (void)reserved;
     if (reason == DLL_PROCESS_ATTACH) {
+#ifdef LHZ_TEST_VERIFY
+        {
+            wchar_t sb[32];
+            if (GetEnvironmentVariableW(L"LHZ_SHIFT", sb, 32) > 0) g_addr_shift = (unsigned)wcstoul(sb, NULL, 0);
+        }
+#endif
+        g_cast_fn = (void *)(ULONG_PTR)ADDR_CAST_SKILL;
         g_hinst = hinst;
         g_self = (HMODULE)hinst;
         DisableThreadLibraryCalls(hinst);
@@ -2244,6 +2391,9 @@ BOOL WINAPI DllMain(HINSTANCE hinst, DWORD reason, LPVOID reserved)
             InitCommonControlsEx(&icc);
         }
         dbg_logf(L"DllMain attach tid=%lu dir=%s", GetCurrentThreadId(), g_dir);
+#ifdef LHZ_TEST_VERIFY
+        if (g_addr_shift == 0)
+#endif
         install_login_hook();
         InitializeCriticalSection(&g_cs);
         cfg_defaults();

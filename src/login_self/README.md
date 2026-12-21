@@ -1,4 +1,4 @@
-# login_self —— 自研 login.dll（v8：原版对话框模板复刻界面 + 开源登录协议）
+# login_self —— 自研 login.dll（v9：原版对话框模板复刻界面 + 开源登录协议）
 
 ## 背景
 
@@ -14,6 +14,31 @@
 - 自研 `login.dll` v3 全部开源实现这两件事。由 `Login.exe` 主线程劫持加载（`launch.rs`），
   DllMain 装登录钩子并在当前线程装 `WH_KEYBOARD` 钩子（Home 开/关窗口，F1–F4 可配置动作）。
 
+
+## v9：补齐原版剩余行为 + 可重复的全功能验证宿主
+
+- **顯示經驗值**（原版 `10006310` 首块，以前未实现）：勾选「顯示經驗值」后，每次经验变化向游戏综合聊天环写入一行
+  `"%d / %d / %d / %d"`，类型值 `0x7D0`（写入 slot+0x60）。四个数与公式逐一取自 `orig_login.dll` 反汇编：
+  - 经验表：原版内嵌 `0x1004d570` 整表（0..149 级，原样逐项嵌入 `k_exp_table`）；
+  - 等级：`*(u32*)0x7A8BA4` → 对象 +0x3C0 的混淆单元解码（与 `FUN_1000f730` 一致）；
+  - `span = T[level]-T[level-1]`，`rem = T[level]-exp`，`ip = trunc(rem/(span/100))`，
+    `X = trunc((span/100)*ip - rem)`；输出 `(exp, X, T[level]-exp, 累计增量)`；离场清零 `+0x328/+0x32c`。
+- **聊天行输出**（原版 `FUN_1000f760`）：直接写游戏综合聊天记录环（`0x796C10`，150 槽 ×0x126，槽+0x60 存类型，
+  读写指针 `0x780DB0/0x780DAC` 各 +1 mod 150）：
+  - 每次进游戏载入配置后写一行 `LinHelperZ-執行中`（类型 0x7D0）——原版 `10001613`；
+  - `/Info` 写两行：`Charname:%s HP:%d MP:%d Map:%d Lock:%d Spr:%d`（类型 0x22B8）与
+    `States:` + 标志区 `0x8BF388..0x8BF567` 非零下标 `"i,"`（类型 0x15B3）；角色名去掉 `.inv` 后缀。
+- **刪物定时修正**：原版 `10006ce0` 同一 tick 依次调用 溶解（≤1 件）与删除（≤10 件），互不跳过；
+  v8 在溶解成功后会直接 return 导致删除要等下一 tick（3.5秒），已改回同 tick 继续删除。
+- **验证宿主**（`tools/verify/`）：在进程入口预留游戏地址段并构造伪背包/技能/HP/MP/等级/聊天环/函数桩，
+  驱动 `login.dll` 实测 10 个场景全部通过：
+  `basic`（Home 建窗 305×326、owner、载入提示入环）、`hp`（喝水 0x2C）、`hpmp`（洗魔技能 0x56F410）、
+  `status`（變身 /G=、解毒、磨刀石 0x2C 双参）、`del_talk_timer`（0xD1 删除、溶解、喊話 0xBE、定時）、
+  `viewexp`（`2100 / -2 / 301 / 100`）、`info`（两行聊天输出）、`other`（4 个代码补丁字节）、
+  `aid`（辅状态）、`fkey`（F1 热键）。
+  运行：`bash tools/verify/run_verify.sh`（需 mingw32 gcc）。验证版用 `-DLHZ_TEST_VERIFY` 编译，
+  用环境变量 `LHZ_SHIFT` 平移地址（沙箱低地址被占）；正式版 `SH(a)=a`，行为不变。
+- 部署 `login.dll` 69,120 B / md5 `429dc0aa510f80b0a44a04587f3bab0a`（旧 v7 `a56f260d`、v8 `1e999c6e` 备份在 `_backup/`）。
 
 ## v8：动作引擎再对齐原版（复查 v7 后修补）
 
