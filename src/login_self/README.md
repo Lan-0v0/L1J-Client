@@ -1,4 +1,4 @@
-# login_self —— 自研 login.dll（v13：原版对话框模板复刻界面 + 开源登录协议）
+# login_self —— 自研 login.dll（v14：原版对话框模板复刻界面 + 开源登录协议）
 
 ## 背景
 
@@ -14,6 +14,18 @@
 - 自研 `login.dll` v3 全部开源实现这两件事。由 `Login.exe` 主线程劫持加载（`launch.rs`），
   DllMain 装登录钩子并在当前线程装 `WH_KEYBOARD` 钩子（Home 开/关窗口，F1–F4 可配置动作）。
 
+
+## v14：对齐原厂 LinHelperZ 两处行为（2026-12-23）
+
+- **自動續狀態/技能施放**：原厂动作引擎 `FUN_1000c240` 所有技能施放分支反汇编
+  （`0x1000c7d6 / c8b9 / c9a5 / cae8 / cbeb`）调用 `0x56F410` 前都是 `push 1`；
+  旧版 `/M` 后缀传 `flag=0`，游戏进入「等待手动选择目标」路径，玩家需再点目标。
+  现在 `cast_skill` 统一传 `flag=1`（自动目标/自身，同原版）；`/M`、`/ME` 后缀仍都支持。
+- **下拉框顺序**：原厂填充下拉用 `CB_INSERTSTRING(0x14A, index, text)`（按 `LinHelperZ.txt` 字典原序，
+  不会因控件 `CBS_SORT` 被重排）；旧版 `CB_ADDSTRING` 被自动排序，导致變身/刪物等下拉顺序与原版不同。
+  现 `combo_fill` / `combo_fill_poly` / `fill_delete_combo` 全部改为 `CB_INSERTSTRING(index)`。
+- 宿主回归：`tools/verify/run_verify.sh` 10 场景通过，新增断言「技能施放 flag=1」。
+- 部署：`login.dll` 69,120 B / md5 `ed07514f545788e1fb56bfca8c066ca2`。
 
 ## v13：清理 v10/v11 显示调试残留（代码回到 v9 显示逻辑）
 
@@ -120,7 +132,8 @@
   **不再设置 `WS_EX_TOPMOST`/`WS_EX_TOOLWINDOW`**，Home 切换只 `ShowWindow(SW_SHOW/SW_HIDE)`（不再 SetWindowPos/SetForegroundWindow）。
   （v4 无 owner 导致黑屏闪烁；v5/v6 加了 TOPMOST 导致盖住游戏时画面被放大叠加；v7 与闭源原版一致。）
 - **字典顺序**：原版模板列表框带 `LBS_SORT`，厂商填充用 `LB_INSERTSTRING(0x181)` 保持 LinHelperZ.txt 原序；
-  v7 所有列表改用 `LB_INSERTSTRING`（輔助左 2006 = `[AllState]` 原序；下拉框仍 `CB_ADDSTRING` 由 `CBS_SORT` 排序，同原版）。
+  v7 所有列表改用 `LB_INSERTSTRING`（輔助左 2006 = `[AllState]` 原序）。
+  **v14 修正（2026-12-23）**：下拉框改用 `CB_INSERTSTRING(index)` 保持字典原序（原版汇编为 `0x14A CB_INSERTSTRING`；`CB_ADDSTRING` 会被 `CBS_SORT` 自动排序 → 變身/道具下拉顺序与原版不同）。
 - **喝水**（timer 1, 100ms，原版 10003470）：row0 额外条件 `hp < 阈值 && hp < helper+0x324(上次触发 HP)`，
   row1–5 仅 `hp < 阈值`；动作文本每次直接从下拉框读取；成功后 `+0x324 = hp` 并结束本 tick；
   洗魔 `hp > hpmp_hp && mp < hpmp_mp` 无成功判定/不改 +0x324；「顯示身上道具」原版无处理函数 → 同样空操作。
@@ -162,7 +175,8 @@
 - `/KEY= /DKEY= /F1../F12`：向游戏窗口 PostMessage 按键；
 - `/Talk=<text>`：聊天包 `0xBE`（前缀 `!`=type2、`@`=type4；`&`/`$`/`%` 走广播 `0x3E` type3/0xC/0xD）；
 - `/Info`：角色/HP/MP/地图/外观摘要（写调试日志）；
-- `名稱/M`、`名稱/ME`：按名在技能容器查 objid → 调游戏 `0x56F410(容器, objid, flag)` 施放（ME flag=1）；
+- `名稱/M`、`名稱/ME`：按名在技能容器查 objid → 调游戏 `0x56F410(容器, objid, 1)` 施放。
+  **v14 修正（2026-12-23）**：原厂所有技能施放分支（`0x1000c7d6/c8b9/c9a5/cae8/cbeb`）都 `push 1`；我们旧版 `/M` 传 0 会进入游戏"手动选择目标"路径，现统一传 `flag=1`（自动目标/自身，和原版 LinHelperZ 一致）。
 - `名稱/IME`、`名稱/I=…`、纯物品名：按名在背包查物品 → 0x2C 用物品包；
 - `名稱/G=<文本>`：用物品并附带文本（變形卷軸等，0x2C + objid + GBK 文本）；
 - 物品类别 0x06/0x1D → `0x2C+objid+map+0+0`；item id 0x4B → 直接调游戏 `0x4AC2C0`；

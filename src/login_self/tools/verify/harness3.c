@@ -425,8 +425,11 @@ static int scn_hpmp(void)
     dll = LoadLibraryA("login.dll");
     if (!dll) { fail("LoadLibrary"); return 1; }
     press_home(); pump(700);
-    if (find_ev("cast", 0, 0x4D2, NULL, &e)) ok("洗魔 HP>0&&MP<999 触发 技能施放 心灵转换(0x4D2)");
-    else { fail("未触发洗魔技能"); dump_ev(); }
+    if (find_ev("cast", 0, 0x4D2, NULL, &e)) {
+        ok("洗魔 HP>0&&MP<999 触发 技能施放 心灵转换(0x4D2)");
+        if (e.v[3] != 1) fail("技能施放 flag 应为 1（否则游戏进入手动选目标路径）");
+        else ok("技能施放 flag=1（与原厂一致，自动目标/自身）");
+    } else { fail("未触发洗魔技能"); dump_ev(); }
     return g_fail;
 }
 
@@ -569,17 +572,20 @@ static int scn_aid(void)
 {
     /* 輔助：狀態图标字节 0 → 执行对应动作；右列表项来自 [State] ItemN */
     HINSTANCE dll; Ev e;
-    write_ini("[State]\r\nEnable=1\r\nNoIcon=0\r\nItem0=0_自我加速药水\r\n"
+    write_ini("[State]\r\nEnable=1\r\nNoIcon=0\r\nItem0=42_神圣疾走/M\r\n"
               "[OtherState]\r\nViewExp=0\r\nGrindStone=0\r\nPolymorphs=0,\r\nAntidote=0,\r\nHotkeyF1=0,\r\nHotkeyF2=0,\r\nHotkeyF3=0,\r\nHotkeyF4=0,\r\n");
-    add_item("自我加速药水", 8001, 0x0E, 0x300, 0, 0);
-    inv_count(g_nitems);
+    add_skill("神圣疾走", 0x8001);
+    skill_count(g_nskills);
     W8(X(0x008BF388) + 0) = 0;   /* 图标缺 → 续状态 */
     dll = LoadLibraryA("login.dll");
     if (!dll) { fail("LoadLibrary"); return 1; }
     press_home(); pump(300);
     pump(2000);               /* 辅助页 1810ms */
-    if (find_ev("send", 0x2C, 8001, NULL, &e)) ok("輔助: 图标为0 触发 自动续状态 自我加速药水");
-    else { fail("輔助续状态未触发"); dump_ev(); }
+    if (find_ev("cast", 0, 0x8001, NULL, &e)) {
+        ok("輔助: 图标为0 触发 自动续状态 神圣疾走/M");
+        if (e.v[3] != 1) fail("自动续状态技能 flag 应为 1（否则要手动选目标）");
+        else ok("自动续状态技能 flag=1（自动给自己/目标）");
+    } else { fail("輔助续状态未触发"); dump_ev(); }
     return g_fail;
 }
 
