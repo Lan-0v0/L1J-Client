@@ -489,17 +489,13 @@ static int action_gate_ok(void)
 static int cast_skill(const wchar_t *name, int flag)
 {
     unsigned oid, cont;
-    (void)flag;
     if (!name || !name[0]) return 0;
     oid = find_skill(name);
     if (!oid) return 0;
     if (!action_gate_ok()) return 0;
     cont = skill_container();
     if (!cont) return 0;
-    /* 原厂 login.dll 动作引擎所有技能施放分支（/M、/ME、/M=、/MI= 等）调用
-     * 0x56F410 时都传 flag=1（反汇编 0x1000c7d6/c8b9/c9a5/cae8/cbeb 均为 push 1）。
-     * 传 0 会走游戏“等待手动选择目标”路径；传 1 才与原版 LinHelperZ 一样自动选目标/自己。 */
-    call_skill_raw((void *)(ULONG_PTR)cont, oid, 1);
+    call_skill_raw((void *)(ULONG_PTR)cont, oid, flag);
     return 1;
 }
 
@@ -1174,7 +1170,7 @@ static void combo_fill(HWND c, wchar_t items[][128], int n, const wchar_t *cur)
     if (!c) return;
     SendMessageW(c, CB_RESETCONTENT, 0, 0);
     for (i = 0; i < n; ++i)
-        SendMessageW(c, CB_INSERTSTRING, (WPARAM)i, (LPARAM)items[i]);
+        SendMessageW(c, CB_ADDSTRING, 0, (LPARAM)items[i]);
     k = (cur && cur[0]) ? SendMessageW(c, CB_FINDSTRINGEXACT, (WPARAM)-1, (LPARAM)cur) : CB_ERR;
     if (k != CB_ERR) SendMessageW(c, CB_SETCURSEL, (WPARAM)k, 0);
     else SendMessageW(c, CB_SETCURSEL, (WPARAM)-1, 0);
@@ -1189,7 +1185,7 @@ static void combo_fill_poly(HWND c, const wchar_t *cur)
     SendMessageW(c, CB_RESETCONTENT, 0, 0);
     for (i = 0; i < g_dict_poly_n; ++i) {
         dict_poly_display(g_dict_poly[i], disp, 128);
-        SendMessageW(c, CB_INSERTSTRING, (WPARAM)i, (LPARAM)disp);
+        SendMessageW(c, CB_ADDSTRING, 0, (LPARAM)disp);
     }
     k = (cur && cur[0]) ? SendMessageW(c, CB_FINDSTRINGEXACT, (WPARAM)-1, (LPARAM)cur) : CB_ERR;
     if (k != CB_ERR) SendMessageW(c, CB_SETCURSEL, (WPARAM)k, 0);
@@ -1912,8 +1908,8 @@ static void fill_delete_combo(void)
         if (nlen >= 4 && lstrcmpW(nm + nlen - 4, L"(揮舞)") == 0) continue;
         {
             LRESULT idx = SendMessageW(combo, CB_GETCOUNT, 0, 0);
-            if (idx < 0) idx = 0;
-            SendMessageW(combo, CB_INSERTSTRING, (WPARAM)idx, (LPARAM)nm);
+            SendMessageW(combo, CB_ADDSTRING, 0, (LPARAM)nm);
+            (void)idx;
         }
     }
 }
