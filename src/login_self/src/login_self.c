@@ -56,6 +56,7 @@ static unsigned SH(unsigned a) { return a + g_addr_shift; }
 #define ADDR_BUFF_FLAG_ICON SH(0x008BF388u)  /* 狀態圖示标志数组（按技能/图标记） */
 #define ADDR_BUFF_FLAG_EFF  SH(0x008BF568u)  /* 狀態效果标志数组（圖示消失选项用） */
 #define ADDR_CAST_SKILL     SH(0x0056F410u)  /* 游戏：施放技能(容器, objid, flag) */
+#define ADDR_TARGET_PTR     SH(0x008BF300u)  /* 游戏：当前选择的目标对象指针（原厂表 +0x40） */
 #define ADDR_SEND_PKT_FMT   SH(0x00566EE0u)  /* 游戏：按格式组包并发送 */
 #define ADDR_USE_SPECIAL      SH(0x004AC2C0u)  /* 游戏：特例 item id==0x4B 的使用入口 */
 #define ADDR_ACT_GATE         SH(0x009DFAD4u)  /* 游戏：行动延迟时间戳（现在<该值则不能动作） */
@@ -486,19 +487,32 @@ static int action_gate_ok(void)
     return 1;
 }
 
-static int cast_skill(const wchar_t *name, int flag)
+static int cast_skill(const wchar_t *name, int self_mode)
 {
-    unsigned oid, cont;
-    (void)flag;
+    unsigned oid, cont, selfp;
     if (!name || !name[0]) return 0;
     oid = find_skill(name);
     if (!oid) return 0;
     if (!action_gate_ok()) return 0;
     cont = skill_container();
     if (!cont) return 0;
-    /* 原厂 login.dll 动作引擎所有技能施放分支（/M、/ME、/M=、/MI= 等）调用
-     * 0x56F410 时都传 flag=1（反汇编 0x1000c7d6/c8b9/c9a5/cae8/cbeb 均为 push 1）。
-     * 传 0 会走游戏“等待手动选择目标”路径；传 1 才与原版 LinHelperZ 一样自动选目标/自己。 */
+    /* 原厂 login.dll 所有技能施法分支调用 0x56F410 时都 push 1（反汇编
+     * 0x1000c7d6/c8b9/c9a5/cae8/cbeb）。但 flag=1 只让游戏 0x56DB70/0x56CB70
+     * 直接使用「当前目标」0x8BF300；目标为空时照样进入“等待选择目标”。
+     * 原厂 /ME 分支（0x1000c7bd-c7eb）在调用前临时写
+     *   *(u32*)0x8BF300 = *(u32*)0x9DFEC8（玩家自身对象），调用后恢复原目标，
+     * 这样游戏就会直接给自己施法、不再弹目标选择。这里 1:1 复刻。 */
+    if (self_mode) {
+        selfp = player_ptr();
+        if (selfp && !IsBadWritePtr((void *)(ULONG_PTR)ADDR_TARGET_PTR, 4)) {
+            unsigned old_target = 0;
+            rd_u32(ADDR_TARGET_PTR, &old_target);
+            *(volatile unsigned *)(ULONG_PTR)ADDR_TARGET_PTR = selfp;
+            call_skill_raw((void *)(ULONG_PTR)cont, oid, 1);
+            *(volatile unsigned *)(ULONG_PTR)ADDR_TARGET_PTR = old_target;
+            return 1;
+        }
+    }
     call_skill_raw((void *)(ULONG_PTR)cont, oid, 1);
     return 1;
 }

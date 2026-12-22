@@ -1,4 +1,4 @@
-# login_self —— 自研 login.dll（v14：原版对话框模板复刻界面 + 开源登录协议）
+# login_self —— 自研 login.dll（v15：原版对话框模板复刻界面 + 开源登录协议）
 
 ## 背景
 
@@ -15,17 +15,20 @@
   DllMain 装登录钩子并在当前线程装 `WH_KEYBOARD` 钩子（Home 开/关窗口，F1–F4 可配置动作）。
 
 
-## v14：对齐原厂 LinHelperZ 两处行为（2026-12-23）
+## v15：修正 /ME 自动给自己施法 + 保留原版下拉顺序（2026-12-23）
 
-- **自動續狀態/技能施放**：原厂动作引擎 `FUN_1000c240` 所有技能施放分支反汇编
-  （`0x1000c7d6 / c8b9 / c9a5 / cae8 / cbeb`）调用 `0x56F410` 前都是 `push 1`；
-  旧版 `/M` 后缀传 `flag=0`，游戏进入「等待手动选择目标」路径，玩家需再点目标。
-  现在 `cast_skill` 统一传 `flag=1`（自动目标/自身，同原版）；`/M`、`/ME` 后缀仍都支持。
-- **下拉框顺序**：原厂填充下拉用 `CB_INSERTSTRING(0x14A, index, text)`（按 `LinHelperZ.txt` 字典原序，
-  不会因控件 `CBS_SORT` 被重排）；旧版 `CB_ADDSTRING` 被自动排序，导致變身/刪物等下拉顺序与原版不同。
-  现 `combo_fill` / `combo_fill_poly` / `fill_delete_combo` 全部改为 `CB_INSERTSTRING(index)`。
-- 宿主回归：`tools/verify/run_verify.sh` 10 场景通过，新增断言「技能施放 flag=1」。
-- 部署：`login.dll` 69,120 B / md5 `ed07514f545788e1fb56bfca8c066ca2`。
+- **自動續狀態/技能施放（v14 未修好，v15 已修）**：v14 只把 `0x56F410` 的 flag 统一改成 1，实机仍会弹手动选目标。
+  重新反汇编原厂 `login.dll` 动作引擎 `FUN_1000c240` 发现：`/ME` 分支在调用 `0x56F410` **之前**会临时把
+  游戏当前目标全局 `*(u32*)0x8BF300` 写成玩家自身对象 `*(u32*)0x9DFEC8`，调用后再恢复原目标
+  （`0x1000c7bd–0x1000c7eb`：保存旧目标 → `[0x8BF300]=self` → 调 `0x56F410(..., flag=1)` → 恢复旧目标）。
+  游戏 `0x56DB70/0x56CB70` 在 flag≠0 时只有 `0x8BF300 != 0` 才会直接用其坐标施法，否则仍进入「等待选择目标」，
+  所以只改 flag 没用。v15 在 `cast_skill(name, self_mode)` 中按原厂 1:1 复刻：`/ME` → 临时切自身目标 + flag=1 + 恢复；
+  `/M` 等分支按原厂同样传 flag=1。
+- **下拉框顺序（v14 修复保留）**：原厂用 `CB_INSERTSTRING(0x14A, index, text)` 按字典原序插入；
+  `combo_fill` / `combo_fill_poly` / `fill_delete_combo` 均为 `CB_INSERTSTRING(index)`。
+- 宿主回归：`tools/verify/run_verify.sh` 11 场景通过；新增 `me` 场景断言「施法瞬间 0x8BF300=玩家自身、flag=1、调用后恢复」。
+- 部署：`login.dll` 69,120 B / md5 `c42b32c4506cf278acc8c7493a5dbc88`。
+
 
 ## v13：清理 v10/v11 显示调试残留（代码回到 v9 显示逻辑）
 
@@ -176,7 +179,7 @@
 - `/Talk=<text>`：聊天包 `0xBE`（前缀 `!`=type2、`@`=type4；`&`/`$`/`%` 走广播 `0x3E` type3/0xC/0xD）；
 - `/Info`：角色/HP/MP/地图/外观摘要（写调试日志）；
 - `名稱/M`、`名稱/ME`：按名在技能容器查 objid → 调游戏 `0x56F410(容器, objid, 1)` 施放。
-  **v14 修正（2026-12-23）**：原厂所有技能施放分支（`0x1000c7d6/c8b9/c9a5/cae8/cbeb`）都 `push 1`；我们旧版 `/M` 传 0 会进入游戏"手动选择目标"路径，现统一传 `flag=1`（自动目标/自身，和原版 LinHelperZ 一致）。
+  **v15 修正（2026-12-23）**：`/ME` 按原厂 `0x1000c7bd–0x1000c7eb` 在调用前临时把目标全局 `0x8BF300` 换成玩家自身对象（调用后恢复），flag 统一传 1；只改 flag=1 仍会弹手动选目标（v14 已实测失败）。
 - `名稱/IME`、`名稱/I=…`、纯物品名：按名在背包查物品 → 0x2C 用物品包；
 - `名稱/G=<文本>`：用物品并附带文本（變形卷軸等，0x2C + objid + GBK 文本）；
 - 物品类别 0x06/0x1D → `0x2C+objid+map+0+0`；item id 0x4B → 直接调游戏 `0x4AC2C0`；

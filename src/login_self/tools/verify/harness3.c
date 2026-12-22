@@ -55,7 +55,8 @@ static void __cdecl h_send(const char *fmt, ...)
     e->n = n;
 }
 
-static void __cdecl h_cast_rec(unsigned cont, unsigned objid, int flag);
+static unsigned cast_target_snapshot(void);
+void __cdecl h_cast_rec(unsigned cont, unsigned objid, int flag);
 asm(".text\n.globl _cast_thunk\n_cast_thunk:\n"
     "pushl %ecx\n"
     "pushl 12(%esp)\n"
@@ -75,7 +76,8 @@ void __cdecl h_cast_rec(unsigned cont, unsigned objid, int flag)
     e = &g_ev[g_nev++];
     memset(e, 0, sizeof(*e));
     strcpy(e->kind, "cast");
-    e->v[1] = cont; e->v[2] = objid; e->v[3] = (unsigned)flag; e->n = 4;
+    e->v[1] = cont; e->v[2] = objid; e->v[3] = (unsigned)flag;
+    e->v[4] = cast_target_snapshot(); e->n = 5;
 }
 
 static void __cdecl h_c2c0(void *item)
@@ -95,6 +97,10 @@ static void __cdecl h_c2c0(void *item)
 
 static unsigned g_shift = 0x1FC00000u;
 #define X(a) ((unsigned)((a) + g_shift))
+static unsigned cast_target_snapshot(void)
+{
+    return *(volatile unsigned *)(ULONG_PTR)X(0x008BF300);
+}
 static int map_fixed(unsigned addr, unsigned size)
 {
     unsigned base = addr & ~0xFFFFu;
@@ -427,8 +433,8 @@ static int scn_hpmp(void)
     press_home(); pump(700);
     if (find_ev("cast", 0, 0x4D2, NULL, &e)) {
         ok("洗魔 HP>0&&MP<999 触发 技能施放 心灵转换(0x4D2)");
-        if (e.v[3] != 1) fail("技能施放 flag 应为 1（否则游戏进入手动选目标路径）");
-        else ok("技能施放 flag=1（与原厂一致，自动目标/自身）");
+        if (e.v[3] != 1) fail("技能施放 flag 应为 1（原厂所有分支 push 1）");
+        else ok("技能施放 flag=1");
     } else { fail("未触发洗魔技能"); dump_ev(); }
     return g_fail;
 }
@@ -572,20 +578,43 @@ static int scn_aid(void)
 {
     /* 輔助：狀態图标字节 0 → 执行对应动作；右列表项来自 [State] ItemN */
     HINSTANCE dll; Ev e;
-    write_ini("[State]\r\nEnable=1\r\nNoIcon=0\r\nItem0=42_神圣疾走/M\r\n"
+    write_ini("[State]\r\nEnable=1\r\nNoIcon=0\r\nItem0=0_自我加速药水\r\n"
               "[OtherState]\r\nViewExp=0\r\nGrindStone=0\r\nPolymorphs=0,\r\nAntidote=0,\r\nHotkeyF1=0,\r\nHotkeyF2=0,\r\nHotkeyF3=0,\r\nHotkeyF4=0,\r\n");
-    add_skill("神圣疾走", 0x8001);
-    skill_count(g_nskills);
+    add_item("自我加速药水", 8001, 0x0E, 0x300, 0, 0);
+    inv_count(g_nitems);
     W8(X(0x008BF388) + 0) = 0;   /* 图标缺 → 续状态 */
     dll = LoadLibraryA("login.dll");
     if (!dll) { fail("LoadLibrary"); return 1; }
     press_home(); pump(300);
     pump(2000);               /* 辅助页 1810ms */
+    if (find_ev("send", 0x2C, 8001, NULL, &e)) ok("輔助: 图标为0 触发 自动续状态 自我加速药水");
+    else { fail("輔助续状态未触发"); dump_ev(); }
+    return g_fail;
+}
+
+static int scn_me(void)
+{
+    /* 輔助自動續狀態：/ME 技能施法时目标全局 0x8BF300 必须临时=玩家自身（原厂行为），调用后恢复 */
+    HINSTANCE dll; Ev e;
+    write_ini("[State]\r\nEnable=1\r\nNoIcon=0\r\nItem0=42_神圣疾走/ME\r\n"
+              "[OtherState]\r\nViewExp=0\r\nGrindStone=0\r\nPolymorphs=0,\r\nAntidote=0,\r\nHotkeyF1=0,\r\nHotkeyF2=0,\r\nHotkeyF3=0,\r\nHotkeyF4=0,\r\n");
+    add_skill("神圣疾走", 0x8001);
+    skill_count(g_nskills);
+    W32(X(0x008BF300)) = 0;      /* 无当前目标 */
+    W8(X(0x008BF388) + 0) = 0;   /* 图标缺 → 续状态 */
+    dll = LoadLibraryA("login.dll");
+    if (!dll) { fail("LoadLibrary"); return 1; }
+    press_home(); pump(300);
+    pump(2000);
     if (find_ev("cast", 0, 0x8001, NULL, &e)) {
-        ok("輔助: 图标为0 触发 自动续状态 神圣疾走/M");
-        if (e.v[3] != 1) fail("自动续状态技能 flag 应为 1（否则要手动选目标）");
-        else ok("自动续状态技能 flag=1（自动给自己/目标）");
-    } else { fail("輔助续状态未触发"); dump_ev(); }
+        ok("輔助: /ME 图标为0 触发 神圣疾走/ME 施法");
+        if (e.v[3] != 1) fail("施法 flag 应为 1");
+        else ok("施法 flag=1");
+        if (e.v[4] != (unsigned)(ULONG_PTR)g_player) fail("施法时目标未临时设为玩家自身（会弹手动选目标）");
+        else ok("施法时目标全局=玩家自身");
+        if (W32(X(0x008BF300)) != 0) fail("调用后原目标未恢复");
+        else ok("调用后原目标已恢复(0)");
+    } else { fail("/ME 续状态未触发施法"); dump_ev(); }
     return g_fail;
 }
 
@@ -683,6 +712,7 @@ int main(int argc, char **argv)
     else if (!strcmp(g_scn, "info")) r = scn_info();
     else if (!strcmp(g_scn, "other")) r = scn_other_opts();
     else if (!strcmp(g_scn, "aid")) r = scn_aid();
+    else if (!strcmp(g_scn, "me")) r = scn_me();
     else if (!strcmp(g_scn, "fkey")) r = scn_fkey();
     else if (!strcmp(g_scn, "shot")) r = scn_shot();
     else { printf("unknown scenario %s\n", g_scn); return 2; }
