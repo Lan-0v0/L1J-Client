@@ -6,5 +6,5 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 OUT="${1:-$HERE/Mss32.dll}"
 : "${MINGW:=D:/l1log/tc/mingw32/bin}"
 export PATH="$MINGW:$PATH"
-"$MINGW/gcc.exe" -shared -O2 -s -Wall -Wextra -o "$OUT" "$HERE/src/mss32_self.c" "$HERE/mss32.def"
+"$MINGW/gcc.exe" -shared -O2 -s -Wall -Wextra -I"$HERE/src" -o "$OUT" "$HERE/src/mss32_self.c" "$HERE/mss32.def" -lwinmm
 ls -la "$OUT"

@@ -7,11 +7,13 @@
 
 构建步骤:
   1) TW13032701.bin —— tools/unpack/build.py 读 tools/unpack/oepdump/oep_clean.bin（已入库）
-     + data/calls_new.json / data/slot_map.json，产出 9,159,168 B md5 4883a70e...
+     + data/calls_new.json / data/slot_map.json，产出 9,159,168 B 基线 md5 4883a70e...；
+     随后自动施加 tools/client_patches/tw_bin/tooltip_zh_nop.py（悬浮窗中文 6 字节 NOP），
+     最终 md5 19ebdaff...（与部署目录一致）
   2) Login.exe —— src/launcher（Rust）用 tools/win7/build-win7.sh 构建（i686-win7-windows-gnu）
      构建目录必须在纯 ASCII 路径（-Z build-std 经 GNU ld 处理不了中文路径），脚本自动拷到临时 ASCII 目录。
   3) login.dll —— src/login_self（纯 Win32，mingw32 gcc）编译自研 login.dll（LinHelperZ v2）
-  4) Mss32.dll / libpng13.dll / zlib1.dll —— src/mss32_self 自研兼容库 + src/third_party（zlib 1.2.13 / libpng 1.2.13 开源）
+  4) Mss32.dll / libpng13.dll / zlib1.dll —— src/mss32_self 自发声兼容库（waveOut + minimp3）+ src/third_party（zlib 1.2.13 / libpng 1.2.13 开源）
 
 环境变量:
   MINGW  mingw32 bin 目录（默认 D:/l1log/tc/mingw32/bin）
@@ -27,7 +29,8 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-EXPECT_BIN_MD5 = '4883a70e87a95dce72f29deddc8e58f0'
+BASE_BIN_MD5 = '4883a70e87a95dce72f29deddc8e58f0'
+EXPECT_BIN_MD5 = '19ebdaff727f0d451940b5e70536140b'
 MINGW = os.environ.get('MINGW', r'D:/l1log/tc/mingw32/bin')
 
 
@@ -55,9 +58,16 @@ def build_game(out):
     if r.returncode != 0 or not out_bin.is_file():
         raise SystemExit('build.py 失败')
     got = md5(out_bin)
+    if got != BASE_BIN_MD5:
+        raise SystemExit('基线重建 md5 不符: %s (期望 %s)' % (got, BASE_BIN_MD5))
+    nop = ROOT / 'tools' / 'client_patches' / 'tw_bin' / 'tooltip_zh_nop.py'
+    r = subprocess.run([sys.executable, str(nop), '--file', str(out_bin)])
+    if r.returncode != 0:
+        raise SystemExit('tooltip_zh_nop.py 失败')
+    got = md5(out_bin)
     if got != EXPECT_BIN_MD5:
-        raise SystemExit('重建 md5 不符: %s (期望 %s)' % (got, EXPECT_BIN_MD5))
-    log('   OK %s  %d B  md5 %s' % (out_bin.name, out_bin.stat().st_size, got))
+        raise SystemExit('打完客户端补丁 md5 不符: %s (期望 %s)' % (got, EXPECT_BIN_MD5))
+    log('   OK %s  %d B  md5 %s (含 tooltip NOP)' % (out_bin.name, out_bin.stat().st_size, got))
 
 
 def build_launcher(out, prebuilt):
@@ -140,7 +150,7 @@ def build_open_deps(out):
     log('== [4/4] 构建开源兼容依赖 Mss32.dll / libpng13.dll / zlib1.dll')
     env = dict(os.environ)
     env['PATH'] = MINGW + os.pathsep + env.get('PATH', '')
-    # 1) 自研 Mss32.dll（Miles 兼容静音实现）
+    # 1) 自研 Mss32.dll（Miles 兼容真实发声：waveOut + WAV/MP3）
     ms_dir = ROOT / 'src' / 'mss32_self'
     r = subprocess.run(['bash', str(ms_dir / 'build.sh'), str(out / 'Mss32.dll')], cwd=str(ms_dir), env=env)
     if r.returncode != 0:

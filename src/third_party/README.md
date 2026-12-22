@@ -11,4 +11,4 @@
 - 产物导出：`zlib1.dll`（标准 zlib 导出）与 `libpng13.dll`（libpng 1.2.13 全部导出，含旧名 `png_check_sig`，
   覆盖游戏导入的 23 个 `png_*` 入口）。
 - 构建：`bash src/third_party/build.sh [输出目录]`
-- 相关自研替代：`src/mss32_self/`（Miles Sound System 兼容静音库）、`src/login_self/`（自研 login.dll + LinHelperZ）。
+- 相关自研替代：`src/mss32_self/`（Miles Sound System 兼容真实发声库：waveOut + WAV/MP3/minimp3）、`src/login_self/`（自研 login.dll + LinHelperZ）。

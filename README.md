@@ -4,7 +4,7 @@
 游戏本体全量反编译（17,057 函数）、脱壳重建工具链、资源容器工具、自研启动器（Rust）完整源码，
 全部以源码 / 可复现脚本给出。
 
-> 版本：2026-12-21（login.dll v13；修复 LinHelperZ 显示 / dgVoodoo 三件套）
+> 版本：2026-12-23（2026-12-22 客户端补丁已同步；`Mss32.dll` 真实发声（waveOut + WAV/MP3）；login.dll v13）
 
 | 项 | 现状 |
 |---|---|
@@ -12,8 +12,8 @@
 | 与原版一致性 | 与原版基线截图逐像素比对：公告框外 **0 像素差**，框内 76,968 px 差异仅来自公告滚动相位；带 1200×900 窗口模式 `lineage.cfg` 时窗口 1206×929（客户区 1200×900，PE 头 5.0 修复后的边框度量），无 `lineage.cfg` 时与原版一样以 1920×1080 全屏打开；标题栏 Lineage 红标、公告字色/行距一致 |
 | 启动链 | 自研 `Login.exe`（Rust）直启 `TW13032701.bin <十进制IP>`，等登录前阶段后**劫持主线程** `LoadLibraryW(login.dll)`（主线程 DllMain 才装得上 LinHelperZ 的 Home 钩子）；**厂商登录器外壳 `login_old.exe` / `quiet.dll` / `servers.ini` 已退役** |
 | login.dll | 已替换为自研 `src/login_self/` **v13**（69,120 B / md5 `1623ea269996545ac819237dd9b00fba`，清理 v10/v11 调试残留，显示路径与 v9 一致）：0x5EB8F7 明文登录钩子；LinHelperZ 界面=原版 DLGTEMPLATEEX 模板；**功能层按厂商反编译逐项校准**：主窗 owner=游戏窗（无 TOPMOST/TOOLWINDOW，同厂商 CDialog::Create）、各页独立窗口定时器（1/2/3/4/5/7/10）、列表 LB_INSERTSTRING 保持字典原序、喝水 row0 特殊判定/row1-5 阈值、輔助自動續狀態读右列表 2007、變身(0x8BF388[0x27]+gfx 对比+變形卷軸/G=第二段)、解毒(+0x20==0x20)、磨刀石、刪物(先溶解後刪除)、喊話(聊天包，間隔默认2不落盘)、其他页仅 Option1/5/6/7 生效、定時(每秒计数/重計=清零并立即执行/前置检查) |
-| 其他闭源件 | 已全部移出部署目录：`Mss32.dll`→自研 `src/mss32_self`（静音兼容，23 个 `AIL_*` 导出）；`libpng13.dll`/`zlib1.dll`→`src/third_party` 开源源码自编译；`ddraw/D3DImm/dgVoodoo`、`IJL15`、`mssmp3.asi`、`npkcrypt/Oreans/RegLin`、`msvcp100/110` 等已移除；仅保留 `Microsoft.VC90.CRT`（游戏静态导入的 MS 运行库） |
-| 客户端安装目录 | `E:/天堂备份文件/自研客户端`（当前部署 `TW13032701.bin` = md5 `4883a70e…`，`Login.exe` = 2,824,704 B / md5 `42fdc6f5da4639fd68d35e7e5213f6d5`，对应 `src/launcher`（双开上限 2 + 中文提示）） |
+| 其他闭源件 | 已全部移出部署目录：`Mss32.dll`→自研 `src/mss32_self`（**真实发声**：waveOut 44100/16bit/立体声 + WAV/MP3 解码 + 23 个 `AIL_*` 导出，MP3 用公有领域 minimp3）；`libpng13.dll`/`zlib1.dll`→`src/third_party` 开源源码自编译；`ddraw/D3DImm/dgVoodoo`、`IJL15`、`mssmp3.asi`、`npkcrypt/Oreans/RegLin`、`msvcp100/110` 等已移除；仅保留 `Microsoft.VC90.CRT`（游戏静态导入的 MS 运行库） |
+| 客户端安装目录 | `E:/天堂备份文件/自研客户端`（当前部署 `TW13032701.bin` = md5 `19ebdaff727f0d451940b5e70536140b` = 基线 `4883a70e…` + 悬浮窗中文 NOP 6 字节补丁；`Mss32.dll` = 50,176 B / md5 `8371c21b…`；`Login.exe` = 2,824,704 B / md5 `42fdc6f5da4639fd68d35e7e5213f6d5`；`login.dll` = md5 `1623ea26…`；`Tile.Pak`/`Text.pak` 已打时长/文本补丁，见 `docs/07`） |
 | 部署配置 | `launcher.json`（仓库根目录留有一份与部署一致的副本；`public_key` 与 `src/launcher/keys/ed25519-signing.pub` 一致） |
 
 ---
@@ -26,7 +26,7 @@ docs/            架构总览、脱壳与重建、资源格式、启动与登录
 src/
   game/          游戏本体全量反编译 C（17,057 函数，Ghidra 导出，按 64KB 地址段分文件 + functions.tsv 索引）
   login_self/    自研 login.dll v13（纯 Win32：0x5EB8F7 明文登录钩子 + 原版对话框模板 LinHelperZ + 完整功能层（动作引擎/喝水/自動續狀態/狀態/刪物/喊話/其他 7 补丁/定時/热键））
-  mss32_self/    自研 Mss32.dll 兼容库（Miles 静音实现，23 个 AIL_* 导出）
+  mss32_self/    自研 Mss32.dll 兼容库（真实发声：waveOut + WAV/MP3(minimp3)，23 个 AIL_* 导出）
   third_party/   开源源码副本：zlib 1.2.13 / libpng 1.2.13（自编译 zlib1.dll / libpng13.dll）
   login_old/     厂商登录器 login_old.exe 反编译（已退役，仅作历史/参考）
   login_dll/     厂商 login.dll / login_old.dll 反编译（阶段 2 自研替换的参考）
@@ -36,6 +36,8 @@ src/
   launcher/      自研启动器完整源码（Rust，与 l1j-launcher 仓库 main 同步：直启链 + 更新 + 选区 + l1pak）
 tools/
   build_client.py  一键从仓库源码构建全套（TW13032701.bin / Login.exe / login.dll / Mss32.dll / libpng13.dll / zlib1.dll / launcher.json）并可 --install 装入客户端目录
+  client_patches/ 2026-12-22 客户端补丁：TW 悬浮窗 NOP(tooltip_zh_nop.py)、Tile XML 时长(tile_xml/)、Text 文本(text/)
+  client_perf/    掉落物标签性能优化实验源码/基准（已回退未部署，见 docs/08）
   unpack/        脱壳与无壳重建工具链（OEP 干净转储 → 调用点重映射 → 组装 PE）+ 数据表（oepdump/oep_clean.bin 已入库）
   ghidra/        Ghidra headless 反编译脚本
   resource/      资源容器（Sprite/Tile/Text pak+idx、map s32）解析工具（l1eat / paktools / pakcore）
@@ -160,11 +162,17 @@ JAVA_HOME=<jdk11> <ghidra>/support/analyzeHeadless.bat <projDir> <proj> \
 > python tools/build_client.py --out dist_client --install E:/天堂备份文件/自研客户端   # 再复制进已有客户端目录（资源保留）
 > ```
 >
-> - `TW13032701.bin`：`tools/unpack/build.py` 读**已入库的** `tools/unpack/oepdump/oep_clean.bin`（9,113,600 B）重建，md5 自检 `4883a70e…`；
+> - `TW13032701.bin`：`tools/unpack/build.py` 读**已入库的** `tools/unpack/oepdump/oep_clean.bin`（9,113,600 B）重建基线 md5 `4883a70e…`，随后自动跑 `tools/client_patches/tw_bin/tooltip_zh_nop.py` 打 6 字节 NOP，最终 md5 `19ebdaff…`（= 部署目录）；
 > - `Login.exe`：`src/launcher`（Rust，`tools/win7/build-win7.sh`，脚本自动拷到 ASCII 临时目录；设 `L1J_LAUNCHER_WORK=<温热的 launcher 构建目录>` 可复用 target 缓存）；
 > - `login.dll`：`src/login_self`（mingw32 gcc，见 `src/login_self/README.md`；v13 LinHelperZ，登录走游戏原生）；
-> - `Mss32.dll`：`src/mss32_self`（静音兼容）；`libpng13.dll`/`zlib1.dll`：`src/third_party` 开源源码自编译。
+> - `Mss32.dll`：`src/mss32_self`（**真实发声**，waveOut + WAV/MP3/minimp3；不加载原厂闭源库）；`libpng13.dll`/`zlib1.dll`：`src/third_party` 开源源码自编译。
 > - 复现可选跑 `fix_slots.py`：`data/calls_new.json` 已应用 35 个槽位修正，再跑会对不上旧断言，**不需要也不应重跑**。
+>
+> **2026-12-22 客户端资源补丁**（部署目录已应用；`build_client.py` 不含大资源包，脚本需对客户端目录执行，先关游戏/登录器）：
+> - `Tile.Pak` 的 `effectlist2-h.xml` 9 个状态时长槽位对齐服务端（`tools/client_patches/tile_xml/`）；
+> - `Text.pak` 帮助页/`spelldur.tbl`/`spellexdesc-h.tbl`/多语言页文本对齐（`tools/client_patches/text/`）；
+> - 悬浮窗标题中文 NOP 已含在 `build_client.py` 构建步骤中。
+> - 详见 `docs/07_客户端补丁_状态时长与悬浮窗_20261222.md`；性能优化实验未部署见 `docs/08`。
 
 ---
 
@@ -178,5 +186,7 @@ JAVA_HOME=<jdk11> <ghidra>/support/analyzeHeadless.bat <projDir> <proj> \
 | `docs/03_启动与登录链.md` | 自研直启链的实现细节、阶段状态、验证记录 |
 | `docs/04_逆向方法论与踩坑.md` | 2026-10-11 历史记录（结论已被 01 取代，保留作方法论参考） |
 | `docs/05_保护件vxd.md` | `npkcrypt.vxd` / `Oreans.vxd`（16 位 LE 驱动） |
+| `docs/07_客户端补丁_状态时长与悬浮窗_20261222.md` | Tile XML 时长对齐、Text 文本对齐、悬浮窗中文 NOP 修复（已部署） |
+| `docs/08_客户端性能优化_掉落物标签_20261222.md` | 掉落物标签像素等价缓存优化（已实现、实机崩溃已回退，根因与修复方向） |
 | `tools/unpack/README.md` | 重建工具链使用说明与数据表 |
 | `src/launcher/README.md` | 自研启动器说明（更新通道、清单结构、构建方法） |
