@@ -37,7 +37,7 @@ src/
 tools/
   build_client.py  一键从仓库源码构建全套（TW13032701.bin / Login.exe / login.dll / Mss32.dll / libpng13.dll / zlib1.dll / launcher.json）并可 --install 装入客户端目录
   client_patches/ 2026-12-22 客户端补丁：TW 悬浮窗 NOP(tooltip_zh_nop.py)、Tile XML 时长(tile_xml/)、Text 文本(text/)
-  client_perf/    掉落物标签性能优化实验源码/基准（已回退未部署，见 docs/08）
+  client_perf/    掉落物标签像素等价缓存优化（2026-12-23 已部署，见 docs/08）
   unpack/        脱壳与无壳重建工具链（OEP 干净转储 → 调用点重映射 → 组装 PE）+ 数据表（oepdump/oep_clean.bin 已入库）
   ghidra/        Ghidra headless 反编译脚本
   resource/      资源容器（Sprite/Tile/Text pak+idx、map s32）解析工具（l1eat / paktools / pakcore）

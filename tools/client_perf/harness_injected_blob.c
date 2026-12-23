@@ -161,7 +161,8 @@ int main(void) {
     printf("surf=%p\n", surf);
     HFONT font = CreateFontA(12, 0, 0, 0, 400, 0, 0, 0, 0x86, 0, 0, 0, 0, NULL);
     FL(0x7a8b54) = (unsigned int)(uintptr_t)font;
-    FN_OPT opt_label = (FN_OPT)(0x22000000u + 0x1070u), opt_text = (FN_OPT)(0x22000000u + 0x10c0u);
+    /* 入口偏移与 client_perf_meta.txt 同步：opt_label_draw=0x781090 -> +0x1090, opt_text_draw=0x7810e0 -> +0x10e0 */
+    FN_OPT opt_label = (FN_OPT)(0x22000000u + 0x1090u), opt_text = (FN_OPT)(0x22000000u + 0x10e0u);
 
     /* labels: real GBK strings, overlap, clipping, multiple colors */
     struct { const char *s; int x, y; unsigned short c; } L[] = {

@@ -1,6 +1,4 @@
-> **状态（2026-12-23）：实验性，未部署/已回退。** 实机进游戏在 `0x7803bc` 读取状态区 `.shell` 崩溃（见 `docs/08_客户端性能优化_掉落物标签_20261222.md`）；部署的 `TW13032701.bin` 已是 `pre_perf`（仅含悬浮窗 NOP 补丁）。修复方向：状态区迁到 `.text` 洞尾 `0x781200` 并加自检回退。
-
-# 客户端性能优化：掉落物标签 / NPC 名（像素等价缓存，2026-12-22）
+# 客户端性能优化：掉落物标签 / NPC 名（像素等价缓存，2026-12-22 / 状态区修复 2026-12-23）
 
 ## 文件
 
@@ -9,7 +7,7 @@
 | `client_perf_label_cache.c` | 注入到 `TW13032701.bin` 的 C 源码（`opt_label_draw` / `opt_text_draw`，固定地址、无 CRT 依赖） |
 | `client_perf_link.ld` | 链接脚本：把代码/常量合并到 `.text` VA `0x780000` |
 | `build_client_perf_blob.sh` | 重新编译生成 `client_perf_label_cache.bin`（MinGW i686 gcc 16.2 + ld + objcopy） |
-| `client_perf_label_cache.bin` | 注入代码 blob（4,488 B，入口 `opt_label_draw` 在 +0x1070、`opt_text_draw` 在 +0x10c0） |
+| `client_perf_label_cache.bin` | 注入代码 blob（4,520 B，入口 `opt_label_draw=0x781090`、`opt_text_draw=0x7810e0`；地址见 `client_perf_meta.txt`） |
 | `apply_client_perf_patch.py` | 打补丁/状态/回滚/生成副本（`--status` / `--apply` / `--restore` / `--out FILE`） |
 | `bench_label_cache.c` | 像素等价 + 性能基准源码（真实客户端 `ddraw.dll`，800×684 RGB565） |
 | `harness_injected_blob.c` | 离线注入代码验证：把最终 blob 重定位进独立测试进程，直调 `opt_label_draw`/`opt_text_draw`，与原始绘制逐字节对比并计时 |
@@ -32,13 +30,13 @@
 | VA | 原指令 | 改为 | 说明 |
 |---|---|---|---|
 | `0x4e54b9` `0x4e54f6` `0x4e552b` `0x4e5568` | `call 0x547050` | `90`×5 | 掉落物 4 条框线改由新入口画（压栈/清栈保留） |
-| `0x4e55cf` `0x4e561f` `0x4e565f` | `call 0x46c9e0` | `call 0x781030` | 掉落物标签文字 3 个颜色分支（框线+文字） |
-| `0x4e586d` `0x4e5989` `0x4e59cd` | `call 0x46c9e0` | `call 0x781080` | NPC/角色名循环 3 个分支（纯文字） |
+| `0x4e55cf` `0x4e561f` `0x4e565f` | `call 0x46c9e0` | `call 0x781090` | 掉落物标签文字 3 个颜色分支（框线+文字） |
+| `0x4e586d` `0x4e5989` `0x4e59cd` | `call 0x46c9e0` | `call 0x7810e0` | NPC/角色名循环 3 个分支（纯文字） |
 
 - 代码区：`.text` 空闲零区 VA `0x780000`（原内容全 0，写入 4,488 B）。
-- 状态区：`.shell` 未使用零区 VA `0xCB0200`（文件偏移 `0x8AF400`，首次调用 `VirtualAlloc` 分配 1024 槽缓存元数据/临时 DIB）。
+- 状态区：`.text` 代码洞尾部零区 VA `0x781200`（RWX，随 exe 映射；文件内全零、无引用；初始化含写入-回读自检）。
 - 改前基线备份：`_backup/client_exe_perf_20261222/TW13032701.bin.pre_perf`（sha256 `4d37f82e…`）。
-- 补丁后 sha256：`90ff2b722e714acbdf11d03a093c4dc03dfb24e709c37b69e5d2bda248ba2aae`。
+- 补丁后 sha256：`6ce2a0bb468d02ca183e4f4e0635350f39678df78a22a91e5e663732327cb110`（v2，状态区迁 `.text` 0x781200）。
 
 ## 基准结果（本机实测，2026-12-22）
 

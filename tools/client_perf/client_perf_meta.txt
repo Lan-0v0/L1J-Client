@@ -1,0 +1,5 @@
+size=0x11a8
+opt_label_draw=0x781090
+opt_text_draw=0x7810e0
+opt_common=0x780160
+fallback_any=0x780000

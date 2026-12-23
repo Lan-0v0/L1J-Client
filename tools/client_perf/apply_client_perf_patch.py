@@ -16,7 +16,7 @@ L1J-CN 客户端掉落物标签绘制性能补丁（像素等价缓存版）
      调用方 add esp,0x18 照常清栈。边框改由新入口在锁表面后按原坐标/颜色画。
   3. 把该循环 3 个 FUN_0046c9e0 文本调用（VA 4e55cf / 4e561f / 4e565f）
      改成 call opt_label_draw（参数完全一致）。
-  4. 状态区使用 .shell 零区 VA 0xcb0200（仅运行时写入，首次调用初始化）。
+  4. 状态区使用 .text 代码洞尾部零区 VA 0x781200（RWX，随 exe 映射；不再使用 .shell）。
 
 校验：新入口对每个标签保持原像素、原叠放顺序、原 DDraw 出界矩形拒绝规则、
       原文本描边次序；异常/锁失败/非 936/非 565/含转义符/超长时回退原绘制路径。
@@ -27,12 +27,31 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CLIENT_EXE = r"E:\天堂备份文件\自研客户端\TW13032701.bin"
 PRE_PERF_BAK = r"D:\Game\天堂\_backup\client_exe_perf_20261222\TW13032701.bin.pre_perf"
 BLOB = os.path.join(HERE, "client_perf_label_cache.bin")
+META = os.path.join(HERE, "client_perf_meta.txt")
 
 VA2FO = 0x400e00              # VA - VA2FO = file offset (.text raw 0x200 <-> VA 0x401000)
 CODE_VA = 0x780000
-ENTRY_LABEL_VA = 0x781070      # nm: _opt_label_draw offset 0x1070
-ENTRY_TEXT_VA = 0x7810c0       # nm: _opt_text_draw offset 0x10c0
-STATE_VA = 0xcb0200
+STATE_VA = 0x781200           # .text 代码洞尾部零区（RWX，随 exe 映射；原 .shell 区被客户端占用会崩）
+STATE_LEN = 0x100
+ENTRY_LABEL_VA = 0x781090     # 由 client_perf_meta.txt 给出（重建后自动更新）
+ENTRY_TEXT_VA = 0x7810e0
+
+
+def load_meta():
+    global ENTRY_LABEL_VA, ENTRY_TEXT_VA
+    if os.path.exists(META):
+        kv = {}
+        for ln in open(META, encoding="ascii"):
+            ln = ln.strip()
+            if "=" in ln:
+                k, v = ln.split("=", 1)
+                kv[k.strip()] = int(v, 16)
+        if "opt_label_draw" in kv:
+            ENTRY_LABEL_VA = kv["opt_label_draw"]
+        if "opt_text_draw" in kv:
+            ENTRY_TEXT_VA = kv["opt_text_draw"]
+        return kv
+    return {}
 BOX_CALLS = [0x4e54b9, 0x4e54f6, 0x4e552b, 0x4e5568]
 TEXT_CALLS = [0x4e55cf, 0x4e561f, 0x4e565f]
 NPC_TEXT_CALLS = [0x4e586d, 0x4e5989, 0x4e59cd]  # 主渲染 NPC/角色名循环的 3 个 0x46c9e0 调用
@@ -48,9 +67,14 @@ def va2fo(va):
 
 
 def load_blob():
+    meta = load_meta()
     data = open(BLOB, "rb").read()
-    assert len(data) == 0x1188, ("blob size unexpected", len(data))
-    assert data[0x1070:0x1074] == bytes.fromhex("55575653") and data[0x10c0:0x10c4] == bytes.fromhex("55575653")
+    if "size" in meta:
+        assert len(data) == meta["size"], ("blob size unexpected", len(data))
+    assert CODE_VA + len(data) <= STATE_VA, ("blob overlaps state", len(data))
+    for ent in (ENTRY_LABEL_VA, ENTRY_TEXT_VA):
+        off = ent - CODE_VA
+        assert data[off:off + 4] == bytes.fromhex("55575653"), ("entry prologue mismatch", hex(ent))
     return data
 
 
@@ -71,9 +95,11 @@ def status(path=CLIENT_EXE):
         c = b[va2fo(va):va2fo(va) + 5]
         tgt = va + 5 + struct.unpack("<i", c[1:5])[0] if c[0] == 0xE8 else None
         print("npc  %08x: %s -> %s" % (va, c.hex(), hex(tgt) if tgt else "?"))
-    print("blob installed:", cur_blob == blob, " code cave zero outside:", all(x == 0 for x in b[va2fo(CODE_VA) + len(blob):va2fo(CODE_VA) + len(blob) + 64]))
-    st = b[va2fo(STATE_VA) & 0xFFF if False else 0x8AF400:0x8AF400 + 0x40]
-    print("state area static zero:", all(x == 0 for x in st))
+    print("blob installed:", cur_blob == blob)
+    gap = b[va2fo(CODE_VA) + len(blob):va2fo(STATE_VA)]
+    print("gap after blob zero:", all(x == 0 for x in gap))
+    st = b[va2fo(STATE_VA):va2fo(STATE_VA) + STATE_LEN]
+    print("state area (%08x, %d B) zero: %s" % (STATE_VA, STATE_LEN, all(x == 0 for x in st)))
 
 
 def make_patched(base_bytes, blob):
@@ -82,9 +108,9 @@ def make_patched(base_bytes, blob):
     existing = bytes(b[fo:fo + len(blob)])
     if any(existing):
         assert existing[:3] == b"\x83\xec\x40" or existing[:4] == b"\x55\x57\x56\x53", "code cave occupied by unknown data"
-    # ensure state area zero (static file)
-    sf = 0x8AF200 + (STATE_VA - 0xCB0000)
-    assert all(x == 0 for x in b[sf:sf + 0x100]), "state area not zero"
+    # ensure state area zero (static file, .text cave tail)
+    sf = va2fo(STATE_VA)
+    assert all(x == 0 for x in b[sf:sf + STATE_LEN]), "state area not zero"
     b[fo:fo + len(blob)] = blob
     for va in BOX_CALLS:
         o = va2fo(va)
