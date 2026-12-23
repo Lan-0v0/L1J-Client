@@ -656,6 +656,35 @@ pub fn launch_game(client: &Path, exe_name: &str) -> Result<(), String> {
     }
 }
 
+/// 直接拉起游戏主程序（带服务器 IP 十进制整数参数 + 可选端口作为第 2 个参数）。
+///
+/// 游戏本体只解析第 1 个位置参数（IP 十进制），第 2 个位置参数会被忽略；
+/// `login.dll` 在初始化时读取命令行第 3 个 token（端口）并写入游戏连接端口全局
+/// `0x7667A4`（默认 2000），从而实现 2001 等非默认端口直连。
+pub fn launch_game_with_ip_port(
+    client: &Path,
+    exe_name: &str,
+    ip: &str,
+    port: Option<u16>,
+) -> Result<(), String> {
+    let resolved = resolve_ipv4(ip)?;
+    let arg = ip_to_int(&resolved).ok_or_else(|| format!("IP 格式非法: {}", ip))?;
+    let args = match port {
+        Some(p) if p != 0 => format!("{} {}", arg, p),
+        _ => arg.to_string(),
+    };
+    #[cfg(windows)]
+    {
+        imp::run(client, exe_name, &args)
+    }
+    #[cfg(not(windows))]
+    {
+        let _ = (client, exe_name, arg);
+        let _ = args;
+        Err("仅支持 Windows".into())
+    }
+}
+
 /// 直接拉起游戏主程序（带服务器 IP 十进制整数参数）。
 /// 允许配置里填域名：先解析成 IPv4，再转十进制。
 pub fn launch_game_with_ip(client: &Path, exe_name: &str, ip: &str) -> Result<(), String> {

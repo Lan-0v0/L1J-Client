@@ -57,6 +57,7 @@ static unsigned SH(unsigned a) { return a + g_addr_shift; }
 #define ADDR_BUFF_FLAG_EFF  SH(0x008BF568u)  /* 狀態效果标志数组（圖示消失选项用） */
 #define ADDR_CAST_SKILL     SH(0x0056F410u)  /* 游戏：施放技能(容器, objid, flag) */
 #define ADDR_TARGET_PTR     SH(0x008BF300u)  /* 游戏：当前选择的目标对象指针（原厂表 +0x40） */
+#define ADDR_CONNECT_PORT   SH(0x007667A4u)  /* 游戏：登录连接端口(u32，默认 0x7D0=2000；登录器传第2参数时改写) */
 #define ADDR_SEND_PKT_FMT   SH(0x00566EE0u)  /* 游戏：按格式组包并发送 */
 #define ADDR_USE_SPECIAL      SH(0x004AC2C0u)  /* 游戏：特例 item id==0x4B 的使用入口 */
 #define ADDR_ACT_GATE         SH(0x009DFAD4u)  /* 游戏：行动延迟时间戳（现在<该值则不能动作） */
@@ -2384,6 +2385,55 @@ __attribute__((used)) void __cdecl login_hook_c(unsigned int ebp_val)
     ((send_fn)(ULONG_PTR)ADDR_SEND_PACKET)("cssddddddd", 0x39, acct, pwd, ip, 0, d0, d1, d2, d3, 0x1F);
 }
 
+#ifndef LHZ_TEST_VERIFY
+/* 启动器把选中区服端口作为命令行第 3 个 token 传给游戏（第 2 个 token 是 IP 十进制）。
+ * 游戏本体只用默认端口 2000（全局 0x7667A4），这里在注入后把它改写为选中区端口，
+ * 以支持 2001 等非默认端口直连；命令行没有端口时保持默认 2000 不动。 */
+static void apply_launcher_port(void)
+{
+    const wchar_t *p = GetCommandLineW();
+    wchar_t tok[64];
+    int argi = 0, len = 0;
+    wchar_t *endp = NULL;
+    unsigned long v;
+    if (!p) return;
+    while (*p) {
+        wchar_t ch;
+        while (*p == L' ' || *p == L'\t') ++p;
+        if (!*p) break;
+        len = 0;
+        if (*p == L'"') {
+            ++p;
+            while (*p && *p != L'"') {
+                if (len < 63) tok[len++] = *p;
+                ++p;
+            }
+            if (*p == L'"') ++p;
+        } else {
+            while (*p && *p != L' ' && *p != L'\t') {
+                if (len < 63) tok[len++] = *p;
+                ++p;
+            }
+        }
+        tok[len] = 0;
+        if (argi == 2) {
+            ch = tok[0];
+            if (len > 0 && len <= 5 && ch >= L'0' && ch <= L'9') {
+                v = wcstoul(tok, &endp, 10);
+                if (endp && *endp == 0 && v >= 1 && v <= 65535) {
+                    if (!IsBadWritePtr((void *)(ULONG_PTR)ADDR_CONNECT_PORT, 4)) {
+                        *(volatile unsigned *)(ULONG_PTR)ADDR_CONNECT_PORT = (unsigned)v;
+                        dbg_logf(L"server port from cmdline: %lu", v);
+                    }
+                }
+            }
+            break;
+        }
+        ++argi;
+    }
+}
+#endif
+
 static void install_login_hook(void)
 {
     static const unsigned char orig[5] = { 0x6A, 0x38, 0x6A, 0x00, 0x8D };
@@ -2422,6 +2472,9 @@ BOOL WINAPI DllMain(HINSTANCE hinst, DWORD reason, LPVOID reserved)
         dbg_logf(L"DllMain attach tid=%lu dir=%s", GetCurrentThreadId(), g_dir);
 #ifdef LHZ_TEST_VERIFY
         if (g_addr_shift == 0)
+#endif
+#ifndef LHZ_TEST_VERIFY
+        apply_launcher_port();
 #endif
         install_login_hook();
         InitializeCriticalSection(&g_cs);

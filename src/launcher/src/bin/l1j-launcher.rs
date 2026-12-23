@@ -337,8 +337,8 @@ fn do_launch(cfg: &Config, client: &Path) -> Result<(), String> {
                 Some(a) if !a.trim().is_empty() => {
                     l1j_launcher::launch::launch_game_with_args(client, &cfg.game_exe, a.trim())
                 }
-                _ => l1j_launcher::launch::launch_game_with_ip(
-                    client, &cfg.game_exe, &cfg.servers[pick].ip),
+                _ => l1j_launcher::launch::launch_game_with_ip_port(
+                    client, &cfg.game_exe, &cfg.servers[pick].ip, cfg.servers[pick].port),
             };
         }
         if !cfg.servers.is_empty() {
@@ -356,7 +356,7 @@ fn do_launch(cfg: &Config, client: &Path) -> Result<(), String> {
                 Some(i) => {
                     let sv = &cfg.servers[i];
                     log_line(&format!("选中: {} ip={} port={:?}", sv.name, sv.ip, sv.port));
-                    launch::launch_game_with_ip(client, &cfg.game_exe, &sv.ip)
+                    launch::launch_game_with_ip_port(client, &cfg.game_exe, &sv.ip, sv.port)
                 }
                 None => Err("未选择区服".into()),
             };

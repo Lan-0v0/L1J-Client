@@ -1,4 +1,4 @@
-# login_self —— 自研 login.dll（v15：原版对话框模板复刻界面 + 开源登录协议）
+# login_self —— 自研 login.dll（v16：原版对话框模板复刻界面 + 开源登录协议）
 
 ## 背景
 
@@ -14,6 +14,16 @@
 - 自研 `login.dll` v3 全部开源实现这两件事。由 `Login.exe` 主线程劫持加载（`launch.rs`），
   DllMain 装登录钩子并在当前线程装 `WH_KEYBOARD` 钩子（Home 开/关窗口，F1–F4 可配置动作）。
 
+
+## v16：支持非默认端口选区（2001 合区）直连（2026-12-23）
+
+- **根因**：`Login.exe` 拉起游戏时只传 IP 十进制参数，没传 `servers[].port`；游戏本体连接端口是全局
+  `0x7667A4`（默认 `0x7D0`=2000），所以两个区都连 2000，无法登 2001。
+- **修法**：`launch.rs` 新增 `launch_game_with_ip_port`，命令行改为 `<IP十进制> <port>`（游戏本体解析到第 2 个
+  位置参数会直接 break，纯属忽略不漏写）；`login_self.c` DllMain 里 `apply_launcher_port()` 读命令行第 3 个
+  token，合法端口（1–65535）就写入 `0x7667A4`。无第 2 参数时保持默认 2000。
+- 宿主回归 11 场景通过；部署 `login.dll` 70,656 B / md5 `938574449473896166e83dfb07f7fe6b`；
+  `Login.exe` 2,825,216 B / md5 `496029dcdd22ad7062f7eda308f55fc2`。
 
 ## v15：修正 /ME 自动给自己施法 + 保留原版下拉顺序（2026-12-23）
 
