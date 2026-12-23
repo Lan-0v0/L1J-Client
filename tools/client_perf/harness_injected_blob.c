@@ -104,8 +104,10 @@ int main(void) {
     void *pGb = VirtualAlloc((void*)0x21100000, 0x20000, 0x3000, 0x04);
     printf("maps: code=%p state=%p ga=%p gb=%p\n", pCode, pState, pGa, pGb);
     if (!pCode || !pState || !pGa || !pGb) return 2;
-    FILE *f = fopen("D:/opt_blob.bin", "rb");
-    if (!f) { printf("blob open fail\n"); return 2; }
+    const char *blob_path = getenv("L1J_PERF_BLOB");
+    if (!blob_path || !*blob_path) blob_path = "D:/opt_blob.bin";
+    FILE *f = fopen(blob_path, "rb");
+    if (!f) { printf("blob open fail: %s\n", blob_path); return 2; }
     unsigned char tmpb[0x2000]; size_t blobsz = fread(tmpb, 1, 0x2000, f); fclose(f);
     int relocs = 0;
     for (size_t i = 0; i + 4 <= blobsz; i++) {
@@ -146,7 +148,10 @@ int main(void) {
     *(int*)(uintptr_t)(0x21100000u + (0x7ab4d4 - 0x7a0000)) = 0;
 
     puts("setup done; loading ddraw");
-    HMODULE hm = LoadLibraryExA("E:\\\xCC\xEC\xCC\xC3\xB1\xB8\xB7\xDD\xCE\xC4\xBC\xFE\\\xD7\xD4\xD1\xD0\xBF\xCD\xBB\xA7\xB6\xCB\\ddraw.dll", NULL, 8);
+    const char *ddraw_path = getenv("L1J_DDRAW_PATH");
+    HMODULE hm = ddraw_path && *ddraw_path
+        ? LoadLibraryExA(ddraw_path, NULL, 8)
+        : LoadLibraryExA("ddraw.dll", NULL, 0);
     if (!hm) { printf("ddraw load fail %lu\n", GetLastError()); return 3; }
     PFN_DDCreateEx pCreate = (PFN_DDCreateEx)GetProcAddress(hm, "DirectDrawCreateEx");
     unsigned char iid[16] = {0xc0,0x5e,0xe6,0x15,0x9c,0x3b,0xd2,0x11,0xb9,0x2f,0x00,0x60,0x97,0x97,0xea,0x5b};
@@ -161,8 +166,14 @@ int main(void) {
     printf("surf=%p\n", surf);
     HFONT font = CreateFontA(12, 0, 0, 0, 400, 0, 0, 0, 0x86, 0, 0, 0, 0, NULL);
     FL(0x7a8b54) = (unsigned int)(uintptr_t)font;
-    /* 入口偏移与 client_perf_meta.txt 同步：opt_label_draw=0x781090 -> +0x1090, opt_text_draw=0x7810e0 -> +0x10e0 */
-    FN_OPT opt_label = (FN_OPT)(0x22000000u + 0x1090u), opt_text = (FN_OPT)(0x22000000u + 0x10e0u);
+    /* 入口偏移由 verify_client_perf.py 按 client_perf_meta.txt 通过 -DENTRY_*_OFF 传入 */
+#ifndef ENTRY_LABEL_OFF
+#define ENTRY_LABEL_OFF 0x1090u
+#endif
+#ifndef ENTRY_TEXT_OFF
+#define ENTRY_TEXT_OFF 0x10e0u
+#endif
+    FN_OPT opt_label = (FN_OPT)(0x22000000u + ENTRY_LABEL_OFF), opt_text = (FN_OPT)(0x22000000u + ENTRY_TEXT_OFF);
 
     /* labels: real GBK strings, overlap, clipping, multiple colors */
     struct { const char *s; int x, y; unsigned short c; } L[] = {

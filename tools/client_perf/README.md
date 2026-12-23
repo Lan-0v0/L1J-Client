@@ -1,62 +1,95 @@
-# 客户端性能优化：掉落物标签 / NPC 名（像素等价缓存，2026-12-22）
+# 客户端性能优化：掉落物标签 / NPC 名（像素等价缓存，v3）
+
+> 状态（2026-12-23，v3 已部署）：`TW13032701.bin` 9,167,360 B，
+> sha256 `229870da99dc9454b2dd2760c479f308bf48a283d26efc8d413cfa3dc5568399`。
+> 布局/机制/踩坑完整记录见 `docs/08_客户端性能优化_掉落物标签_20261222.md`。
+
+## 设计目标与边界
+
+- **像素逐字节不变**：同一字体、同一 5 次 `ExtTextOutA` 顺序生成缓存；绘制顺序、叠放、裁切、
+  DDraw 越界矩形整条拒绝规则全部保持；离线真实 `ddraw.dll` 验证 diff=0。
+- **安全回退**：非 936 代码页 / 非 RGB565 / 含转义符 / 超长 / 字体缺失 / 锁失败 / DIB 校验异常 /
+  状态区写入-回读自检失败时，自动走原绘制函数（`0x547050` / `0x46c9e0`）。
+- **只改调用点，不改原函数**：4 个掉落物框线 call 改 NOP、3 个掉落物文字和 3 个 NPC 名文字 call 改指新入口；
+  原函数保留供其他 UI 调用，也作为回退路径。
+- **已知边界**：仅覆盖这 10 个调用点（聊天/说明框等其它文字未走缓存）；缓存 1024 槽单路直接映射；
+  文本长度上限 63 字节；假设渲染在主线程调用（原客户端渲染即单线程）。
 
 ## 文件
 
 | 文件 | 说明 |
 |---|---|
-| `client_perf_label_cache.c` | 注入到 `TW13032701.bin` 的 C 源码（`opt_label_draw` / `opt_text_draw`，固定地址、无 CRT 依赖） |
-| `client_perf_link.ld` | 链接脚本：把代码/常量合并到 `.text` VA `0x780000` |
-| `build_client_perf_blob.sh` | 重新编译生成 `client_perf_label_cache.bin`（MinGW i686 gcc 16.2 + ld + objcopy） |
-| `client_perf_label_cache.bin` | 注入代码 blob（4,488 B，入口 `opt_label_draw` 在 +0x1070、`opt_text_draw` 在 +0x10c0） |
-| `apply_client_perf_patch.py` | 打补丁/状态/回滚/生成副本（`--status` / `--apply` / `--restore` / `--out FILE`） |
-| `bench_label_cache.c` | 像素等价 + 性能基准源码（真实客户端 `ddraw.dll`，800×684 RGB565） |
-| `harness_injected_blob.c` | 离线注入代码验证：把最终 blob 重定位进独立测试进程，直调 `opt_label_draw`/`opt_text_draw`，与原始绘制逐字节对比并计时 |
-| `bench_label_cost.c` / `bench_batch_vs_interleaved.c` | 首轮根因定位基准（原绘制耗时） |
+| `layout.json` | **唯一布局来源**：文件尺寸、扩展区/代码/状态区 VA、基线/补丁整包 sha256、blob sha256 |
+| `client_perf_label_cache.c` | 注入块源码（`opt_label_draw` / `opt_text_draw`，固定地址、无 CRT 依赖；`STATE_ADDR` 由构建脚本 -D 注入） |
+| `build_client_perf_blob.py` | 读 `layout.json` 生成 ld、编译、链接、objcopy，生成 `client_perf_label_cache.bin` 与 `client_perf_meta.txt`，并校验 blob sha256 |
+| `build_client_perf_blob.sh` | 旧入口兼容包装（转调上面的 py） |
+| `client_perf_meta.txt` | 构建产物：blob 大小 + 入口/函数偏移（补丁/验证脚本都读它） |
+| `client_perf_label_cache.bin` | 构建产物：注入代码 blob（4,520 B） |
+| `apply_client_perf_patch.py` | 状态/打补丁/回滚/生成副本；含基线 sha 校验与未知文件拒绝覆盖 |
+| `verify_client_perf.py` | 一键回归：重建比对 → 基线生成副本比对 → 真实 ddraw 像素/性能 → 检查部署客户端 |
+| `bench_label_cache.c` | 像素等价 + 性能基准源码（真实 ddraw，800×684 RGB565） |
+| `harness_injected_blob.c` / `.exe` | 离线注入宿主：把 blob 重定位到独立进程，与原始绘制逐字节比较并计时（exe 为编译产物、已被 .gitignore 忽略） |
+| `bench_label_cost.c` / `bench_batch_vs_interleaved.c` | 早期根因定位基准 |
 
-## 原理（像素结果不变）
+## 布局（`layout.json`）
 
-1. 原掉落物标签 = 4 次 `FUN_00547050`（`IDirectDrawSurface7::Blt DDBLT_COLORFILL|DDBLT_WAIT` 画 1px 白框线，
-   颜色 `DAT_00762a98=0x7fff`）+ `FUN_0046c9e0 → FUN_0046c3a0`（`GetDC` + 4 次黑描边 + 1 次主色 `ExtTextOutA` + `GetTextExtent` + `ReleaseDC`）。
-   dgVoodoo2 下 DDraw↔GDI 逐件交替导致约 2.7 ms/件/帧。
-2. 新路径：文本首次出现时用**同一字体、同一 5 次 `ExtTextOutA` 顺序**在 1024×32、RGB565 的临时 DIB 上渲染（背景键色 `0xF81F`），
-   把实际着色像素整块缓存（键 = 字体、文本字节、长度、主色、描边色）。之后每件标签只做一次 `Lock`：
-   按原坐标/尺寸/颜色写 4 条框线（保持 DDraw 对越界矩形整条拒绝的行为），再用 CPU 把缓存像素按原顺序覆盖到表面 → `Unlock`。
-3. 相同的缓存/合成逻辑另提供 `opt_text_draw`（无框线），用于主渲染 NPC/角色名循环里 3 个 `FUN_0046c9e0` 调用。
-4. 任何不确定情况（非 936 代码页 / 非 RGB565 / 字体缺失 / 文本含转义符 / 超长 / 控件颜色等于键色 / Lock 失败 /
-   DIB 像素校验异常）**回退原路径**：框线调用原 `0x547050`，文字调用原 `0x46c9e0`（掉落物由 `fallback_any` 一并补画框线）。
+| 项 | 值 | 说明 |
+|---|---|---|
+| `pre_len` | `0x8bc200` | 原 exe 大小 / `.imp` raw 结束位置，也是扩展区文件起点 |
+| `ext_size` | `0x2000` | 文件尾追加字节数；`.imp` VirtualSize/SizeOfRawData `0xc000→0xe000`，SizeOfImage `0x8bd000→0x8bf000` |
+| `code_va` | `0xcbd000` | 扩展区起始 VA（镜像外、无既有引用）；blob 放这里（4,520 B 结束于 `0xcbe1a8`） |
+| `state_va` | `0xcbe200` | 运行时状态区 0x100 B（首次调用初始化 + 写入-回读自检） |
+| 入口 | `opt_label_draw=0xcbe090`、`opt_text_draw=0xcbe0e0` | 由 `client_perf_meta.txt` 提供，脚本不写死 |
+| 基线 | sha256 `4d37f82e…` | `_backup/client_exe_perf_20261222/TW13032701.bin.pre_perf`（= 原版 + 悬浮窗 NOP） |
+| 补丁后 | sha256 `229870da…` | 9,167,360 B |
+| blob | sha256 `7841ba42…` | 4,520 B |
 
 ## 补丁点（`TW13032701.bin`，文件偏移 = VA − 0x400E00）
 
 | VA | 原指令 | 改为 | 说明 |
 |---|---|---|---|
-| `0x4e54b9` `0x4e54f6` `0x4e552b` `0x4e5568` | `call 0x547050` | `90`×5 | 掉落物 4 条框线改由新入口画（压栈/清栈保留） |
-| `0x4e55cf` `0x4e561f` `0x4e565f` | `call 0x46c9e0` | `call 0x781030` | 掉落物标签文字 3 个颜色分支（框线+文字） |
-| `0x4e586d` `0x4e5989` `0x4e59cd` | `call 0x46c9e0` | `call 0x781080` | NPC/角色名循环 3 个分支（纯文字） |
+| `0x4e54b9` `0x4e54f6` `0x4e552b` `0x4e5568` | `call 0x547050` | `90`×5 | 掉落物 4 条框线改由新入口在锁表面后一并画（压栈/清栈保留） |
+| `0x4e55cf` `0x4e561f` `0x4e565f` | `call 0x46c9e0` | `call opt_label_draw` | 掉落物标签文字 3 个颜色分支（框线+文字） |
+| `0x4e586d` `0x4e5989` `0x4e59cd` | `call 0x46c9e0` | `call opt_text_draw` | NPC/角色名循环 3 个分支（纯文字） |
 
-- 代码区：`.text` 空闲零区 VA `0x780000`（原内容全 0，写入 4,488 B）。
-- 状态区：`.shell` 未使用零区 VA `0xCB0200`（文件偏移 `0x8AF400`，首次调用 `VirtualAlloc` 分配 1024 槽缓存元数据/临时 DIB）。
-- 改前基线备份：`_backup/client_exe_perf_20261222/TW13032701.bin.pre_perf`（sha256 `4d37f82e…`）。
-- 补丁后 sha256：`90ff2b722e714acbdf11d03a093c4dc03dfb24e709c37b69e5d2bda248ba2aae`。
-
-## 基准结果（本机实测，2026-12-22）
-
-| 场景 | 原绘制 | 缓存路径 |
-|---|---|---|
-| 10 件掉落物标签/帧 | 25.7–26.7 ms/帧 | 每件一次 Lock：0.058–0.073 ms/帧（实际注入代码 367–460×）；整帧一锁：0.010–0.026 ms/帧 |
-| 40 件掉落物标签/帧 | 约 111 ms/帧（2.7ms/件外推） | 每件一次 Lock 约 0.23 ms/帧 |
-| 单件缓存未命中（首次新文本+颜色） | — | 约 0.8–1.0 ms，同类文本以后命中 |
-| 像素对比（8 个标签：重叠/左/右下越界/多色/真实 GBK） | 基准 | **逐字节差异 0** |
-
-复跑基准：在 `E:\天堂备份文件\自研客户端` 目录下执行 `bench_label_cache.exe`（先按需用 gcc 编译 `bench_label_cache.c`，
-命令同 `bench_label_cost.c`：`i686-w64-mingw32-gcc -O2 -o bench_label_cache.exe bench_label_cache.c -lgdi32 -luser32`，32 位）。
-
-## 使用 / 回滚
+## 用法
 
 ```bash
-cd 需求文件工具与产出/_client_perf
-python apply_client_perf_patch.py --status    # 查看当前状态
-python apply_client_perf_patch.py --restore   # 还原到 pre_perf（须完全退出游戏与 Login.exe）
+cd tools/client_perf
+
+# 回归验证（只读客户端；推荐每次改源码后必跑）
+python verify_client_perf.py
+python verify_client_perf.py --skip-client   # 不检查本机部署
+
+# 只查看部署状态 / 打补丁 / 回滚（改文件前须完全退出游戏与 Login.exe）
+python apply_client_perf_patch.py --status
+python apply_client_perf_patch.py --apply
+python apply_client_perf_patch.py --restore
+
+# 生成补丁副本到其它路径（不改客户端）
+python apply_client_perf_patch.py --out /tmp/tw.bin --from-pre-perf
+
+# 仅重建 blob（改源码/布局后；要求同时更新 layout.json blob_sha256/patched_sha256）
+python build_client_perf_blob.py --no-check
 ```
 
-**必须完全退出游戏与 `Login.exe` 再重新启动**才加载新 exe（`TW13032701.bin` 启动时读入）。首次进游戏/首次见到新物品名时
-会有一次约 1 ms 的缓存构建，之后同文本/颜色直接命中。
+路径覆盖（环境变量）：`L1J_CLIENT_DIR`（默认 `E:\天堂备份文件\自研客户端`）、`L1J_CLIENT_EXE`、
+`L1J_PERF_BASE`（默认 `_backup\client_exe_perf_20261222\TW13032701.bin.pre_perf`）、`L1J_MINGW_BIN`（默认 `D:/l1log/tc/mingw32/bin`）。
+也可用 `--file / --base / --out` 单次覆盖。
+
+**版本守卫**：`--base` 的 sha256 必须等于 `layout.json.base_sha256`；`--apply/--restore/--out` 若当前客户端
+既不是 `base_sha256` 也不是 `patched_sha256`，默认拒绝执行（确实要覆盖须 `--force`）。
+
+## 回归结果（2026-12-23，v3）
+
+- 重建 blob 与部署版逐字节一致：sha256 `7841ba42…`，4,520 B；
+- 从 pre_perf 基线生成的整包：sha256 `229870da…`（与部署文件一致）；
+- 离线真实 `ddraw.dll`：8 个标签（含重叠/越界/多色/真实 GBK）+ 3 个纯文字样本，**逐字节 diff=0**；
+- 性能：10 标签/帧本机 14.8–19.3 ms → 0.037–0.041 ms（约 **400–470×**）；
+  40 标签/帧外推约 0.15–0.23 ms（每件一次 Lock，占 60fps 帧预算不到 1.5%）；
+- 部署客户端状态：blob installed=True、4 框线 NOPed、3+3 call 指向正确、状态区静零。
+
+## 回滚
+
+`python apply_client_perf_patch.py --restore` → 回到 `pre_perf` 基线（sha256 `4d37f82e…`）。
+备份原件：`_backup/client_exe_perf_20261222/TW13032701.bin.pre_perf`（请勿删除）。

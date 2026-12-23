@@ -1,0 +1,13 @@
+{
+  "_comment": "客户端性能补丁唯一布局来源：build/patch/verify 脚本都读这里；改布局必须同时重编 blob 并更新 blob_sha256/patched_sha256。",
+  "version": "3",
+  "pre_len": "0x8bc200",
+  "ext_size": "0x2000",
+  "old_size_of_image": "0x8bd000",
+  "code_va": "0xcbd000",
+  "state_va": "0xcbe200",
+  "state_len": "0x100",
+  "base_sha256": "4d37f82e846de15d70ff270e472537ff5eeab6db1f4b2f771ea397534f47fb7e",
+  "patched_sha256": "229870da99dc9454b2dd2760c479f308bf48a283d26efc8d413cfa3dc5568399",
+  "blob_sha256": "7841ba42aef9cd4c135bf14883c2cd431f7cee19f35966c142b488c4e4d1d818"
+}

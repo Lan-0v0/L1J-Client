@@ -52,7 +52,10 @@ typedef long HRESULT;
 #define IAT_SetTextColor    0xcb26a4u
 #define IAT_ExtTextOutA     0xcb26a8u
 
-#define STATE_ADDR          0xcbe200u
+/* 状态区 VA 由构建脚本从 layout.json 读取后经 -DSTATE_ADDR=... 注入，避免多处写死。 */
+#ifndef STATE_ADDR
+#error "STATE_ADDR must be provided by build_client_perf_blob.py (layout.json)"
+#endif
 #define MAGIC               0x4C314F50u   /* "L1OP" */
 #define KEY_COLOR           0xF81Fu
 #define PAD                 8
