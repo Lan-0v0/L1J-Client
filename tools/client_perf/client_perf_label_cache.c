@@ -17,8 +17,8 @@
  *      遇到代码页非 936 / 非 RGB565 / 文本含转义控制符 / 超长 / 锁表面失败等
  *      情况一律回退原绘制路径（4 次 0x547050 + 0x46c9e0），确保视觉与功能不变。
  *
- * 注入地址：.text 空闲零区 VA 0x780000（代码 + 只读常量）
- * 状态区  ：.text 代码洞尾部零区 VA 0x781200（RWX 段，随 exe 映射；不碰 .shell/.data/.pack）
+ * 注入地址：.imp 段扩展区 VA 0xcbd000（文件末尾追加、扩大 .imp 段映射；避开客户端运行时数据缓冲）
+ * 状态区  ：扩展区尾部 VA 0xcbe200（RWX 段，随 exe 映射，不在原镜像内）
  * 入口    ：opt_label_draw（掉落物标签=4 框线+文字）、opt_text_draw（纯文字，NPC 名等），
  *           参数均与原 FUN_0046c9e0 完全一致（cdecl，调用方清栈）。
  * ------------------------------------------------------------------ */
@@ -52,7 +52,7 @@ typedef long HRESULT;
 #define IAT_SetTextColor    0xcb26a4u
 #define IAT_ExtTextOutA     0xcb26a8u
 
-#define STATE_ADDR          0x781200u
+#define STATE_ADDR          0xcbe200u
 #define MAGIC               0x4C314F50u   /* "L1OP" */
 #define KEY_COLOR           0xF81Fu
 #define PAD                 8
@@ -216,7 +216,7 @@ static int init_state(void) {
     my_zero(S, sizeof(State));
     S->magic = MAGIC;
     S->unsupported = 1;
-    /* 写入-回读自检：状态区在 .text 代码洞尾部（RWX）；若不可写/被占用则永久禁用优化、走原路径。 */
+    /* 写入-回读自检：状态区在 .imp 扩展区尾部（RWX）；若不可写/被占用则永久禁用优化、走原路径。 */
     S->buildCount = 0xA5A55A5Au;
     if (S->magic != MAGIC || S->buildCount != 0xA5A55A5Au || S->unsupported != 1) {
         S->unsupported = 1;

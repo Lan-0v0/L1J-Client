@@ -110,7 +110,7 @@ int main(void) {
     int relocs = 0;
     for (size_t i = 0; i + 4 <= blobsz; i++) {
         unsigned int v = *(unsigned int*)(tmpb + i), nv = v;
-        if (v >= 0x780000u && v < 0x783000u) nv = 0x22000000u + (v - 0x780000u);
+        if (v >= 0xcbd000u && v < 0xcbf000u) nv = 0x22000000u + (v - 0xcbd000u);
         else if (v >= 0xcb0000u && v < 0xcb3000u) nv = 0x20000000u + (v - 0xcb0000u);
         else if (v == 0x762a98u || v == 0x762a60u) nv = 0x21000000u + (v - 0x760000u);
         else if (v >= 0x7a0000u && v < 0x7b0000u) nv = 0x21100000u + (v - 0x7a0000u);
