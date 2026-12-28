@@ -10,3 +10,6 @@ __pycache__/
 
 # 构建产物（源码目录不提交二进制，除工具数据）
 *.dll
+
+# client_c 构建输出
+src/client_c/build/

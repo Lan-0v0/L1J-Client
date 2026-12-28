@@ -15,6 +15,18 @@
   DllMain 装登录钩子并在当前线程装 `WH_KEYBOARD` 钩子（Home 开/关窗口，F1–F4 可配置动作）。
 
 
+
+## v17：其他页新增「自動鎖定攻擊」开关（2026-12-28）
+
+- LinHelperZ「其他」页运行时动态创建一个复选框（控件 ID 2999，不改原版 DLGTEMPLATEEX 模板）：
+  `自動鎖定攻擊（點怪後持續攻擊）`，默认关。
+- 配置：按角色写 `<角色名>.ini` 的 `[AutoLock] Enable=0/1`；读档/切换角色/点击复选框/离开游戏时都会把开关写入
+  客户端 `TW13032701.bin` 扩展区状态块 `0xCBF000`（magic `0x4C4B4155`，偏移 +0x04 = enabled）。
+- 旧客户端（无该扩展区或 magic 不符）会安全跳过写入；不碰原版 7 项 Option 逻辑。
+- 实现：`push_autolock_state()` / `cfg_load` / `cfg_save` / `ui_sync_to_cfg` / `ui_refresh_from_cfg` /
+  `page_dlgproc WM_INITDIALOG(page==5)` / `page_button(page==5,id==2999)` / `main_tick` 进出游戏状态同步。
+- 回归：`tools/verify/run_verify.sh` 11 场景全部 PASS；部署 `login.dll` 71,680 B / md5 `434a01c01fc06ef8fd8bccf2931ab594`。
+
 ## v16：支持非默认端口选区（2001 合区）直连（2026-12-23）
 
 - **根因**：`Login.exe` 拉起游戏时只传 IP 十进制参数，没传 `servers[].port`；游戏本体连接端口是全局

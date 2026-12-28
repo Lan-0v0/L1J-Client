@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "base_sha256": "229870da99dc9454b2dd2760c479f308bf48a283d26efc8d413cfa3dc5568399",
+  "base_size": 9167360,
+  "ext_size": 8192,
+  "state_va": "0x00CBF000",
+  "code_va": "0x00CBF100",
+  "state_magic": "0x4C4B4155",
+  "base_company": "L1J-Client-src deployed 229870da",
+  "blob_sha256": "d3fdf02780665d8219cbdcc6b01b39730762aa777f872a19e2fc96b36163a2b0",
+  "blob_size": 840,
+  "symbols": {
+    "reselect_guard": "0x00CBF100",
+    "mouseup_keep": "0x00CBF170",
+    "tick_hook": "0x00CBF1B0",
+    "mouseup_stub": "0x00CBF430"
+  },
+  "patch_sites": {
+    "0x5907AB": {
+      "orig": "e85020e7ff",
+      "target": "tick_hook"
+    },
+    "0x592A6A": {
+      "orig": "e82161f5ff",
+      "target": "reselect_guard"
+    },
+    "0x4EA0C1": {
+      "orig": "c60504448c0000",
+      "target": "mouseup_stub"
+    },
+    "0x4EA0CA": {
+      "orig": "c60504448c0000",
+      "target": "mouseup_stub"
+    }
+  },
+  "patched_sha256": "6c5009fd2ec48c499092086ddc3cc89db63157749dfc8fc9670a1919265882ae",
+  "patched_size": 9175552
+}

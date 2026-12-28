@@ -61,6 +61,10 @@ static unsigned SH(unsigned a) { return a + g_addr_shift; }
 #define ADDR_SEND_PKT_FMT   SH(0x00566EE0u)  /* 游戏：按格式组包并发送 */
 #define ADDR_USE_SPECIAL      SH(0x004AC2C0u)  /* 游戏：特例 item id==0x4B 的使用入口 */
 #define ADDR_ACT_GATE         SH(0x009DFAD4u)  /* 游戏：行动延迟时间戳（现在<该值则不能动作） */
+/* 客户端自动攻击锁定状态块（src/client_c 编译进 TW13032701.bin 扩展区 0xCBF000；magic+enabled 在前 8 字节） */
+#define ADDR_AUTOLOCK_STATE   SH(0x00CBF000u)
+#define AUTOLOCK_MAGIC        0x4C4B4155u
+#define AUTOLOCK_CTRL_ID      2999
 
 /* 經驗值 / 等級 / 聊天記錄環（原版 10006310「顯示經驗值」與 FUN_1000f760 聊天行） */
 #define ADDR_EXP            SH(0x009E2E2Cu)  /* 當前經驗值(int) */
@@ -158,6 +162,7 @@ typedef struct {
     int del_en, del_mode; wchar_t del_items[MAX_ITEMS][128]; int del_n;
     int talk_en, talk_int; wchar_t talk_items[MAX_ITEMS][160]; int talk_n;
     int opt[7];                    /* Option1..7 */
+    int autolock;                  /* 自动攻击锁定（客户端 C 扩展开关，默认 0） */
     int timer_en; int timer_on[6], timer_iv[6]; wchar_t timer_txt[6][160];
 } Config;
 static Config g_cfg;
@@ -757,6 +762,17 @@ static void apply_other_from_config(void)
     g_cfg.opt[1] = g_cfg.opt[2] = g_cfg.opt[3] = 0;
 }
 
+/* 把自动锁定开关写入客户端 C 扩展的状态块（VA 0xCBF000：magic, enabled）。
+ * 旧客户端没有该扩展区 / magic 不符时安全跳过，不影响其它功能。 */
+static void push_autolock_state(int on)
+{
+    volatile unsigned int *st;
+    if (IsBadWritePtr((void *)(ULONG_PTR)ADDR_AUTOLOCK_STATE, 8)) return;
+    st = (volatile unsigned int *)(ULONG_PTR)ADDR_AUTOLOCK_STATE;
+    if (st[0] != AUTOLOCK_MAGIC) return;
+    st[1] = on ? 1u : 0u;
+}
+
 /* ================= 角色配置 INI ================= */
 static void detect_char_ini(void)
 {
@@ -950,6 +966,9 @@ static void cfg_load(void)
     /* 原版只恢复 Option1/5/6/7；2/3/4 不读档 */
     g_cfg.opt[1] = g_cfg.opt[2] = g_cfg.opt[3] = 0;
 
+    /* [AutoLock] 客户端自动攻击锁定开关（自研扩展，默认关） */
+    g_cfg.autolock = ini_int(L"AutoLock", L"Enable", 0);
+
     /* [Timer] Timer1..6 = enable,interval,action */
     g_cfg.timer_en = ini_int(L"Timer", L"Enable", 0);
     for (i = 0; i < 6; ++i) {
@@ -1097,6 +1116,7 @@ static void ui_sync_to_cfg(void)
     }
 
     for (i = 0; i < 7; ++i) g_cfg.opt[i] = chk_get(ctl(5, k_opt_ctrl[i]));
+    g_cfg.autolock = chk_get(ctl(5, AUTOLOCK_CTRL_ID));
 
     g_cfg.timer_en = chk_get(ctl(6, 2006));
     for (i = 0; i < 6; ++i) {
@@ -1165,6 +1185,10 @@ static void cfg_save(void)
         wsprintfW(v, L"%d", g_cfg.opt[i]);
         ini_set(L"Other", key, v);
     }
+
+    /* [AutoLock] 自研扩展：客户端自动攻击锁定开关 */
+    wsprintfW(v, L"%d", g_cfg.autolock);
+    ini_set(L"AutoLock", L"Enable", v);
 
     /* [Timer] Enable + Timer1..6 = en,interval,action */
     wsprintfW(v, L"%d", g_cfg.timer_en); ini_set(L"Timer", L"Enable", v);
@@ -1282,6 +1306,7 @@ static void ui_refresh_from_cfg(void)
 
     /* 其他页 */
     for (i = 0; i < 7; ++i) chk_set(ctl(5, k_opt_ctrl[i]), g_cfg.opt[i]);
+    chk_set(ctl(5, AUTOLOCK_CTRL_ID), g_cfg.autolock);
 
     /* 定時页 */
     chk_set(ctl(6, 2006), g_cfg.timer_en);
@@ -2018,7 +2043,10 @@ static void page_button(int page, int id)
         else if (id == 2016) oi = 4;
         else if (id == 2019) oi = 5;
         else if (id == 2022) oi = 6;
-        if (oi >= 0) apply_other_option(oi, chk_get(ctl(5, id)));
+        if (id == AUTOLOCK_CTRL_ID) {
+            g_cfg.autolock = chk_get(ctl(5, id));
+            push_autolock_state(g_cfg.autolock);
+        } else if (oi >= 0) apply_other_option(oi, chk_get(ctl(5, id)));
     } else if (page == 6) {   /* 定時 */
         int k;
         for (k = 0; k < 6; ++k) {
@@ -2049,6 +2077,14 @@ static INT_PTR CALLBACK page_dlgproc(HWND h, UINT msg, WPARAM wp, LPARAM lp)
         else if (page == 3) SetTimer(h, 4, 2100, NULL);/* 刪物 2100ms */
         else if (page == 4) SetTimer(h, 5, (UINT)(g_talk_interval * 1000), NULL); /* 喊話 2000ms */
         else if (page == 6) SetTimer(h, 7, 1000, NULL);/* 定時 1000ms */
+        /* 其他页新增：自动攻击锁定复选框（自研扩展，运行时创建，不改原版模板） */
+        if (page == 5) {
+            RECT rc;
+            GetClientRect(h, &rc);
+            CreateWindowExW(0, L"BUTTON", L"自動鎖定攻擊（點怪後持續攻擊）",
+                WS_CHILD | WS_VISIBLE | BS_AUTOCHECKBOX | WS_TABSTOP,
+                12, rc.bottom - 24, 230, 18, h, (HMENU)(INT_PTR)AUTOLOCK_CTRL_ID, g_hinst, NULL);
+        }
         return TRUE;
     case WM_TIMER:
         if (wp == 1 && page == 0) hp_tick();
@@ -2123,6 +2159,7 @@ static void main_tick(void)
             g_exp_acc = 0;
             cfg_load();
             g_loaded = 1;
+            push_autolock_state(g_cfg.autolock);
             if (g_dlg) ui_refresh_from_cfg();
             dbg_logf(L"cfg loaded: %s", g_ini_path);
             chat_add_line(L"LinHelperZ-執行中", CHAT_TYPE_LHZ);   /* 原版 10001613 載入後寫一行 */
@@ -2130,6 +2167,7 @@ static void main_tick(void)
     } else if (g_loaded) {
         int i;
         g_loaded = 0;
+        push_autolock_state(0);
         g_last_hp_trigger = 0;
         g_talk_idx = 0;
         g_exp_prev = 0;
