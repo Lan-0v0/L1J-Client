@@ -2077,13 +2077,22 @@ static INT_PTR CALLBACK page_dlgproc(HWND h, UINT msg, WPARAM wp, LPARAM lp)
         else if (page == 3) SetTimer(h, 4, 2100, NULL);/* 刪物 2100ms */
         else if (page == 4) SetTimer(h, 5, (UINT)(g_talk_interval * 1000), NULL); /* 喊話 2000ms */
         else if (page == 6) SetTimer(h, 7, 1000, NULL);/* 定時 1000ms */
-        /* 其他页新增：自动攻击锁定复选框（自研扩展，运行时创建，不改原版模板） */
+        /* 其他页新增：自动攻击锁定复选框（自研扩展，运行时创建，不改原版模板）。
+         * 位置紧接模板中「怪物等級色彩」控件 (0,41,64,10 DLU) 下方一行：x=0,y=53,cx=150,cy=10 DLU
+         * （与左列 全白天 4 / 海底抽水 16 / 降低CPU 28 / 怪物等級色彩 41 同列同 12DLU 行距）；
+         * 字体取同页模板复选框(2016)的字体，确保与原界面一致。 */
         if (page == 5) {
-            RECT rc;
-            GetClientRect(h, &rc);
-            CreateWindowExW(0, L"BUTTON", L"自動鎖定攻擊（點怪後持續攻擊）",
+            RECT r;
+            r.left = 0; r.top = 53; r.right = 150; r.bottom = 63;
+            MapDialogRect(h, &r);
+            HWND c = CreateWindowExW(0, L"BUTTON", L"自動鎖定攻擊（點怪後持續攻擊）",
                 WS_CHILD | WS_VISIBLE | BS_AUTOCHECKBOX | WS_TABSTOP,
-                12, rc.bottom - 24, 230, 18, h, (HMENU)(INT_PTR)AUTOLOCK_CTRL_ID, g_hinst, NULL);
+                r.left, r.top, r.right - r.left, r.bottom - r.top,
+                h, (HMENU)(INT_PTR)AUTOLOCK_CTRL_ID, g_hinst, NULL);
+            if (c) {
+                HFONT f = (HFONT)SendMessageW(GetDlgItem(h, 2016), WM_GETFONT, 0, 0);
+                if (f) SendMessageW(c, WM_SETFONT, (WPARAM)f, 0);
+            }
         }
         return TRUE;
     case WM_TIMER:

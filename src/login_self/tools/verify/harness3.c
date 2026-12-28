@@ -3,6 +3,7 @@
  */
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include <commctrl.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -348,6 +349,21 @@ static HWND find_helper(void)
     return g_found;
 }
 
+static HWND g_child;
+static int g_child_id;
+static BOOL CALLBACK find_child_cb(HWND h, LPARAM lp)
+{
+    (void)lp;
+    if (GetDlgCtrlID(h) == g_child_id) { g_child = h; return FALSE; }
+    return TRUE;
+}
+static HWND find_child_by_id(HWND parent, int id)
+{
+    g_child = NULL; g_child_id = id;
+    EnumChildWindows(parent, find_child_cb, 0);
+    return g_child;
+}
+
 static void write_ini(const char *text)
 {
     /* 源码字面量是 UTF-8；游戏 INI 是 ACP(GBK)，这里转码后写入 */
@@ -571,6 +587,28 @@ static int scn_other_opts(void)
     if (W8(X(0x004E5D94)) == 0x90 && W8(X(0x004E5D99)) == 0x90) ok("Option5 怪物等級色彩 补丁 NOP×6"); else fail("Option5 补丁不对");
     if (W8(X(0x004D6C49)) == 0x90 && W8(X(0x004D6C4A)) == 0x90) ok("Option6 降低CPU 补丁 90 90"); else fail("Option6 补丁不对");
     if (W8(X(0x004E4CC4)) == 0xEB) ok("Option7 海底抽水 补丁 EB"); else fail("Option7 补丁不对");
+    /* 自研「自動鎖定攻擊」复选框：位置紧接模板「怪物等級色彩」(id 2016) 下方、左对齐、同字体 */
+    {
+        HWND h = find_helper();
+        HWND hLock = h ? find_child_by_id(h, 2999) : NULL;
+        /* 2016 可能在其他页也出现：只在 2999 所在页面（同父窗口）里找模板复选框 */
+        HWND hOpt = hLock ? find_child_by_id(GetParent(hLock), 2016) : NULL;
+        if (hOpt && hLock) {
+            RECT rOpt, rLock;
+            HFONT f1, f2;
+            GetWindowRect(hOpt, &rOpt);
+            GetWindowRect(hLock, &rLock);
+            ok("其他页: 自動鎖定攻擊 控件已创建");
+            if (rLock.left == rOpt.left && rLock.top > rOpt.bottom && (rLock.top - rOpt.bottom) <= 40)
+                ok("其他页: 自動鎖定攻擊 紧接 怪物等級色彩 下方且左对齐");
+            else { fail("其他页: 自動鎖定攻擊 位置不对"); printf("  opt=(%ld,%ld,%ld,%ld) lock=(%ld,%ld,%ld,%ld)\n",
+                rOpt.left, rOpt.top, rOpt.right, rOpt.bottom, rLock.left, rLock.top, rLock.right, rLock.bottom); }
+            f1 = (HFONT)SendMessageW(hOpt, WM_GETFONT, 0, 0);
+            f2 = (HFONT)SendMessageW(hLock, WM_GETFONT, 0, 0);
+            if (f1 && f1 == f2) ok("其他页: 自動鎖定攻擊 字体与模板控件一致");
+            else { fail("其他页: 自動鎖定攻擊 字体不一致"); printf("  f1=%p f2=%p\n", (void *)f1, (void *)f2); }
+        } else fail("其他页: 找不到 2016/2999 控件");
+    }
     return g_fail;
 }
 
@@ -646,6 +684,48 @@ static int scn_fkey(void)
     return g_fail;
 }
 
+static void save_window_bmp(HWND h, const char *path)
+{
+    RECT r;
+    int w, hh;
+    HDC sdc, mdc;
+    HBITMAP bmp, old;
+    BITMAPFILEHEADER fh;
+    BITMAPINFOHEADER ih;
+    BITMAPINFO bi;
+    unsigned char *pix;
+    FILE *f;
+    GetWindowRect(h, &r);
+    w = r.right - r.left; hh = r.bottom - r.top;
+    if (w <= 0 || hh <= 0) return;
+    sdc = GetDC(NULL);
+    mdc = CreateCompatibleDC(sdc);
+    bmp = CreateCompatibleBitmap(sdc, w, hh);
+    old = SelectObject(mdc, bmp);
+    BitBlt(mdc, 0, 0, w, hh, sdc, r.left, r.top, SRCCOPY);
+    memset(&bi, 0, sizeof(bi));
+    bi.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
+    bi.bmiHeader.biWidth = w; bi.bmiHeader.biHeight = -hh;
+    bi.bmiHeader.biPlanes = 1; bi.bmiHeader.biBitCount = 32; bi.bmiHeader.biCompression = BI_RGB;
+    pix = (unsigned char *)malloc((size_t)w * hh * 4);
+    if (pix) {
+        GetDIBits(mdc, bmp, 0, hh, pix, &bi, DIB_RGB_COLORS);
+        f = fopen(path, "wb");
+        if (f) {
+            memset(&fh, 0, sizeof(fh)); memset(&ih, 0, sizeof(ih));
+            ih.biSize = sizeof(ih); ih.biWidth = w; ih.biHeight = -hh; ih.biPlanes = 1;
+            ih.biBitCount = 32; ih.biCompression = BI_RGB; ih.biSizeImage = (DWORD)(w * hh * 4);
+            fh.bfType = 0x4D42; fh.bfOffBits = sizeof(fh) + sizeof(ih);
+            fh.bfSize = fh.bfOffBits + ih.biSizeImage;
+            fwrite(&fh, sizeof(fh), 1, f); fwrite(&ih, sizeof(ih), 1, f);
+            fwrite(pix, 1, ih.biSizeImage, f); fclose(f);
+            printf("   saved %s (%dx%d)\n", path, w, hh);
+        }
+        free(pix);
+    }
+    SelectObject(mdc, old); DeleteObject(bmp); DeleteDC(mdc); ReleaseDC(NULL, sdc);
+}
+
 static int scn_shot(void)
 {
     HINSTANCE dll; HWND h; RECT r; HDC sdc; COLORREF c1, c2, c3; int diff;
@@ -672,7 +752,20 @@ static int scn_shot(void)
     /* 资源管理器窗口背景是绿色/白色(243)；页面里有控件，不应三点全为纯色同值 */
     if (c1 == c2 && c2 == c3) fail("客户区三点颜色相同，可能未绘制");
     else ok("客户区采样点存在内容差异(已绘制)");
-    /* 保存截图供人工核对: 用 PrintWindow? 简化用 GetPixel 转储太麻烦，跳过 */
+    /* 切到「其他」页并截图（LHZ_SHOT_BMP 指定输出 BMP），用于视觉核对自动锁定复选框位置 */
+    {
+        HWND tab = GetDlgItem(h, 2000);
+        const char *out = getenv("LHZ_SHOT_BMP");
+        if (tab) {
+            NMHDR nh;
+            SendMessageW(tab, TCM_SETCURSEL, 5, 0);
+            memset(&nh, 0, sizeof(nh));
+            nh.hwndFrom = tab; nh.idFrom = 2000; nh.code = TCN_SELCHANGE;
+            SendMessageW(h, WM_NOTIFY, 2000, (LPARAM)&nh);
+            pump(300);
+            if (out && *out) save_window_bmp(h, out);
+        }
+    }
     return g_fail;
 }
 
