@@ -61,46 +61,24 @@ def build_game(out):
     got = md5(out_bin)
     if got != BASE_BIN_MD5:
         raise SystemExit('基线重建 md5 不符: %s (期望 %s)' % (got, BASE_BIN_MD5))
-    nop = ROOT / 'tools' / 'client_patches' / 'tw_bin' / 'tooltip_zh_nop.py'
-    r = subprocess.run([sys.executable, str(nop), '--file', str(out_bin)])
-    if r.returncode != 0:
-        raise SystemExit('tooltip_zh_nop.py 失败')
-    got = md5(out_bin)
-    if got != EXPECT_BIN_MD5:
-        raise SystemExit('打完客户端补丁 md5 不符: %s (期望 %s)' % (got, EXPECT_BIN_MD5))
-    log('   OK %s  %d B  md5 %s (含 tooltip NOP)' % (out_bin.name, out_bin.stat().st_size, got))
-
-    # 掉落物标签性能补丁 v3（4d37f82e -> 229870da）
-    perf_out = out / 'TW13032701.perf.bin'
-    r = subprocess.run([sys.executable, str(ROOT / 'tools' / 'client_perf' / 'apply_client_perf_patch.py'),
-                        '--base', str(out_bin), '--from-pre-perf', '--out', str(perf_out)])
-    if r.returncode != 0 or not perf_out.is_file():
-        raise SystemExit('client_perf 补丁失败')
-    perf_out.replace(out_bin)
-    got_sha = hashlib.sha256(out_bin.read_bytes()).hexdigest()
-    if got_sha != '229870da99dc9454b2dd2760c479f308bf48a283d26efc8d413cfa3dc5568399':
-        raise SystemExit('client_perf 补丁 sha256 不符: %s' % got_sha)
-    log('   OK %s  %d B  sha256 %s (含 client_perf v3)' % (out_bin.name, out_bin.stat().st_size, got_sha))
-
-    # 自动攻击锁定 C 模块（src/client_c 真正的 C 源码 → 编译 blob → 合入扩展区）
-    log('   -- 编译 src/client_c 自动锁定 C 模块')
+    # 统一客户端扩展工程（src/client_c）：编译全部 C 模块 → 统一 apply 打完所有声明式补丁与 C 模块
+    log('   -- 编译 src/client_c 全部可编译 C 模块（perf_label + autolock）')
     r = subprocess.run([sys.executable, str(ROOT / 'src' / 'client_c' / 'build.py'),
                         '--out-dir', str(out / 'client_c_build')])
     if r.returncode != 0:
         raise SystemExit('src/client_c/build.py 失败')
-    blob = out / 'client_c_build' / 'autolock.bin'
-    meta = out / 'client_c_build' / 'autolock_meta.json'
-    lock_out = out / 'TW13032701.lock.bin'
-    r = subprocess.run([sys.executable, str(ROOT / 'tools' / 'client_autolock' / 'apply_client_autolock_patch.py'),
-                        '--base', str(out_bin), '--out', str(lock_out),
-                        '--blob', str(blob), '--meta', str(meta)])
-    if r.returncode != 0 or not lock_out.is_file():
-        raise SystemExit('client_autolock 补丁失败')
-    lock_out.replace(out_bin)
+    log('   -- 统一应用声明式补丁 + C 模块（tooltip_zh_nop → perf_label → autolock）')
+    final_out = out / 'TW13032701.final.bin'
+    r = subprocess.run([sys.executable, str(ROOT / 'src' / 'client_c' / 'apply.py'),
+                        '--base', str(out_bin), '--out', str(final_out),
+                        '--build-dir', str(out / 'client_c_build')])
+    if r.returncode != 0 or not final_out.is_file():
+        raise SystemExit('src/client_c/apply.py 失败')
+    final_out.replace(out_bin)
     final_sha = hashlib.sha256(out_bin.read_bytes()).hexdigest()
     if final_sha != FINAL_BIN_SHA256:
         raise SystemExit('最终 TW13032701.bin sha256 不符: %s (期望 %s)' % (final_sha, FINAL_BIN_SHA256))
-    log('   OK %s  %d B  sha256 %s (含 tooltip NOP + client_perf v3 + client_c autolock)' % (
+    log('   OK %s  %d B  sha256 %s (基线 + tooltip NOP + client_c: perf_label/autolock)' % (
         out_bin.name, out_bin.stat().st_size, final_sha))
 
 

@@ -1,5 +1,9 @@
 # 客户端性能优化：掉落物标签 / NPC 名（像素等价缓存，v3）
 
+> 2026-12-28：源码已并入统一工程 `src/client_c/src/perf_label.c`；统一编译/应用用
+> `src/client_c/build.py` + `src/client_c/apply.py`。本目录脚本保留作细粒度状态检查/验证/回滚。
+
+
 > 状态（2026-12-23，v3 已部署）：`TW13032701.bin` 9,167,360 B，
 > sha256 `229870da99dc9454b2dd2760c479f308bf48a283d26efc8d413cfa3dc5568399`。
 > 布局/机制/踩坑完整记录见 `docs/08_客户端性能优化_掉落物标签_20261222.md`。
@@ -20,7 +24,7 @@
 | 文件 | 说明 |
 |---|---|
 | `layout.json` | **唯一布局来源**：文件尺寸、扩展区/代码/状态区 VA、基线/补丁整包 sha256、blob sha256 |
-| `client_perf_label_cache.c` | 注入块源码（`opt_label_draw` / `opt_text_draw`，固定地址、无 CRT 依赖；`STATE_ADDR` 由构建脚本 -D 注入） |
+| `client_perf_label_cache.c` | 兼容薄壳：`#include "../../src/client_c/src/perf_label.c"`；**源码单一来源已迁至 `src/client_c/src/perf_label.c`**（统一工程 `src/client_c/`） |
 | `build_client_perf_blob.py` | 读 `layout.json` 生成 ld、编译、链接、objcopy，生成 `client_perf_label_cache.bin` 与 `client_perf_meta.txt`，并校验 blob sha256 |
 | `build_client_perf_blob.sh` | 旧入口兼容包装（转调上面的 py） |
 | `client_perf_meta.txt` | 构建产物：blob 大小 + 入口/函数偏移（补丁/验证脚本都读它） |

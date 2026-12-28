@@ -1,61 +1,69 @@
-# client_c — 客户端可编译 C 扩展工程
+# client_c — 客户端可编译 C 扩展工程（统一版）
 
-本目录是 **真正可编译的 C 客户端逻辑源码**（不是 Ghidra 伪代码）。它用 MinGW i686 编译成固定地址的代码块，
-由 `tools/client_autolock/apply_client_autolock_patch.py` 合入无壳重建的 `TW13032701.bin`。
-**所有客户端新增/修改逻辑都写在这里并在构建时由 C 编译产生**；引擎主体（渲染/网络/资源等未修改函数）
-仍来自仓库的可复现无壳基线（`tools/unpack/build.py` → tooltip NOP → client_perf v3）。
+本目录是 **`TW13032701.bin` 全部自有改动（新增逻辑 + 声明式补丁）的唯一源码/布局/构建/校验入口**：
+所有需要新增或修改的客户端逻辑都在这里用**标准 C 编写并经 MinGW 编译**，由统一的 `build.py` 编译、`apply.py`
+按阶段合入无壳重建基线；引擎主体未修改的函数仍使用仓库可复现的无壳基线（`tools/unpack/build.py`）。
 
-## 文件
+## 统一结构
 
 | 路径 | 说明 |
 |---|---|
-| `include/l1j_client.h` | 客户端绝对 VA 常量（全局变量/原生函数）、对象字段偏移、状态块访问宏；支持 `L1J_ADDR_SHIFT` 供离线测试平移地址 |
-| `../shared/l1j_autolock_state.h` | 状态块布局契约（`client_c` 与 `login_self` 共用）：0xCBF000，magic `0x4C4B4155`，`enabled` 在 +0x04 |
-| `src/autolock.c` | 自动攻击锁定状态机（C 实现）：维护攻击锁存位、目标有效性、移动/UI/死亡解除、目标切换、忽略拖动改选 |
-| `src/hooks.S` | 唯一汇编桩 `l1j_autolock_mouseup_stub`：保存全部寄存器/标志后询问 C 层是否保留 `DAT_008c4404` |
-| `build.py` | 编译链接到 VA 0xCBF100 → `build/autolock.bin` + `autolock_meta.json`（`D:/l1j_build/client_c` 纯 ASCII 临时目录构建） |
-| `test/autolock_host.c` | 32 位离线行为宿主：映射假游戏镜像（`L1J_ADDR_SHIFT=0x20000000`）逐一断言 11 组场景 |
-| `test/run_host_test.py` | 一键运行离线测试（期望 `RESULT: PASS`） |
+| `layout.json` | ★**唯一布局来源**：基线哈希、阶段顺序、每个模块的源码/工具链/编译参数/固定 VA/状态区/符号/补丁点/期望哈希。新增模块或改地址只改这里 |
+| `build.py` | ★统一编译：遍历 `layout.json` 中所有 `type=module` 的阶段，编译链接成固定地址 blob，校验 `blob_sha256`，产出 `build/client_c_manifest.json`（含全部符号地址） |
+| `apply.py` | ★统一应用/校验：`base → tooltip_zh_nop → perf_label → autolock`，每阶段校验 md5/sha256/size；支持 `--status / --out / --apply / --restore` |
+| `include/l1j_client.h` | 客户端绝对 VA 常量、对象字段偏移、状态块访问宏（支持 `L1J_ADDR_SHIFT` 离线测试平移） |
+| `../shared/l1j_autolock_state.h` | 自动锁定状态块契约（`client_c` 与 `login_self` 共用）：`0xCBF000`，magic `0x4C4B4155`，`enabled` 在 +0x04 |
+| `src/perf_label.c` | **掉落物标签 / NPC 名像素等价缓存**（原 `tools/client_perf`，已迁入为单一源码） |
+| `src/autolock.c` | **客户端自动攻击锁定**状态机 |
+| `src/hooks.S` | 唯一汇编桩 `l1j_autolock_mouseup_stub`（保存寄存器/标志后询问 C 层是否保留 `0x8C4404`） |
+| `test/autolock_host.c` / `test/run_host_test.py` | 32 位离线行为宿主（11 场景 30+ 断言） |
+| `build/` | 构建产物（已 gitignore）：`perf_label.bin`、`autolock.bin`、`client_c_manifest.json`、反汇编等 |
 
-## 构建与验证
+## 当前阶段（构建/校验全链，结果与部署文件逐字节一致）
+
+| 阶段 | 类型 | 内容 | 大小 | sha256 |
+|---|---|---|---|---|
+| `base` | 基线重建 | `tools/unpack/build.py`（无壳基线，md5 `4883a70e…`） | 9,159,168 | `8d8d0077…` |
+| `tooltip_zh_nop` | 声明式补丁 | VA `0x504A6D`（文件 `0x103C6D`）`je` 6 字节 → NOP，状态悬浮窗中文走 GDI 分支（md5 `19ebdaff…`） | 9,159,168 | `4d37f82e…` |
+| `perf_label` | C 模块 | `src/perf_label.c` → VA `0xCBD000`，状态区 `0xCBE200`（blob 4,520 B `7841ba42…`）；10 个绘制调用点改入口/4 框线 NOP | 9,167,360 | `229870da…` |
+| `autolock` | C 模块 | `src/autolock.c` + `hooks.S` → 状态 `0xCBF000` / 代码 `0xCBF100`（blob 840 B `d3fdf027…`）；4 个补丁点 | 9,175,552 | `6c5009fd…` |
+
+## 常用命令
 
 ```bash
-# 1) 只编译 C 模块
+cd L1J-Client-src
+# 1) 编译全部 C 模块（perf_label + autolock），校验与 layout 的 blob 哈希一致
 python src/client_c/build.py
-# 2) 离线行为测试（11 场景 / 30+ 断言）
+# 2) 离线行为测试（自动锁定）
 python src/client_c/test/run_host_test.py
-# 3) 生成完整客户端 TW13032701.bin（基线+tooltip+perf+autolock）
-python tools/build_client.py --out dist_client
+# 3) 查看部署客户端所处阶段/模块安装状态
+python src/client_c/apply.py --status
+# 4) 从仓库基线一步生成完整 TW13032701.bin（校验每阶段哈希）
+python src/client_c/apply.py --base <重建基线.bin> --out <输出.bin>
+# 5) 直接升级部署客户端（自动备份到 <客户端>/_backup/client_exe_all_<ts>/）
+python src/client_c/apply.py --apply --file "E:/天堂备份文件/自研客户端/TW13032701.bin"
+# 6) 回滚
+python src/client_c/apply.py --restore --backup <备份.bin>
+# 7) 全客户端一键构建（TW + Login.exe + login.dll + Mss32/libpng/zlib）
 python tools/build_client.py --out dist_client --install "E:/天堂备份文件/自研客户端"
-# 4) 单独应用/查看/恢复自动锁定补丁
+# 8) 旧版独立工具仍可用于细粒度回归/回滚（读同样的编译产物）：
+python tools/client_perf/verify_client_perf.py
 python tools/client_autolock/apply_client_autolock_patch.py --status
-python tools/client_autolock/apply_client_autolock_patch.py --apply   # 自动备份到客户端 _autolock_backup/
-python tools/client_autolock/apply_client_autolock_patch.py --restore
 ```
 
-当前产物：`autolock.bin` 840 B，sha256 `d3fdf02780665d8219cbdcc6b01b39730762aa777f872a19e2fc96b36163a2b0`；
-最终 `TW13032701.bin` 9,175,552 B，sha256 `6c5009fd2ec48c499092086ddc3cc89db63157749dfc8fc9670a1919265882ae`。
+## 修改指南（以后改任何客户端逻辑的流程）
 
-## 布局（0xCBF000，扩展现有 `.imp` 段尾）
+1. **改已有模块逻辑**：只改 `src/*.c`（如 `perf_label.c` / `autolock.c`）；
+2. **新增功能**：在 `src/` 写新 `.c`，在 `layout.json` 的 `stages` 加一条 `type=module`（VA、状态区、源码、
+   编译参数、补丁点、期望哈希）；
+3. **改声明式补丁**（如 NOP 某条原版指令）：在 `layout.json` 对应 `type=declarative` 阶段加/改 `patches`（记录 VA、
+   原字节、替换字节、理由）；
+4. 跑 `python src/client_c/build.py --allow-change` 得到新 blob 哈希 → 更新 `layout.json` 的 `blob_sha256`/符号/阶段
+   期望哈希 → 跑 `src/client_c/test/run_host_test.py`、`tools/client_perf/verify_client_perf.py`、全链
+   `tools/build_client.py` → 替换自研客户端并做启动/进游戏实测；
+5. 每次改动保留旧备份（`_autolock_backup/`、`_backup/client_exe_all_*`），可随时 `--restore`。
 
-```
-RVA 0x8BF000..0x8C1000（文件尾追加 0x2000；SizeOfImage 0x8BF000 -> 0x8C1000）
-  VA 0xCBF000  状态块 0x100 B：magic=0x4C4B4155 / enabled(+0x04，login.dll 写) / engaged / locked_target...
-  VA 0xCBF100  代码 blob（本目录 C 源码经 gcc + linker脚本链接，固定地址）
-    0xCBF100  l1j_autolock_reselect_guard  (cdecl)  替换 0x592A6A call 0x4E8B90
-    0xCBF170  l1j_autolock_mouseup_should_keep
-    0xCBF1B0  l1j_autolock_tick_hook       (fastcall) 替换 0x5907AB call 0x402800
-    0xCBF430  l1j_autolock_mouseup_stub    替换 0x4EA0C1/0x4EA0CA 的 mov byte[0x8C4404],0
-```
-
-## 修改指南
-
-- **改自动锁定逻辑**：只改 `src/autolock.c`，重跑 `build.py` → `apply_client_autolock_patch.py --apply`（或整包
-  `build_client.py --install`）；`layout.json` 里的 `patched_sha256/blob_sha256` 需同步更新（apply 脚本带
-  `--write-layout` 可重算写入，或手工更新）。
-- **新增客户端功能**：在本目录新增 `.c` 文件 + 在 `build.py` 源列表与 `autolock_meta.json` 符号表中登记，
-  在 `apply_client_autolock_patch.py` 里增加补丁点（同样基于反编译源码定位 vs 实机字节校验）。
-- **修改既有大函数**：从 `src/game/f_*.c` 找到逻辑后，优先在 hook 包装函数里实现（保留原函数主体，避免大段重写），
-  确有必要时可把原函数完整移植到本工程为可编译 C 并用入口 jmp 替换（需保持 cdecl/thiscall/fastcall 与
-  callee-saved 寄存器约定）。
-- 所有游戏地址/字段偏移必须注明来源（反编译函数名/VA 或实机校验命令），不要裸写魔法数。
+> 其它客户端产物（`login.dll`、`Mss32.dll`、`Login.exe`、第三方 zlib/libpng）本身已是可编译源码（`src/login_self`、
+> `src/mss32_self`、`src/launcher`、`src/third_party`），由 `tools/build_client.py` 统一构建；资源数据补丁
+> （`Tile.Pak` / `Text.pak`）由 `tools/client_patches/tile_xml`、`tools/client_patches/text` 脚本管理，
+> 全量清单见 `docs/10_客户端全部内容源码化清单_20261228.md`。

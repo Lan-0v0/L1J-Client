@@ -25,7 +25,7 @@ launcher.json    部署用配置（update_base / public_key / servers / game_exe
 docs/            架构总览、脱壳与重建、资源格式、启动与登录链、逆向方法论、保护件
 src/
   game/          游戏本体全量反编译 C（17,057 函数，Ghidra 导出，按 64KB 地址段分文件 + functions.tsv 索引）
-  client_c/      ★客户端可编译 C 扩展工程（自动攻击锁定等新逻辑；build.py 编译为固定地址模块，tools/client_autolock 合入客户端）
+  client_c/      ★客户端全部自有改动的统一可编译 C 工程（layout.json 单一布局；src/perf_label.c 掉落物标签缓存 + src/autolock.c 自动攻击锁定；build.py 编译、apply.py 统一合入）
   shared/        client_c 与 login_self 共享状态块契约头
   login_self/    自研 login.dll v15：0x5EB8F7 明文登录钩子 + 原版对话框模板 LinHelperZ + 完整功能层（动作引擎/喝水/自動續狀態/狀態/刪物/喊話/其他 7 补丁/定時/热键））
   mss32_self/    自研 Mss32.dll 兼容库（真实发声：waveOut + WAV/MP3(minimp3)，23 个 AIL_* 导出）
@@ -191,5 +191,6 @@ JAVA_HOME=<jdk11> <ghidra>/support/analyzeHeadless.bat <projDir> <proj> \
 | `docs/07_客户端补丁_状态时长与悬浮窗_20261222.md` | Tile XML 时长对齐、Text 文本对齐、悬浮窗中文 NOP 修复（已部署） |
 | `docs/08_客户端性能优化_掉落物标签_20261222.md` | 掉落物标签像素等价缓存优化（已实现、实机崩溃已回退，根因与修复方向） |
 | `docs/09_客户端自动锁定_可编译C模块_20261228.md` | 客户端自动攻击锁定：可编译 C 模块、4 个补丁点、离线测试与部署验证记录 |
+| `docs/10_客户端全部内容源码化清单_20261228.md` | 客户端全部内容（TW 补丁/login.dll/Mss32/Login.exe/资源补丁）的源码位置、构建入口与部署哈希总清单 |
 | `tools/unpack/README.md` | 重建工具链使用说明与数据表 |
 | `src/launcher/README.md` | 自研启动器说明（更新通道、清单结构、构建方法） |

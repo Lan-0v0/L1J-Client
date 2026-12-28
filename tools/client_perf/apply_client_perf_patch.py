@@ -182,7 +182,8 @@ def status(L, client_path):
     b = open(client_path, "rb").read()
     print("size    :", len(b), "sha256:", sha256(b))
     print("state   :", client_state_label(L, b))
-    patched_ext = len(b) == L["pre_len"] + L["ext_size"]
+    # 统一工程后续模块（autolock）会在本模块之后继续追加扩展区；只要长够即可定位本模块
+    patched_ext = len(b) >= L["pre_len"] + L["ext_size"]
     cur_blob = b[new_va2fo(L, L["code_va"]):new_va2fo(L, L["code_va"]) + len(blob)] if patched_ext else b""
     for va in BOX_CALLS:
         if va2fo(va) + 5 > len(b):
@@ -201,8 +202,10 @@ def status(L, client_path):
         rs = struct.unpack_from("<I", b, imp + 16)[0]
         soi = struct.unpack_from("<I", b, pe + 24 + 56)[0]
         exp = IMP_BASE_RAW + L["ext_size"]
-        print("ext: file=%d (expect %d) .imp vs=%x rs=%x SizeOfImage=%x (expect vs/rs=%x soi=%x)" % (
-            len(b), L["pre_len"] + L["ext_size"], vs, rs, soi, exp, L["old_size_of_image"] + L["ext_size"]))
+        extra = " (含后续模块扩展)" if len(b) > L["pre_len"] + L["ext_size"] else ""
+        print("ext: file=%d (>= %d) .imp vs=%x rs=%x SizeOfImage=%x (expect >= vs/rs=%x soi=%x)%s" % (
+            len(b), L["pre_len"] + L["ext_size"], vs, rs, soi, exp,
+            L["old_size_of_image"] + L["ext_size"], extra))
     print("blob installed:", cur_blob == blob)
     if patched_ext:
         st = b[new_va2fo(L, L["state_va"]):new_va2fo(L, L["state_va"]) + L["state_len"]]
