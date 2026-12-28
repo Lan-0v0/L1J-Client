@@ -298,7 +298,7 @@ static int obj_name_ansi(unsigned obj, char *out, int cap)
 }
 
 /* 去掉原版显示名的修饰后缀，得到纯物品/技能名
- *   原版规则：state<2 时去掉 " (使用中)"/" (揮舞)"；state>=2 时截掉最后一个 '(' 起 */
+ *   原版规则：state<2 时去掉 " (使用中)"/" (挥舞)"；state>=2 时截掉最后一个 '(' 起 */
 static void clean_obj_name(const wchar_t *raw, int state, wchar_t *out, int cap)
 {
     wchar_t tmp[256];
@@ -306,7 +306,7 @@ static void clean_obj_name(const wchar_t *raw, int state, wchar_t *out, int cap)
     lstrcpynW(tmp, raw, 256);
     if (state < 2) {
         static const wchar_t *suf1 = L" (使用中)";
-        static const wchar_t *suf2 = L" (揮舞)";
+        static const wchar_t *suf2 = L" (挥舞)";
         int l1 = lstrlenW(suf1), l2 = lstrlenW(suf2);
         n = lstrlenW(tmp);
         if (n >= l1 && lstrcmpW(tmp + n - l1, suf1) == 0) tmp[n - l1] = 0;
@@ -1706,7 +1706,7 @@ static void status_tick(void)
     }
 
     /* 磨刀石修武器（原版 FUN_1000d3f0：从背包头向后找 state==1、cat==1、已装备(equip&1) 的武器，
-     * 名字含 "損壞度 x.x" 且数值>0 即对石头发 0x2C+石头+武器） */
+     * 名字含 "损坏度 x.x" 且数值>0 即对石头发 0x2C+石头+武器） */
     if (g_cfg.grind) {
         unsigned stone, cont, cnt = 0, arr = 0, i;
         stone = find_inv_item(L"磨刀石");
@@ -1738,7 +1738,7 @@ static void status_tick(void)
                         an[k] = 0;
                     }
                     a2w(an, raw, 256);
-                    p = wcsstr(raw, L"損壞度 ");
+                    p = wcsstr(raw, L"损坏度 ");
                     if (!p) p = wcsstr(raw, L"损坏度 ");
                     if (!p) continue;
                     {
@@ -1789,7 +1789,7 @@ static void delete_tick(void)
     /* 溶解（原版 1000db20）：从背包末尾向前找匹配 "1," 的；每 tick 只成功 1 件。
      * 原版刪物定时器（10006ce0）：同一 tick 先调溶解再调删除，两者互不跳过。 */
     {
-        unsigned stone = find_inv_item(L"溶解劑");
+        unsigned stone = find_inv_item(L"溶解剂");
         if (!stone) stone = find_inv_by_catid(0x0E, 0xA30);
         if (stone) {
             unsigned so = 0;
@@ -1947,9 +1947,9 @@ static void fill_delete_combo(void)
         nlen = lstrlenW(nm);
         if (!nlen) continue;
         if (wcsstr(nm, L"+")) continue;                       /* 原版：含 '+' 跳过 */
-        if (nlen >= 2 && wcsncmp(nm, L"金幣", 2) == 0) continue;   /* 金幣 */
+        if (nlen >= 2 && wcsncmp(nm, L"金币", 2) == 0) continue;   /* 金幣 */
         if (nlen >= 5 && lstrcmpW(nm + nlen - 5, L"(使用中)") == 0) continue;
-        if (nlen >= 4 && lstrcmpW(nm + nlen - 4, L"(揮舞)") == 0) continue;
+        if (nlen >= 4 && lstrcmpW(nm + nlen - 4, L"(挥舞)") == 0) continue;
         {
             LRESULT idx = SendMessageW(combo, CB_GETCOUNT, 0, 0);
             if (idx < 0) idx = 0;
@@ -2078,14 +2078,14 @@ static INT_PTR CALLBACK page_dlgproc(HWND h, UINT msg, WPARAM wp, LPARAM lp)
         else if (page == 4) SetTimer(h, 5, (UINT)(g_talk_interval * 1000), NULL); /* 喊話 2000ms */
         else if (page == 6) SetTimer(h, 7, 1000, NULL);/* 定時 1000ms */
         /* 其他页新增：自动攻击锁定复选框（自研扩展，运行时创建，不改原版模板）。
-         * 位置紧接模板中「怪物等級色彩」控件 (0,41,64,10 DLU) 下方一行：x=0,y=53,cx=150,cy=10 DLU
-         * （与左列 全白天 4 / 海底抽水 16 / 降低CPU 28 / 怪物等級色彩 41 同列同 12DLU 行距）；
-         * 字体取同页模板复选框(2016)的字体，确保与原界面一致。 */
+         * 位置紧接模板中「怪物等級色彩」控件 (0,41,64,10 DLU) 下方一行：x=0,y=53,cx=64,cy=10 DLU
+         * （与左列 全白天 4 / 海底抽水 16 / 降低CPU 28 / 怪物等級色彩 41 同列同 12DLU 行距、同 64DLU 宽）；
+         * 字体取同页模板复选框(2016)的字体，确保与原界面一致。文字仅六个简体字：自动攻击锁定。 */
         if (page == 5) {
             RECT r;
-            r.left = 0; r.top = 53; r.right = 150; r.bottom = 63;
+            r.left = 0; r.top = 53; r.right = 64; r.bottom = 63;
             MapDialogRect(h, &r);
-            HWND c = CreateWindowExW(0, L"BUTTON", L"自動鎖定攻擊（點怪後持續攻擊）",
+            HWND c = CreateWindowExW(0, L"BUTTON", L"自动攻击锁定",
                 WS_CHILD | WS_VISIBLE | BS_AUTOCHECKBOX | WS_TABSTOP,
                 r.left, r.top, r.right - r.left, r.bottom - r.top,
                 h, (HMENU)(INT_PTR)AUTOLOCK_CTRL_ID, g_hinst, NULL);
@@ -2138,7 +2138,7 @@ static INT_PTR CALLBACK page_dlgproc(HWND h, UINT msg, WPARAM wp, LPARAM lp)
 }
 
 /* ================= 主对话框（原版 IDD 1000 + 7 页子对话框） ================= */
-static const wchar_t *TAB_NAMES[7] = { L"喝水", L"輔助", L"狀態", L"刪物", L"喊話", L"其他", L"定時" };
+static const wchar_t *TAB_NAMES[7] = { L"喝水", L"辅助", L"状态", L"删物", L"喊话", L"其他", L"定时" };
 
 static void show_page(int page)
 {
@@ -2171,7 +2171,7 @@ static void main_tick(void)
             push_autolock_state(g_cfg.autolock);
             if (g_dlg) ui_refresh_from_cfg();
             dbg_logf(L"cfg loaded: %s", g_ini_path);
-            chat_add_line(L"LinHelperZ-執行中", CHAT_TYPE_LHZ);   /* 原版 10001613 載入後寫一行 */
+            chat_add_line(L"LinHelperZ-执行中", CHAT_TYPE_LHZ);   /* 原版 10001613 載入後寫一行 */
         }
     } else if (g_loaded) {
         int i;
@@ -2302,7 +2302,7 @@ static void create_helper_window(void)
     g_dlg = CreateDialogIndirectParamW(g_hinst, (LPCDLGTEMPLATEW)g_main_tmpl, owner, main_dlgproc, 0);
     err = GetLastError();
     if (!g_dlg) { dbg_logf(L"CreateDialog(TMPL_MAIN) FAILED err=%lu", err); return; }
-    SetWindowTextW(g_dlg, L"LinHelperZ-執行中");
+    SetWindowTextW(g_dlg, L"LinHelperZ-执行中");
     dbg_logf(L"dialog created hwnd=%p owner=%p tab=%p pages=%p,%p,%p,%p,%p,%p,%p", g_dlg, owner, g_tab,
              g_page[0], g_page[1], g_page[2], g_page[3], g_page[4], g_page[5], g_page[6]);
 }

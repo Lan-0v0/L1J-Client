@@ -16,18 +16,21 @@
 
 
 
-## v17：其他页新增「自動鎖定攻擊」开关（2026-12-28）
+## v17：其他页新增「自动攻击锁定」开关（2026-12-28）
 
 - LinHelperZ「其他」页运行时动态创建一个复选框（控件 ID 2999，不改原版 DLGTEMPLATEEX 模板）：
-  `自動鎖定攻擊（點怪後持續攻擊）`，默认关。位置紧接模板「怪物等級色彩」(0,41,64,10 DLU) 下方一行
-  （x=0,y=53,cx=150,cy=10 DLU，与左列同列同 12DLU 行距），字体取同页模板控件 2016 的字体，
+  `自动攻击锁定`（仅六字），默认关。位置紧接模板「怪物等級色彩」(0,41,64,10 DLU) 下方一行
+  （x=0,y=53,cx=64,cy=10 DLU，与左列同列同 12DLU 行距同宽），字体取同页模板控件 2016 的字体，
   样式/对齐与原界面一致；`harness3 other` 场景已加入位置/左对齐/字体一致断言。
 - 配置：按角色写 `<角色名>.ini` 的 `[AutoLock] Enable=0/1`；读档/切换角色/点击复选框/离开游戏时都会把开关写入
   客户端 `TW13032701.bin` 扩展区状态块 `0xCBF000`（magic `0x4C4B4155`，偏移 +0x04 = enabled）。
 - 旧客户端（无该扩展区或 magic 不符）会安全跳过写入；不碰原版 7 项 Option 逻辑。
 - 实现：`push_autolock_state()` / `cfg_load` / `cfg_save` / `ui_sync_to_cfg` / `ui_refresh_from_cfg` /
   `page_dlgproc WM_INITDIALOG(page==5)` / `page_button(page==5,id==2999)` / `main_tick` 进出游戏状态同步。
-- 回归：`tools/verify/run_verify.sh` 11 场景全部 PASS；部署 `login.dll` 71,680 B / md5 `434a01c01fc06ef8fd8bccf2931ab594`。
+- 界面简体化（2026-12-29）：整个 LinHelperZ 界面文字统一改为简体中文——窗口标题 `LinHelperZ-执行中`、7 个页签（喝水/辅助/状态/删物/喊话/其他/定时）、
+  8 个 DLGTEMPLATEEX 模板内所有控件文字（HP小于/启用/删除/间隔/重计/显示经验值/魂体后瞬移 等）与源码字符串（损坏度/溶解剂/金币等）均做繁→简映射；
+  模板文本保持等长重写字节。`harness3` 同步断言与截图（`docs/screenshots/linhelperz_pages_simplified_20261229.png`）。
+- 回归：`tools/verify/run_verify.sh` 11 场景全部 PASS；部署 `login.dll` 71,680 B / md5 `0866bad645cf61db2f1c712377333475`。
 
 ## v16：支持非默认端口选区（2001 合区）直连（2026-12-23）
 

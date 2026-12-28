@@ -339,7 +339,7 @@ static BOOL CALLBACK find_cb(HWND h, LPARAM lp)
     GetWindowThreadProcessId(h, &pid);
     if (pid != GetCurrentProcessId()) return TRUE;
     GetWindowTextW(h, t, 64);
-    if (wcscmp(t, L"LinHelperZ-執行中") == 0) { g_found = h; return FALSE; }
+    if (wcscmp(t, L"LinHelperZ-执行中") == 0) { g_found = h; return FALSE; }
     return TRUE;
 }
 static HWND find_helper(void)
@@ -391,7 +391,7 @@ static int scn_basic(void)
     press_home();
     pump(400);
     h = find_helper();
-    if (!h) { fail("按 Home 未创建 LinHelperZ-執行中 窗口"); return 1; }
+    if (!h) { fail("按 Home 未创建 LinHelperZ-执行中 窗口"); return 1; }
     ok("Home 创建主窗");
     GetWindowRect(h, &rc);
     printf("   rect=%ldx%ld\n", rc.right - rc.left, rc.bottom - rc.top);
@@ -407,8 +407,8 @@ static int scn_basic(void)
         printf("   chat slot=%d type=0x%x\n", slot, ty);
         if (ty != 0x7d0) fail("载入提示 type 应为 0x7d0");
         else if (strstr((char *)(ULONG_PTR)(X(0x00796C10) + slot * 0x126), "LinHelperZ-") == NULL) fail("文本不对");
-        else ok("载入后聊天环写入 LinHelperZ-執行中 (type 0x7d0)");
-    } else fail("聊天环未找到 LinHelperZ-執行中");
+        else ok("载入后聊天环写入 LinHelperZ-执行中 (type 0x7d0)");
+    } else fail("聊天环未找到 LinHelperZ-执行中");
     if (W32(X(0x00780DB0)) == 1) ok("聊天写指针 0x780DB0 前进为 1"); else fail("0x780DB0 未前进");
     /* 再按 Home 隐藏 */
     press_home(); pump(200);
@@ -459,12 +459,12 @@ static int scn_poly_anti_grind(void)
 {
     HWND h; HINSTANCE dll; Ev e;
     write_ini("[OtherState]\r\nViewExp=0\r\nGrindStone=1\r\nPolymorphs=1,骷髅\r\nAntidote=1,解毒药水\r\nHotkeyF1=0,\r\nHotkeyF2=0,\r\nHotkeyF3=0,\r\nHotkeyF4=0,\r\n");
-    add_item("變形卷軸", 6001, 0x10, 0x1D8, 0, 0);
+    add_item("变形卷軸", 6001, 0x10, 0x1D8, 0, 0);
     add_item("解毒药水", 6002, 0x0E, 0x59, 0, 0);
     add_item("磨刀石", 6003, 0x0E, 0x1DE, 0, 0);
     add_item("+7 細劍", 6004, 1, 0x46, 1, 1);  /* 名字不含損壞度 → 不改名? 测下方改名 */
     /* 给武器名字打上損壞度（重新设名）：用 obj_name 替换 */
-    W32((unsigned)(ULONG_PTR)g_items[3].buf + 0x0C) = (unsigned)(ULONG_PTR)_strdup(to_acp("細劍 損壞度 5.0"));
+    W32((unsigned)(ULONG_PTR)g_items[3].buf + 0x0C) = (unsigned)(ULONG_PTR)_strdup(to_acp("細劍 损坏度 5.0"));
     W32((unsigned)(ULONG_PTR)g_items[3].buf + 0x78) = W32((unsigned)(ULONG_PTR)g_items[3].buf + 0x0C);
     inv_count(g_nitems);
     g_hp_slot = 100; g_mp_slot = 100;
@@ -476,8 +476,8 @@ static int scn_poly_anti_grind(void)
     pump(2000);                /* 等狀態页 1830ms 定时 */
     if (find_ev("send", 0x2C, 6001, "re skeleton", &e) ||
         (g_nev > 0 && find_ev("send", 0x2C, 6001, NULL, &e) && strcmp(e.str, "re skeleton") == 0))
-        ok("變身: 變形卷軸/G=re skeleton");
-    else { fail("變身未触发或 /G= 参数不对"); dump_ev(); }
+        ok("变身: 变形卷軸/G=re skeleton");
+    else { fail("变身未触发或 /G= 参数不对"); dump_ev(); }
     if (find_ev("send", 0x2C, 6002, NULL, &e)) ok("解毒: 中毒时使用 解毒药水");
     else { fail("解毒未触发"); dump_ev(); }
     if (find_ev("send", 0x2C, 6003, NULL, &e) && e.v[3] == 6004) ok("磨刀石: 0x2C 石头→武器(6004)");
@@ -494,7 +494,7 @@ static int scn_del_talk_timer(void)
               "[Timer]\r\nEnable=1\r\nTimer1=1,1,定时药水\r\nTimer2=0,1,\r\nTimer3=0,1,\r\nTimer4=0,1,\r\nTimer5=0,1,\r\nTimer6=0,1,\r\n");
     add_item("测试删除物", 7001, 0x0E, 0x200, 0, 0);
     add_item("测试溶解物", 7002, 0x0E, 0x201, 0, 0);
-    add_item("溶解劑", 7003, 0x0E, 0xA30, 0, 0);
+    add_item("溶解剂", 7003, 0x0E, 0xA30, 0, 0);
     add_item("定时药水", 7004, 0x0E, 0x202, 0, 0);
     inv_count(g_nitems);
     dll = LoadLibraryA("login.dll");
@@ -503,21 +503,21 @@ static int scn_del_talk_timer(void)
     h = find_helper();
     if (!h) { fail("窗口未创建"); return 1; }
     pump(2600);  /* 等删物 2100ms + 喊话 2s + 定时 1s */
-    if (find_ev("send", 0xD1, 7001, NULL, &e)) ok("刪物: 0xD1 删除 测试删除物");
-    else { fail("刪物 0xD1 未触发"); dump_ev(); }
+    if (find_ev("send", 0xD1, 7001, NULL, &e)) ok("删物: 0xD1 删除 测试删除物");
+    else { fail("删物 0xD1 未触发"); dump_ev(); }
     n = 0;
-    if (find_ev("send", 0x2C, 7003, NULL, &e) && e.v[3] == 7002) ok("刪物: 溶解劑 0x2C→测试溶解物");
+    if (find_ev("send", 0x2C, 7003, NULL, &e) && e.v[3] == 7002) ok("删物: 溶解剂 0x2C→测试溶解物");
     else { fail("溶解未触发"); dump_ev(); }
     /* 喊話: ccs op=0xBE type=2 str="你好喊话" */
     {
         int found = 0, i;
         for (i = 0; i < g_nev; ++i) if (strcmp(g_ev[i].kind, "send") == 0 && g_ev[i].fmt[0] == 'c' && g_ev[i].fmt[1] == 'c' &&
             g_ev[i].fmt[2] == 's' && g_ev[i].v[1] == 0xBE && g_ev[i].v[2] == 2 && strcmp(g_ev[i].str, to_acp("你好喊话")) == 0) found = 1;
-        if (found) ok("喊話: 0xBE type2 发送 '你好喊话'");
-        else { fail("喊話未触发"); dump_ev(); }
+        if (found) ok("喊话: 0xBE type2 发送 '你好喊话'");
+        else { fail("喊话未触发"); dump_ev(); }
     }
-    if (find_ev("send", 0x2C, 7004, NULL, &e)) ok("定時: 1 秒执行 定时药水");
-    else { fail("定時未触发"); dump_ev(); }
+    if (find_ev("send", 0x2C, 7004, NULL, &e)) ok("定时: 1 秒执行 定时药水");
+    else { fail("定时未触发"); dump_ev(); }
     return g_fail;
 }
 
@@ -536,14 +536,14 @@ static int scn_viewexp_info(void)
     press_home(); pump(2100);    /* 载入 + 首个 1830ms tick 记录 prev=2000 */
     W32(X(0x009E2E2C)) = 2100;   /* 改经验触发下一次 tick */
     pump(2000);
-    if (chat_find("2100 / -2 / 301 / 100", &ty, &slot)) ok("顯示經驗值: '2100 / -2 / 301 / 100'");
+    if (chat_find("2100 / -2 / 301 / 100", &ty, &slot)) ok("显示经验值: '2100 / -2 / 301 / 100'");
     else {
         char msg[200]; int i;
         for (i = 0; i < 150; ++i) {
             char *s = (char *)(ULONG_PTR)(X(0x00796C10) + i * 0x126);
             if (s[0]) { printf("   chat[%d]='%s' type=0x%x\n", i, s, *(unsigned short *)(s + 0x60)); }
         }
-        snprintf(msg, sizeof(msg), "顯示經驗值文本不匹配");
+        snprintf(msg, sizeof(msg), "显示经验值文本不匹配");
         fail(msg);
     }
     h = find_helper();
@@ -584,10 +584,10 @@ static int scn_other_opts(void)
     if (!dll) { fail("LoadLibrary"); return 1; }
     press_home(); pump(400);
     if (W8(X(0x004E4320)) == 0x90 && W8(X(0x004E4321)) == 0xE9) ok("Option1 全白天 补丁 90 E9"); else fail("Option1 补丁不对");
-    if (W8(X(0x004E5D94)) == 0x90 && W8(X(0x004E5D99)) == 0x90) ok("Option5 怪物等級色彩 补丁 NOP×6"); else fail("Option5 补丁不对");
+    if (W8(X(0x004E5D94)) == 0x90 && W8(X(0x004E5D99)) == 0x90) ok("Option5 怪物等级色彩 补丁 NOP×6"); else fail("Option5 补丁不对");
     if (W8(X(0x004D6C49)) == 0x90 && W8(X(0x004D6C4A)) == 0x90) ok("Option6 降低CPU 补丁 90 90"); else fail("Option6 补丁不对");
     if (W8(X(0x004E4CC4)) == 0xEB) ok("Option7 海底抽水 补丁 EB"); else fail("Option7 补丁不对");
-    /* 自研「自動鎖定攻擊」复选框：位置紧接模板「怪物等級色彩」(id 2016) 下方、左对齐、同字体 */
+    /* 自研「自动攻击锁定」复选框：位置紧接模板「怪物等級色彩」(id 2016) 下方、左对齐、同字体 */
     {
         HWND h = find_helper();
         HWND hLock = h ? find_child_by_id(h, 2999) : NULL;
@@ -598,15 +598,21 @@ static int scn_other_opts(void)
             HFONT f1, f2;
             GetWindowRect(hOpt, &rOpt);
             GetWindowRect(hLock, &rLock);
-            ok("其他页: 自動鎖定攻擊 控件已创建");
+            ok("其他页: 自动攻击锁定 控件已创建");
             if (rLock.left == rOpt.left && rLock.top > rOpt.bottom && (rLock.top - rOpt.bottom) <= 40)
-                ok("其他页: 自動鎖定攻擊 紧接 怪物等級色彩 下方且左对齐");
-            else { fail("其他页: 自動鎖定攻擊 位置不对"); printf("  opt=(%ld,%ld,%ld,%ld) lock=(%ld,%ld,%ld,%ld)\n",
+                ok("其他页: 自动攻击锁定 紧接 怪物等级色彩 下方且左对齐");
+            else { fail("其他页: 自动攻击锁定 位置不对"); printf("  opt=(%ld,%ld,%ld,%ld) lock=(%ld,%ld,%ld,%ld)\n",
                 rOpt.left, rOpt.top, rOpt.right, rOpt.bottom, rLock.left, rLock.top, rLock.right, rLock.bottom); }
             f1 = (HFONT)SendMessageW(hOpt, WM_GETFONT, 0, 0);
             f2 = (HFONT)SendMessageW(hLock, WM_GETFONT, 0, 0);
-            if (f1 && f1 == f2) ok("其他页: 自動鎖定攻擊 字体与模板控件一致");
-            else { fail("其他页: 自動鎖定攻擊 字体不一致"); printf("  f1=%p f2=%p\n", (void *)f1, (void *)f2); }
+            if (f1 && f1 == f2) ok("其他页: 自动攻击锁定 字体与模板控件一致");
+            else { fail("其他页: 自动攻击锁定 字体不一致"); printf("  f1=%p f2=%p\n", (void *)f1, (void *)f2); }
+            {
+                wchar_t txt[64];
+                GetWindowTextW(hLock, txt, 64);
+                if (wcscmp(txt, L"自动攻击锁定") == 0) ok("其他页: 按钮文字仅为简体 自动攻击锁定");
+                else { fail("其他页: 按钮文字不符"); printf("  text=%ls\n", txt); }
+            }
         } else fail("其他页: 找不到 2016/2999 控件");
     }
     return g_fail;
@@ -625,8 +631,8 @@ static int scn_aid(void)
     if (!dll) { fail("LoadLibrary"); return 1; }
     press_home(); pump(300);
     pump(2000);               /* 辅助页 1810ms */
-    if (find_ev("send", 0x2C, 8001, NULL, &e)) ok("輔助: 图标为0 触发 自动续状态 自我加速药水");
-    else { fail("輔助续状态未触发"); dump_ev(); }
+    if (find_ev("send", 0x2C, 8001, NULL, &e)) ok("辅助: 图标为0 触发 自动续状态 自我加速药水");
+    else { fail("辅助续状态未触发"); dump_ev(); }
     return g_fail;
 }
 
@@ -645,7 +651,7 @@ static int scn_me(void)
     press_home(); pump(300);
     pump(2000);
     if (find_ev("cast", 0, 0x8001, NULL, &e)) {
-        ok("輔助: /ME 图标为0 触发 神圣疾走/ME 施法");
+        ok("辅助: /ME 图标为0 触发 神圣疾走/ME 施法");
         if (e.v[3] != 1) fail("施法 flag 应为 1");
         else ok("施法 flag=1");
         if (e.v[4] != (unsigned)(ULONG_PTR)g_player) fail("施法时目标未临时设为玩家自身（会弹手动选目标）");
@@ -756,9 +762,12 @@ static int scn_shot(void)
     {
         HWND tab = GetDlgItem(h, 2000);
         const char *out = getenv("LHZ_SHOT_BMP");
+        const char *tabenv = getenv("LHZ_SHOT_TAB");
+        int tabidx = (tabenv && *tabenv) ? atoi(tabenv) : 5;
+        if (tabidx < 0 || tabidx > 6) tabidx = 5;
         if (tab) {
             NMHDR nh;
-            SendMessageW(tab, TCM_SETCURSEL, 5, 0);
+            SendMessageW(tab, TCM_SETCURSEL, tabidx, 0);
             memset(&nh, 0, sizeof(nh));
             nh.hwndFrom = tab; nh.idFrom = 2000; nh.code = TCN_SELCHANGE;
             SendMessageW(h, WM_NOTIFY, 2000, (LPARAM)&nh);
