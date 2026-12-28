@@ -14,7 +14,7 @@ mkdir -p "$OUT"
   "$GCC" -shared -O2 -DZLIB_DLL -o "$OUT/zlib1.dll" \
       adler32.c crc32.c deflate.c infback.c inffast.c inflate.c inftrees.c \
       trees.c uncompr.c zutil.c compress.c gzclose.c gzlib.c gzread.c gzwrite.c \
-      -Wl,--out-implib,libz_tmp.a
+      -Wl,--disable-auto-image-base -Wl,--no-insert-timestamp -Wl,--out-implib,libz_tmp.a
 )
 # 2) libpng 1.2.13（导出含 png_check_sig，与客户端导入表一致；依赖 zlib1）
 (
@@ -22,7 +22,7 @@ mkdir -p "$OUT"
   "$GCC" -O2 -I"$HERE/zlib" -DPNG_BUILD_DLL -c png.c pngset.c pngget.c pngrutil.c \
       pngtrans.c pngwutil.c pngread.c pngrio.c pngwio.c pngmem.c pngerror.c \
       pngpread.c pngwrite.c pngrtran.c pngwtran.c
-  "$GCC" -shared -o "$OUT/libpng13.dll" *.o ../zlib/libz_tmp.a
+  "$GCC" -shared -Wl,--disable-auto-image-base -Wl,--no-insert-timestamp -o "$OUT/libpng13.dll" *.o ../zlib/libz_tmp.a
   rm -f *.o ../zlib/libz_tmp.a
 )
 ls -la "$OUT/zlib1.dll" "$OUT/libpng13.dll"
