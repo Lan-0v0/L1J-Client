@@ -354,3 +354,20 @@ python tools/win7/check_pe_imports.py dist-win7/l1j-launcher.exe
 - [x] 联网超时（WinHTTP 解析 3s / 连接 3s / 发送 5s / 接收 5s）
 - [ ] 「Recover」按钮接线到 `rollback()`（函数已就绪，按钮仍是占位）
 - [ ] 清单全量语义（`export_changes` 只写本次变更，玩家跳版本可能漏更）
+
+## 启动耗时优化（2026-12-30）
+
+之前每次启动登录器在「正在檢查更新…」阶段都要 6~8 秒：`update::plan()` 每次都对客户端做全量校验——
+① 把 `Tile.pak`（456 MB、4278 条）所有条目逐条读出来算 SHA-256（实际清单只校验 2 条）；
+② 对 files 通道 1169 个地图 `.s32`（158 MB）逐个全量哈希。更新没变也要重算，纯属浪费。
+
+优化（不改变更新语义与校验强度）：
+
+- **明文容器按需哈希**：`read_plain_index()` 只对清单 `plain_containers.entries` 点名的条目读数据并算 SHA-256，
+  其余条目只校验索引记录合法性/越界/重名，不再读 456 MB 数据；
+- **文件校验 stat 缓存**：`L1J_Update.json` 新增 `file_stamps`（路径→size+mtime 秒，1169 条）。
+  下次启动若本地 version == 清单 version 且文件 size/mtime 未变 → 直接视为已校验通过；
+  文件缺失、大小变化、mtime 变化、版本升级（清单版本不同）都会退回完整 SHA-256 校验/下载。
+  更新完成后再按当前文件 stat 重新写入缓存。
+
+实测（本机，客户端目录）：首次（无缓存）8.13s → 2.61s；之后每次启动 0.37s（缓存命中）。

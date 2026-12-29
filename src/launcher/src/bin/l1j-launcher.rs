@@ -182,7 +182,7 @@ fn worker(cfg: Config, client: PathBuf, state: ui::Shared, self_updated: bool) {
         && plan.to_remove.is_empty()
         && plan.plain.is_empty()
     {
-        let _ = update::write_local_version(&client, &plan.version, &[], &[]);
+        let _ = update::write_local_version_stamped(&client, &plan.version, &[], &[], &plan.verified_files);
         // 本地已经和清单一致 ⇒ 上次更新是成功的，遗留的备份可以清了
         update::cleanup_backup(&client);
         set(Phase::Done, 1.0, 1.0, format!("已是最新（{}）", plan.version));
@@ -294,7 +294,8 @@ fn worker(cfg: Config, client: PathBuf, state: ui::Shared, self_updated: bool) {
         }
     }
 
-    let _ = update::write_local_version(&client, &plan.version, &applied_text, &applied_files);
+    let stamps = update::collect_file_stamps(&client, &manifest.files.clone().unwrap_or_default().entries);
+    let _ = update::write_local_version_stamped(&client, &plan.version, &applied_text, &applied_files, &stamps);
     set(Phase::Done, 1.0, 1.0, format!("更新完成（{}）", plan.version));
 }
 
@@ -562,7 +563,8 @@ fn console_flow(cfg: &Config, client: &Path, self_updated: bool) {
         }
     }
 
-    let _ = update::write_local_version(client, &plan.version, &applied_text, &applied_files);
+    let stamps = update::collect_file_stamps(client, &manifest.files.clone().unwrap_or_default().entries);
+    let _ = update::write_local_version_stamped(client, &plan.version, &applied_text, &applied_files, &stamps);
     if applied_text.is_empty() && applied_files.is_empty() {
         update::cleanup_backup(client);
         println!("已是最新。");

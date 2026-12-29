@@ -5,7 +5,7 @@ use crate::manifest::{self, Entry, FileEntry, Files, Manifest, PlainEntry};
 use l1pak::Container;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::io::Read;
 use std::path::{Path, PathBuf};
 
@@ -27,6 +27,24 @@ pub struct LocalVersion {
     /// 本次写入/删除的普通文件（相对路径）
     #[serde(default)]
     pub files: Vec<String>,
+    /// 上次校验通过时的文件 stat 缓存（清单版本未变且 size/mtime 未变则跳过重新哈希，加速启动）
+    #[serde(default)]
+    pub file_stamps: Vec<FileStamp>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct FileStamp {
+    pub path: String,
+    pub size: u64,
+    pub mtime: u64,
+}
+
+fn file_mtime(md: &std::fs::Metadata) -> u64 {
+    md.modified()
+        .ok()
+        .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
+        .map(|d| d.as_secs())
+        .unwrap_or(0)
 }
 
 /// 文件通道的下载/删除计划
@@ -60,6 +78,8 @@ pub struct Plan {
     pub to_remove: Vec<String>,
     /// 明文容器里内容不同、需要替换的条目
     pub plain: Vec<PlainPatch>,
+    /// 本次校验通过的普通文件 stat（用于写入 LocalVersion.file_stamps）
+    pub verified_files: Vec<FileStamp>,
 }
 
 pub fn sha256_hex(data: &[u8]) -> String {
@@ -80,15 +100,52 @@ pub fn write_local_version(
     entries: &[String],
     files: &[String],
 ) -> Result<(), String> {
+    write_local_version_stamped(client, version, entries, files, &[])
+}
+
+/// 写版本文件并带普通文件 stat 缓存（下次启动同版本且文件 size/mtime 未变时免重新哈希）
+pub fn write_local_version_stamped(
+    client: &Path,
+    version: &str,
+    entries: &[String],
+    files: &[String],
+    file_stamps: &[FileStamp],
+) -> Result<(), String> {
     let v = LocalVersion {
         version: version.to_string(),
         applied_at: now_string(),
         entries: entries.to_vec(),
         files: files.to_vec(),
+        file_stamps: file_stamps.to_vec(),
     };
     let p = client.join(VERSION_FILE);
     std::fs::write(&p, serde_json::to_string_pretty(&v).unwrap())
         .map_err(|e| format!("写版本文件失败 {}: {}", p.display(), e))
+}
+
+/// 更新完成后收集普通文件当前 stat（size 与清单一致才入缓存，否则下次启动重新校验/下载）
+pub fn collect_file_stamps(client: &Path, entries: &[FileEntry]) -> Vec<FileStamp> {
+    let mut out = Vec::new();
+    for e in entries {
+        let rel_name = e.path.replace('\\', "/");
+        if rel_name.eq_ignore_ascii_case("launcher.json") {
+            continue;
+        }
+        let rel = match safe_rel_path(&e.path) {
+            Ok(r) => r,
+            Err(_) => continue,
+        };
+        let md = match std::fs::metadata(client.join(&rel)) {
+            Ok(m) if m.is_file() => m,
+            _ => continue,
+        };
+        let sz = md.len();
+        if sz != e.size {
+            continue;
+        }
+        out.push(FileStamp { path: rel_name, size: sz, mtime: file_mtime(&md) });
+    }
+    out
 }
 
 fn now_string() -> String {
@@ -140,19 +197,47 @@ pub fn plan(m: &Manifest, c: Option<&Container>, client: &Path) -> Result<Plan, 
 
     let f = m.files.clone().unwrap_or_default();
     let mut files = FilePlan::default();
+    // 同版本二次启动加速：若本地版本 == 清单版本且文件 size+mtime(秒) 未变，直接视为已校验，
+    // 不再每次启动重读/重哈希近 160MB 地图文件；任一文件变动/缺失仍走完整 SHA-256 校验。
+    let mut stamp_cache: HashMap<String, (u64, u64)> = HashMap::new();
+    if let Some(lv) = read_local_version(client) {
+        if lv.version == m.version {
+            for st in lv.file_stamps {
+                stamp_cache.insert(st.path.replace('\\', "/"), (st.size, st.mtime));
+            }
+        }
+    }
+    let mut verified_files: Vec<FileStamp> = Vec::new();
     for e in &f.entries {
+        let rel_name = e.path.replace('\\', "/");
         // [native] 本地 launcher.json 由我们维护（指向直启 TW13032701.bin），不被更新通道覆盖
-        if e.path.replace('\\', "/").eq_ignore_ascii_case("launcher.json") {
+        if rel_name.eq_ignore_ascii_case("launcher.json") {
             files.skipped += 1;
             continue;
         }
         let rel = safe_rel_path(&e.path)?;
         let dest = client.join(&rel);
+        let meta = std::fs::metadata(&dest).ok().filter(|md| md.is_file());
+        let cache_hit = match (&meta, stamp_cache.get(&rel_name)) {
+            (Some(md), Some(&(cs, cm))) => md.len() == e.size && cs == e.size && cm == file_mtime(md),
+            _ => false,
+        };
+        if cache_hit {
+            let md = meta.as_ref().unwrap();
+            verified_files.push(FileStamp { path: rel_name, size: md.len(), mtime: file_mtime(md) });
+            files.skipped += 1;
+            continue;
+        }
         let same = match sha256_file(&dest) {
             Some((sz, h)) => sz == e.size && h == e.sha256,
             None => false,
         };
         if same {
+            if let Some(md) = &meta {
+                if md.len() == e.size {
+                    verified_files.push(FileStamp { path: rel_name, size: md.len(), mtime: file_mtime(md) });
+                }
+            }
             files.skipped += 1;
         } else {
             files.to_download.push(e.clone());
@@ -172,7 +257,8 @@ pub fn plan(m: &Manifest, c: Option<&Container>, client: &Path) -> Result<Plan, 
         if pak == idx {
             return Err(format!("明文容器的 pak 与 idx 不能同名：{}", pak));
         }
-        let table = read_plain_index(&client.join(&idx), &client.join(&pak))?;
+        let wanted: HashSet<String> = container.entries.iter().map(|e| e.name.clone()).collect();
+        let table = read_plain_index(&client.join(&idx), &client.join(&pak), &wanted)?;
         for e in &container.entries {
             validate_plain_entry_name(&e.name)?;
             let local = table.get(&e.name).ok_or_else(|| {
@@ -206,6 +292,7 @@ pub fn plan(m: &Manifest, c: Option<&Container>, client: &Path) -> Result<Plan, 
         files,
         to_remove,
         plain,
+        verified_files,
     })
 }
 
@@ -241,7 +328,11 @@ fn validate_plain_entry_name(name: &str) -> Result<(), String> {
 ///
 /// 记录格式与 Text 相同（4 字节条数 + 28 字节记录），但索引和数据都不加密。
 /// 同名条目直接拒绝，避免改错其中一条。
-fn read_plain_index(idx_path: &Path, pak_path: &Path) -> Result<std::collections::HashMap<String, (u64, String)>, String> {
+fn read_plain_index(
+    idx_path: &Path,
+    pak_path: &Path,
+    wanted: &HashSet<String>,
+) -> Result<std::collections::HashMap<String, (u64, String)>, String> {
     use std::io::{Read, Seek, SeekFrom};
     let mut idx = std::fs::File::open(idx_path)
         .map_err(|e| format!("读 {} 失败: {}", idx_path.display(), e))?;
@@ -258,7 +349,8 @@ fn read_plain_index(idx_path: &Path, pak_path: &Path) -> Result<std::collections
     let mut body = vec![0u8; count * 28];
     idx.read_exact(&mut body)
         .map_err(|e| format!("读 {} 记录失败: {}", idx_path.display(), e))?;
-    let mut out = std::collections::HashMap::with_capacity(count);
+    let mut out = std::collections::HashMap::with_capacity(wanted.len());
+    let mut seen: HashSet<String> = HashSet::with_capacity(count);
     for i in 0..count {
         let s = i * 28;
         let off = i32::from_le_bytes([body[s], body[s + 1], body[s + 2], body[s + 3]]);
@@ -273,14 +365,19 @@ fn read_plain_index(idx_path: &Path, pak_path: &Path) -> Result<std::collections
         if end_pos > pak_len {
             return Err(format!("明文条目超出数据区：{} {}", pak_path.display(), name));
         }
+        if !seen.insert(name.clone()) {
+            return Err(format!("明文容器有同名条目：{}", name));
+        }
+        // 只为清单点名的条目读取并哈希数据：Tile.pak 456MB/4278 条，清单通常只校验 2 条
+        if !wanted.contains(&name) {
+            continue;
+        }
         let mut data = vec![0u8; size as usize];
         pak.seek(SeekFrom::Start(off as u64))
             .map_err(|e| format!("定位 {} 失败: {}", name, e))?;
         pak.read_exact(&mut data)
             .map_err(|e| format!("读 {} 失败: {}", name, e))?;
-        if out.insert(name.clone(), (size as u64, sha256_hex(&data))).is_some() {
-            return Err(format!("明文容器有同名条目：{}", name));
-        }
+        out.insert(name, (size as u64, sha256_hex(&data)));
     }
     Ok(out)
 }
