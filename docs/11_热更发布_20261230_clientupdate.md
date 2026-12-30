@@ -58,3 +58,30 @@
 - 实测：上一版已启用自更新的 `Login.exe`（sha `7aafb1d5…`）在测试目录 `--console` 运行，真实走公网
   `manifest → manifest.sig → files/2644609f…` 下载、改名腾位替换成功，退出提示「登录器已更新到 20261230.0825」，
   新 exe sha 与云端一致、`.old` 保留（3.27s）；本地自研客户端 `Login.exe` 已同步换为新版。
+
+
+---
+
+## 修复发布 `20261230_fixcfg`（2026-12-30 08:50）
+
+**故障现象**：其他玩家启动新客户端后停在空白「選擇伺服器」画面（截图对应旧厂商外壳 `login_old.exe` 的空选区界面）。
+
+**根因**：旧首包 `launcher.json`（509 B）的 `game_exe` 指向已退役的厂商外壳 `login_old.exe`，且云端 `files` 段的 `launcher.json`
+仍是这份旧配置；旧 20261105 登录器自更新到新版自研 `Login.exe` 后，因新版 `update::plan` 跳过 `launcher.json` 不同步，
+直接按旧配置拉起 `login_old.exe`，于是停在厂商的空「選擇伺服器」。
+
+**修复**：
+- `src/launcher/src/config.rs`：`Config::load` 兼容纠正——`game_exe` 为 `login_old.exe` / 为空 / 文件缺失而 `TW13032701.bin` 存在时，
+  自动改用 `TW13032701.bin`（即使旧配置当轮尚未被热更也会直启成功）。
+- `src/launcher/src/update.rs`：不再跳过 `launcher.json`，改由云端 `files` 段下发自研直启配置（`game_exe=TW13032701.bin`，501 B）。
+- 云端清单 `files` 段的 `launcher.json` 条目改为 501 B / sha256 `5326976c…`，blob 已上传。
+
+**产物 / 云端**：
+- `Login.exe` 2,846,720 B / md5 `9b1296c19ddc582d456753400551d516` / sha256 `f7a2ea4aa89ea0796afd928839f554907df4db2a022ea88922eb55c33e54e60e`（win7 target，导入守卫 0 命中）。
+- `manifest.version=20261230_fixcfg`（145,937 B，sha256 `32a33537…`，sig 129 B 验签通过）；`launcher={"version":"20261230.0850","size":2846720,"sha256":"f7a2ea4a…"}`；files 仍 1175 条、缺失 0。
+
+**实测**：
+- 构造旧玩家目录（Nov5 登录器 sha `603df6be…` + 旧 509 B `launcher.json` + 当前文件/地图）：
+  第 1 次运行旧 `Login.exe --console` → 走公网自更新到 v4（`20261230.0850`，3.35s）；
+  第 2 次运行 v4 → 仅下载 1 个文件 `launcher.json`，变为 501 B、`game_exe=TW13032701.bin`，清单版本写入 `20261230_fixcfg`。
+- 本地自研客户端 `Login.exe` 已换为 v4（备份 `_backup/Login.exe.pre_fixcfg_20261230`）。
