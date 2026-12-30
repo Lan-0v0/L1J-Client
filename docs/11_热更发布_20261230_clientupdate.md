@@ -43,3 +43,18 @@
    替换后 exe sha 与目标一致、`.old` 保留。
 3. **公网校验**：`GET manifest.json` 200/145,943 B（sha `d02b4ad5…`）、`manifest.sig` 200/129 B、跑 `l1sign verify` 通过；
    新版 `Login.exe` blob `GET files/7aafb1d5…` 200/2,845,184 B；模拟热更时 5 个 blob 均由公网下载成功。
+
+
+---
+
+## 追加发布 `20261230_loadingbar`（2026-12-30 08:25）
+
+- 需求：初始「正在检查更新…」等待态的进度条由左右往返滑动改为普通进度条单向（左→右）填充。
+- 代码：`src/launcher/src/ui.rs` 移除 `draw_marquee` 三角波，改为 `draw_loading_fill`（48 帧≈1.6s 从 0→100% 重画，复用 `draw_bar` 蓝色渐变）；不影响真实进度缓动。
+- 产物：`Login.exe` 2,845,184 B / md5 `c2497f13396fbbe6f116f0e064dcb944` / sha256 `2644609f7ff10b17b499310f25135d4bece245749c31e21df5eab6370afe7800`（仍 `i686-win7-windows-gnu`，导入表守卫 0 命中）。
+- 云端：`manifest.version=20261230_loadingbar`（145,941 B，sha256 `d3aa17b0…`），`manifest.sig` 129 B（验签通过）；
+  `launcher={"version":"20261230.0825","size":2845184,"sha256":"2644609f…"}`，blob 上传 `files/2644609f…`；
+  旧清单备份在 `/opt/l1j/update_history/manifest{,.sig}.bak_loadingbar_*`；files 通道仍 1175 条、缺失 0。
+- 实测：上一版已启用自更新的 `Login.exe`（sha `7aafb1d5…`）在测试目录 `--console` 运行，真实走公网
+  `manifest → manifest.sig → files/2644609f…` 下载、改名腾位替换成功，退出提示「登录器已更新到 20261230.0825」，
+  新 exe sha 与云端一致、`.old` 保留（3.27s）；本地自研客户端 `Login.exe` 已同步换为新版。
