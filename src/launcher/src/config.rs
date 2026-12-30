@@ -58,7 +58,30 @@ impl Config {
     pub fn load(path: &Path) -> Result<Self, String> {
         let txt = std::fs::read_to_string(path)
             .map_err(|e| format!("读配置失败 {}: {}", path.display(), e))?;
-        serde_json::from_str(&txt).map_err(|e| format!("配置格式错误: {}", e))
+        let mut cfg: Config =
+            serde_json::from_str(&txt).map_err(|e| format!("配置格式错误: {}", e))?;
+        // 兼容旧首包 launcher.json：早期配置 game_exe 指向已退役的厂商外壳 login_old.exe，
+        // 自研启动器改为直启 TW13032701.bin；不纠正会停在厂商的空白「選擇伺服器」画面。
+        let exe_name = cfg
+            .game_exe
+            .replace('\\', "/")
+            .rsplit('/')
+            .next()
+            .unwrap_or("")
+            .trim()
+            .to_ascii_lowercase();
+        let client_dir = path
+            .parent()
+            .unwrap_or_else(|| Path::new("."))
+            .join(&cfg.client_dir);
+        let exe_missing = !client_dir.join(&cfg.game_exe).is_file();
+        if exe_name == "login_old.exe"
+            || exe_name.is_empty()
+            || (exe_missing && client_dir.join("TW13032701.bin").is_file())
+        {
+            cfg.game_exe = "TW13032701.bin".into();
+        }
+        Ok(cfg)
     }
 
     pub fn client_path(&self, exe_dir: &Path) -> PathBuf {

@@ -128,9 +128,6 @@ pub fn collect_file_stamps(client: &Path, entries: &[FileEntry]) -> Vec<FileStam
     let mut out = Vec::new();
     for e in entries {
         let rel_name = e.path.replace('\\', "/");
-        if rel_name.eq_ignore_ascii_case("launcher.json") {
-            continue;
-        }
         let rel = match safe_rel_path(&e.path) {
             Ok(r) => r,
             Err(_) => continue,
@@ -210,11 +207,8 @@ pub fn plan(m: &Manifest, c: Option<&Container>, client: &Path) -> Result<Plan, 
     let mut verified_files: Vec<FileStamp> = Vec::new();
     for e in &f.entries {
         let rel_name = e.path.replace('\\', "/");
-        // [native] 本地 launcher.json 由我们维护（指向直启 TW13032701.bin），不被更新通道覆盖
-        if rel_name.eq_ignore_ascii_case("launcher.json") {
-            files.skipped += 1;
-            continue;
-        }
+        // 2026-12-30：launcher.json 也由清单 files 通道同步（云端已改为直启 TW13032701.bin 配置）；
+        // 旧首包带 game_exe=login_old.exe 的配置会在本次更新后被纠正，不再跳过。
         let rel = safe_rel_path(&e.path)?;
         let dest = client.join(&rel);
         let meta = std::fs::metadata(&dest).ok().filter(|md| md.is_file());
