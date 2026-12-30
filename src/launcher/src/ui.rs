@@ -79,7 +79,7 @@ fn ease(cur: f32, tgt: f32) -> f32 {
     }
 }
 
-/// 是否处于「不确定」等待态：还在干活但完全没有进度信息 → 画来回流动的块
+/// 是否处于「不确定」等待态：还在干活但完全没有进度信息 → 按正常进度条由左向右填充
 fn is_indeterminate(st: &UiState) -> bool {
     matches!(st.phase, Phase::Working) && st.target_current <= 0.0001 && st.target_overall <= 0.0001
 }
@@ -316,17 +316,11 @@ mod imp {
                       bg.bits.as_ptr() as *const c_void, &bi, DIB_RGB_COLORS, SRCCOPY);
     }
 
-    /// 「不确定」等待态：进度条里来回流动的一小段（三角波，左右往返）
-    unsafe fn draw_marquee(hdc: *mut c_void, y: i32, tick: usize) {
-        const PERIOD: usize = 72; // 帧
-        const SEG_W: i32 = 96;
-        let p = (tick % PERIOD) as f32 / PERIOD as f32;
-        let tri = if p < 0.5 { p * 2.0 } else { 2.0 - p * 2.0 }; // 0→1→0
-        let x = BAR_X + ((BAR_W - SEG_W) as f32 * tri) as i32;
-        for (i, c) in BLUE.iter().enumerate() {
-            let (r, g, b) = *c;
-            fill(hdc, x, y + i as i32, SEG_W, 1, rgb(r, g, b));
-        }
+    /// 「不确定」等待态：按普通进度条从左到右填充（0%→100% 一轮，不使用左右往返滑动）
+    unsafe fn draw_loading_fill(hdc: *mut c_void, y: i32, tick: usize) {
+        const PERIOD: usize = 48; // 帧 ≈ 1.6s 填满一轮
+        let p = (tick % PERIOD) as f32 / PERIOD as f32; // 0→1 单向
+        draw_bar(hdc, y, p, &BLUE, false);
     }
 
     unsafe fn draw_bar(hdc: *mut c_void, y: i32, pct: f32, pal: &[(u8, u8, u8); 8], dim: bool) {
@@ -397,9 +391,9 @@ mod imp {
                 draw_bg(hdc, &bg);
 
                 let st = crate::ui::STATE.get().map(|s| s.lock().unwrap().clone()).unwrap_or_default();
-                // 蓝条：有进度画实心，无进度（等待服务器）画来回流动的块
+                // 蓝条：有进度按实际进度画，无进度（等待服务器）按普通进度条向右填充
                 if is_indeterminate(&st) {
-                    draw_marquee(hdc, BAR1_Y, TICK.load(Ordering::Relaxed));
+                    draw_loading_fill(hdc, BAR1_Y, TICK.load(Ordering::Relaxed));
                 } else {
                     draw_bar(hdc, BAR1_Y, st.current, &BLUE, false);
                 }
@@ -435,7 +429,7 @@ mod imp {
                         dirty = true;
                     }
                     if is_indeterminate(&s) {
-                        dirty = true; // 流动动画每帧都要重画
+                        dirty = true; // 加载填充动画每帧都要重画
                     }
                 }
                 if dirty {
