@@ -11,7 +11,7 @@
 
 基线：当前部署版 TW13032701.bin（tooltip NOP + client_perf v3）
   size  9,167,360 B (0x8BE200)
-  sha256 fee5c2f4b126810284bb9058232f81a48fd36c3bd8138f6d21be67bc68ad13a8
+  sha256 6a9466185bdd2418c02059023aadaeeab1993716d6861ff983e4a559dd584694
 
 改动（只改 TW13032701.bin）：
   1) 文件尾追加 0x2000，扩展 .imp 段：raw size 0xE000→0x10000，VirtualSize→0x10000，
@@ -40,7 +40,7 @@ BUILD_DIR = REPO / "src" / "client_c" / "build"
 DEFAULT_BLOB = BUILD_DIR / "autolock.bin"
 DEFAULT_META = BUILD_DIR / "autolock_meta.json"
 
-BASE_SHA256 = "fee5c2f4b126810284bb9058232f81a48fd36c3bd8138f6d21be67bc68ad13a8"
+BASE_SHA256 = "6a9466185bdd2418c02059023aadaeeab1993716d6861ff983e4a559dd584694"
 BASE_SIZE = 0x8BE200
 EXT_SIZE = 0x2000
 STATE_VA = 0xCBF000
@@ -134,7 +134,7 @@ def make_patched(base_bytes, blob, meta):
     if len(base_bytes) != BASE_SIZE:
         raise PatchError("基线大小不符: %d (期望 %d)" % (len(base_bytes), BASE_SIZE))
     if sha256(base_bytes) != BASE_SHA256:
-        raise PatchError("基线 sha256 不符（需 perf_label 阶段 fee5c2f4…）")
+        raise PatchError("基线 sha256 不符（需 perf_label 阶段 6a946618…）")
     pe, nsec, optsz, soi, sec_off = pe_layout(base_bytes)
     if soi != 0x8BF000 or nsec < 5:
         raise PatchError("基线 PE 头不符（SizeOfImage/nsec）")
@@ -185,7 +185,7 @@ def build_info(blob, meta):
         "state_va": "0x%08X" % STATE_VA,
         "code_va": "0x%08X" % CODE_VA,
         "state_magic": "0x%08X" % AL_MAGIC,
-        "base_company": "L1J-Client-src perf_label fee5c2f4",
+        "base_company": "L1J-Client-src perf_label 6a946618",
         "blob_sha256": sha256(blob),
         "blob_size": len(blob),
         "symbols": meta["symbols"],

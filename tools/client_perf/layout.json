@@ -8,6 +8,6 @@
   "state_va": "0xcbe200",
   "state_len": "0x100",
   "base_sha256": "ab53e51acf72fac9ff9a75d2d1d07fe013d036249d1d3ef725604ef1144ae1a6",
-  "patched_sha256": "fee5c2f4b126810284bb9058232f81a48fd36c3bd8138f6d21be67bc68ad13a8",
-  "blob_sha256": "7841ba42aef9cd4c135bf14883c2cd431f7cee19f35966c142b488c4e4d1d818"
+  "patched_sha256": "6a9466185bdd2418c02059023aadaeeab1993716d6861ff983e4a559dd584694",
+  "blob_sha256": "42a41311a6bc21fa0ded19ed78cc40f8ded626fbee7049f94a11efac0e0859f4"
 }

@@ -98,7 +98,7 @@ int main(void) {
     AddVectoredExceptionHandler(1, veh);
     LARGE_INTEGER freq; QueryPerformanceFrequency(&freq);
     /* map everything at high fixed bases and relocate blob's absolute data refs */
-    void *pCode = VirtualAlloc((void*)0x22000000, 0x4000, 0x3000, 0x40);
+    void *pCode = VirtualAlloc((void*)0x22000000, 0x8000, 0x3000, 0x40);
     void *pState = VirtualAlloc((void*)0x20000000, 0x4000, 0x3000, 0x04);
     void *pGa = VirtualAlloc((void*)0x21000000, 0x4000, 0x3000, 0x04);
     void *pGb = VirtualAlloc((void*)0x21100000, 0x20000, 0x3000, 0x04);
@@ -113,6 +113,7 @@ int main(void) {
     for (size_t i = 0; i + 4 <= blobsz; i++) {
         unsigned int v = *(unsigned int*)(tmpb + i), nv = v;
         if (v >= 0xcbd000u && v < 0xcbf000u) nv = 0x22000000u + (v - 0xcbd000u);
+        else if (v >= 0x70d000u && v < 0x70d400u) nv = 0x22004000u + (v - 0x70d000u);
         else if (v >= 0xcb0000u && v < 0xcb3000u) nv = 0x20000000u + (v - 0xcb0000u);
         else if (v == 0x762a98u || v == 0x762a60u) nv = 0x21000000u + (v - 0x760000u);
         else if (v >= 0x7a0000u && v < 0x7b0000u) nv = 0x21100000u + (v - 0x7a0000u);
@@ -121,23 +122,24 @@ int main(void) {
     memcpy(pCode, tmpb, blobsz);
     printf("blob loaded %u bytes, relocs %d\n", (unsigned)blobsz, relocs);
     #define FB(x) ((void*)(0x20000000u + ((unsigned)(x) - 0xcb0000u)))
+    #define FSLOT(x) ((void*)(0x22004000u + ((unsigned)(x) - 0x70d000u)))
     #define FOFF(x) (*(unsigned int*)(uintptr_t)(0x21000000u + ((unsigned)(x) - 0x760000u)))
     #define FL(x) (*(unsigned int*)(uintptr_t)(0x21100000u + ((unsigned)(x) - 0x7a0000u)))
 
     /* fake IAT */
     HMODULE kg = GetModuleHandleA("kernel32.dll"), gg = LoadLibraryA("gdi32.dll");
-    *(void**)FB(0xcb24b4) = (void*)GetProcAddress(kg, "GetProcAddress");
-    *(void**)FB(0xcb2798) = (void*)GetProcAddress(kg, "GetModuleHandleA");
-    *(void**)FB(0xcb2820) = (void*)GetProcAddress(kg, "VirtualAlloc");
-    *(void**)FB(0xcb2824) = (void*)GetProcAddress(kg, "VirtualFree");
-    *(void**)FB(0xcb26fc) = (void*)GetProcAddress(gg, "CreateCompatibleDC");
-    *(void**)FB(0xcb2704) = (void*)GetProcAddress(gg, "DeleteDC");
-    *(void**)FB(0xcb2690) = (void*)GetProcAddress(gg, "SelectObject");
-    *(void**)FB(0xcb2698) = (void*)GetProcAddress(gg, "DeleteObject");
-    *(void**)FB(0xcb269c) = (void*)GetProcAddress(gg, "SetBkMode");
-    *(void**)FB(0xcb26a0) = (void*)GetProcAddress(gg, "GetTextExtentPoint32A");
-    *(void**)FB(0xcb26a4) = (void*)GetProcAddress(gg, "SetTextColor");
-    *(void**)FB(0xcb26a8) = (void*)GetProcAddress(gg, "ExtTextOutA");
+    *(void**)FSLOT(0x70d268) = (void*)GetProcAddress(kg, "GetProcAddress");
+    *(void**)FSLOT(0x70d1c4) = (void*)GetProcAddress(kg, "GetModuleHandleA");
+    *(void**)FSLOT(0x70d194) = (void*)GetProcAddress(kg, "VirtualAlloc");
+    *(void**)FSLOT(0x70d190) = (void*)GetProcAddress(kg, "VirtualFree");
+    *(void**)FSLOT(0x70d058) = (void*)GetProcAddress(gg, "CreateCompatibleDC");
+    *(void**)FSLOT(0x70d060) = (void*)GetProcAddress(gg, "DeleteDC");
+    *(void**)FSLOT(0x70d0c4) = (void*)GetProcAddress(gg, "SelectObject");
+    *(void**)FSLOT(0x70d0cc) = (void*)GetProcAddress(gg, "DeleteObject");
+    *(void**)FSLOT(0x70d0b0) = (void*)GetProcAddress(gg, "SetBkMode");
+    *(void**)FSLOT(0x70d0b4) = (void*)GetProcAddress(gg, "GetTextExtentPoint32A");
+    *(void**)FSLOT(0x70d0b8) = (void*)GetProcAddress(gg, "SetTextColor");
+    *(void**)FSLOT(0x70d0bc) = (void*)GetProcAddress(gg, "ExtTextOutA");
 
     /* relocated game globals */
     FOFF(0x762a98) = 0x7fff;

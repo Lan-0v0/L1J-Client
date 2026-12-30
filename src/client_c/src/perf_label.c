@@ -39,18 +39,22 @@ typedef long HRESULT;
 #define ADDR_FN_BOX         0x547050u
 #define ADDR_FN_TEXT        0x46c9e0u
 
-#define IAT_VirtualAlloc    0xcb2820u
-#define IAT_VirtualFree     0xcb2824u
-#define IAT_GetProcAddress  0xcb24b4u
-#define IAT_GetModuleHandleA 0xcb2798u
-#define IAT_CreateCompatibleDC 0xcb26fcu
-#define IAT_DeleteDC        0xcb2704u
-#define IAT_SelectObject    0xcb2690u
-#define IAT_DeleteObject    0xcb2698u
-#define IAT_SetBkMode       0xcb269cu
-#define IAT_GetTextExtent   0xcb26a0u
-#define IAT_SetTextColor    0xcb26a4u
-#define IAT_ExtTextOutA     0xcb26a8u
+/* 原版客户端 IAT 槽位（重建镜像中 slot_map 的原始槽 VA）。
+ * 注意：不能用 .imp 段内临时 IAT 的地址（0xcb2xxx）——那是 build.py 重建时的布局产物，
+ * 导入模块归组一变地址就会错位（曾导致 Win7 修复重建后 perf_label 调到错误 API、进入游戏闪退）。
+ * 原始槽 0x70dxxx 随镜像固定不变，且加载器同样会把解析后的函数指针写入这里。 */
+#define IAT_VirtualAlloc    0x70d194u
+#define IAT_VirtualFree     0x70d190u
+#define IAT_GetProcAddress  0x70d268u
+#define IAT_GetModuleHandleA 0x70d1c4u
+#define IAT_CreateCompatibleDC 0x70d058u
+#define IAT_DeleteDC        0x70d060u
+#define IAT_SelectObject    0x70d0c4u
+#define IAT_DeleteObject    0x70d0ccu
+#define IAT_SetBkMode       0x70d0b0u
+#define IAT_GetTextExtent   0x70d0b4u
+#define IAT_SetTextColor    0x70d0b8u
+#define IAT_ExtTextOutA     0x70d0bcu
 
 /* 状态区 VA 由构建脚本从 layout.json 读取后经 -DSTATE_ADDR=... 注入，避免多处写死。 */
 #ifndef STATE_ADDR

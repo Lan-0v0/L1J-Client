@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "base_sha256": "fee5c2f4b126810284bb9058232f81a48fd36c3bd8138f6d21be67bc68ad13a8",
+  "base_sha256": "6a9466185bdd2418c02059023aadaeeab1993716d6861ff983e4a559dd584694",
   "base_size": 9167360,
   "ext_size": 8192,
   "state_va": "0x00CBF000",
   "code_va": "0x00CBF100",
   "state_magic": "0x4C4B4155",
-  "base_company": "L1J-Client-src perf_label fee5c2f4",
+  "base_company": "L1J-Client-src perf_label 6a946618",
   "blob_sha256": "d3fdf02780665d8219cbdcc6b01b39730762aa777f872a19e2fc96b36163a2b0",
   "blob_size": 840,
   "symbols": {
@@ -33,6 +33,6 @@
       "target": "mouseup_stub"
     }
   },
-  "patched_sha256": "c708fbca821b6818da3ceebc522c2a623822af200d58ef90b112d491abd21658",
+  "patched_sha256": "0c15b13fe1c851e1def3c5a2ead7464785fc62fcfc19b17adfa81d8fb84d0b2e",
   "patched_size": 9175552
 }

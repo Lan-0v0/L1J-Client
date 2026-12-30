@@ -102,3 +102,27 @@
 - 导入表校验：不再含 `kernelbase.dll`/`combase.dll`，`CharNextA` 在 `user32.dll`；全部 1212 条函数名不变，系统 DLL 导入在 32 位系统导出表中 0 缺失；一键构建链产出与本部署逐字节一致，性能回归/自动锁定离线回归全 PASS；
 - 云端：`manifest.version=20261230_win7fix`（145,938 B，sha256 `49f96c92…`，sig 验签通过），`files` 中 `TW13032701.bin` 条目更新为上述 blob，已上传 `files/c708fbca…`；旧清单备份 `update_history/*.bak_win7fix_*`；
 - 本地客户端 `TW13032701.bin` 已换为新版（旧运行中映像改名 `TW13032701.bin.old` 待游戏退出后可删）。
+
+
+---
+
+## 紧急修复 `20261230_perffix`（2026-12-30 09:21）— 选完角色进游戏闪退
+
+**现象**：玩家选完角色进入游戏界面时客户端闪退；本地 09:12 崩溃日志 `log/LinError_13032701_2026_12_30_09_12.txt`：
+`TW13032701 caused an Access Violation in module TW13032701.bin at 0023:005470ad`。
+
+**定位（minidump `TW13032701.bin.21880.dmp`）**：
+- 崩溃指令 `0x5470AD mov edx,[ecx]`（`FUN_00547050` 画框/写字基元），`ecx=0`；调用者返回地址 `0xCBD06F` = `perf_label` 模块 `fallback_any`，第一参数 `surf=0`。
+- `perf_label.c` 里硬编码的 12 个 IAT 槽地址（`0xcb2xxx`）是**旧 `.imp` 布局的临时 IAT**；Win7 导入修复重建基线后 `.imp` 布局变化，这些地址现在指向完全不同的 API（如 `VirtualAlloc` 槽变成了 libpng 函数），`init_state()` 调错函数并破坏栈/状态，最终 fallback 把 `surf` 弄丢成 0 → 空指针崩溃。
+- 旧 TW `6c5009fd`（旧 `.imp` 布局）该地址正确；所以只有 Win7 导入修复后的 TW 触发。
+
+**修复**：
+- `src/client_c/src/perf_label.c`：12 个 IAT 槽全部改用**原版固定槽位 `0x70dxxx`**（slot_map 原始槽 VA，不随 `.imp` 重建变化，且加载器同样解析写入）：
+  VirtualAlloc `0x70d194`、VirtualFree `0x70d190`、GetProcAddress `0x70d268`、GetModuleHandleA `0x70d1c4`、
+  CreateCompatibleDC `0x70d058`、DeleteDC `0x70d060`、SelectObject `0x70d0c4`、DeleteObject `0x70d0cc`、
+  SetBkMode `0x70d0b0`、GetTextExtentPoint32A `0x70d0b4`、SetTextColor `0x70d0b8`、ExtTextOutA `0x70d0bc`。
+- 重新编译 perf blob：4,520 B / sha256 `42a41311a6bc21fa0ded19ed78cc40f8ded626fbee7049f94a11efac0e0859f4`；同步更新 `tools/client_perf/harness_injected_blob.c` 的模拟槽位。
+- 新阶段哈希：perf_label `6a946618…`、最终 `TW13032701.bin` 9,175,552 B / md5 `43e9b9131d88d07f8da4ed618c5e01dc` / sha256 `0c15b13fe1c851e1def3c5a2ead7464785fc62fcfc19b17adfa81d8fb84d0b2e`；`layout.json`、构建/回归脚本、文档同步。
+- 回归：`verify_client_perf.py` ALL PASS（像素 diff=0、约 342 倍加速、blob/阶段哈希一致）；`run_host_test.py` PASS；一键构建链产物一致。
+- 云端：`manifest.version=20261230_perffix`（145,938 B，sha256 `50e24b72…`，sig 验签通过），`files` 的 `TW13032701.bin` 已更新并上传 `files/0c15b13f…`；备份 `update_history/*.bak_perffix_*`；`launcher` 仍为 v4 `f7a2ea4a…`。
+- 本地 `TW13032701.bin` 已换为修复版（旧坏包备份 `_backup/TW13032701.bin.perf_iat_bug_c708fbca`）。
