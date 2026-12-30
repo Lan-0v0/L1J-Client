@@ -13,7 +13,7 @@
 | 启动链 | 自研 `Login.exe`（Rust）直启 `TW13032701.bin <十进制IP>`，等登录前阶段后**劫持主线程** `LoadLibraryW(login.dll)`（主线程 DllMain 才装得上 LinHelperZ 的 Home 钩子）；**厂商登录器外壳 `login_old.exe` / `quiet.dll` / `servers.ini` 已退役** |
 | login.dll | 已替换为自研 `src/login_self/` **v17**（71,680 B；v16 基础上「其他」页新增「自动攻击锁定」复选框，按角色写 `<角色名>.ini` `[AutoLock] Enable`）：v16 修复选区端口——启动器把选中区服 port 作为第 2 个命令行参数传游戏，login.dll DllMain 写入连接端口全局 0x7667A4（默认 2000；合区 2001 才能直连）：v13 基础上修正 2026-12-23 与厂商行为不一致——/ME 施法前临时把目标全局 `0x8BF300` 设为玩家自身 `*(0x9DFEC8)`、调用 0x56F410(flag=1) 后恢复（原厂 0x1000c7bd–0x1000c7eb；只改 flag=1 仍会弹手动选目标）；下拉框改 `CB_INSERTSTRING(index)` 保持字典原序（`CB_ADDSTRING` 会被 CBS_SORT 排序）。其余：0x5EB8F7 明文登录钩子；LinHelperZ 界面=原版 DLGTEMPLATEEX 模板；**功能层按厂商反编译逐项校准**：主窗 owner=游戏窗（无 TOPMOST/TOOLWINDOW，同厂商 CDialog::Create）、各页独立窗口定时器（1/2/3/4/5/7/10）、列表 LB_INSERTSTRING 保持字典原序、喝水 row0 特殊判定/row1-5 阈值、輔助自動續狀態读右列表 2007、變身(0x8BF388[0x27]+gfx 对比+變形卷軸/G=第二段)、解毒(+0x20==0x20)、磨刀石、刪物(先溶解後刪除)、喊話(聊天包，間隔默认2不落盘)、其他页仅 Option1/5/6/7 生效、定時(每秒计数/重計=清零并立即执行/前置检查) |
 | 其他闭源件 | 已全部移出部署目录：`Mss32.dll`→自研 `src/mss32_self`（**真实发声**：waveOut 44100/16bit/立体声 + WAV/MP3 解码 + 23 个 `AIL_*` 导出，MP3 用公有领域 minimp3）；`libpng13.dll`/`zlib1.dll`→`src/third_party` 开源源码自编译；`ddraw/D3DImm/dgVoodoo`、`IJL15`、`mssmp3.asi`、`npkcrypt/Oreans/RegLin`、`msvcp100/110` 等已移除；仅保留 `Microsoft.VC90.CRT`（游戏静态导入的 MS 运行库） |
-| 客户端安装目录 | `E:/天堂备份文件/自研客户端`（当前部署 `TW13032701.bin` = 9,175,552 B / sha256 `6c5009fd2ec48c499092086ddc3cc89db63157749dfc8fc9670a1919265882ae`（基线 + 悬浮窗中文 NOP + 掉落物标签像素缓存补丁 + **client_c 自动攻击锁定 C 模块**，见 docs/08、docs/09）；`login.dll` = 71,680 B / md5 `0866bad645cf61db2f1c712377333475`；`Mss32.dll` = 50,176 B / md5 `93b0bd14…`；`Login.exe` = 2,825,216 B / md5 `496029dcdd22ad7062f7eda308f55fc2`；`Tile.Pak`/`Text.pak` 已打时长/文本补丁，见 `docs/07`） |
+| 客户端安装目录 | `E:/天堂备份文件/自研客户端`（当前部署 `TW13032701.bin` = 9,175,552 B / sha256 `6c5009fd2ec48c499092086ddc3cc89db63157749dfc8fc9670a1919265882ae`（基线 + 悬浮窗中文 NOP + 掉落物标签像素缓存补丁 + **client_c 自动攻击锁定 C 模块**，见 docs/08、docs/09）；`login.dll` = 71,680 B / md5 `0866bad645cf61db2f1c712377333475`；`Mss32.dll` = 50,176 B / md5 `93b0bd14…`；`Login.exe` = 2,845,184 B / md5 `37bb91c912ee2b0630ead0bb0db0105b`（Win7 target 构建，启动校验 stat 缓存优化 + 自更新已重新启用；云端热更清单 `20261230_clientupdate`）；`Tile.Pak`/`Text.pak` 已打时长/文本补丁，见 `docs/07`） |
 | 部署配置 | `launcher.json`（仓库根目录留有一份与部署一致的副本；`public_key` 与 `src/launcher/keys/ed25519-signing.pub` 一致） |
 
 ---
@@ -192,5 +192,6 @@ JAVA_HOME=<jdk11> <ghidra>/support/analyzeHeadless.bat <projDir> <proj> \
 | `docs/08_客户端性能优化_掉落物标签_20261222.md` | 掉落物标签像素等价缓存优化（已实现、实机崩溃已回退，根因与修复方向） |
 | `docs/09_客户端自动锁定_可编译C模块_20261228.md` | 客户端自动攻击锁定：可编译 C 模块、4 个补丁点、离线测试与部署验证记录 |
 | `docs/10_客户端全部内容源码化清单_20261228.md` | 客户端全部内容（TW 补丁/login.dll/Mss32/Login.exe/资源补丁）的源码位置、构建入口与部署哈希总清单 |
+| `docs/11_热更发布_20261230_clientupdate.md` | 2026-12-30 云端 1999 热更发布记录（Login.exe 自更新/启动优化、TW/login.dll/Mss32/libpng13/zlib1 入 files 通道） |
 | `tools/unpack/README.md` | 重建工具链使用说明与数据表 |
 | `src/launcher/README.md` | 自研启动器说明（更新通道、清单结构、构建方法） |

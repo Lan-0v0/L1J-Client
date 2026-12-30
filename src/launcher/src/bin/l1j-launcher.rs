@@ -109,7 +109,7 @@ fn worker(cfg: Config, client: PathBuf, state: ui::Shared, self_updated: bool) {
     // 不存在"更新做到一半换了程序"的中间态。
     match selfupdate::run(
         &cfg.update_base,
-        None, // [native] 关闭自更新：避免被服务器上的旧启动器覆盖
+        manifest.launcher.as_ref(), // [native] 2026-12-30 重新启用自更新：云端 manifest.launcher 已指向当前自研 Login.exe
         self_updated,
         &mut |frac| {
             set(
@@ -414,7 +414,7 @@ fn console_flow(cfg: &Config, client: &Path, self_updated: bool) {
     // ---- 登录器自更新（console 模式只提示，不重启）----
     match selfupdate::run(
         &cfg.update_base,
-        None, // [native] 关闭自更新：避免被服务器上的旧启动器覆盖
+        manifest.launcher.as_ref(), // [native] 2026-12-30 重新启用自更新：云端 manifest.launcher 已指向当前自研 Login.exe
         self_updated,
         &mut |frac| {
             print!("\r  [登录器] {:.0}%   ", frac * 100.0);

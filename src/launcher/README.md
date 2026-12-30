@@ -6,7 +6,8 @@
 
 > ⚠️ 它只做这几件事：拉清单、验签、下载差异、写自己目录、起游戏。
 > 没有进程注入、没有内存补丁、不写注册表、不装驱动、不 hook API。
-> 这不是功能缺失，是刻意设计：二进制一次装好、之后不再自我更新，避免杀软把每次更新当成新样本。
+> 2026-12-30 起自研版恢复「登录器自更新」（走清单 `launcher` 段改名腾位替换，失败一律放行）；
+> 只换自身 exe，不再启用旧的厂商外壳链。
 
 ---
 
@@ -354,6 +355,18 @@ python tools/win7/check_pe_imports.py dist-win7/l1j-launcher.exe
 - [x] 联网超时（WinHTTP 解析 3s / 连接 3s / 发送 5s / 接收 5s）
 - [ ] 「Recover」按钮接线到 `rollback()`（函数已就绪，按钮仍是占位）
 - [ ] 清单全量语义（`export_changes` 只写本次变更，玩家跳版本可能漏更）
+
+## 自更新（2026-12-30 重新启用）与热更发布
+
+- `l1j-launcher.rs` 的 GUI / `--console` 两条流程均改为把 `manifest.launcher.as_ref()` 传给
+  `selfupdate::run()`（此前为 `None`，自更新被临时关闭）；是否更新只比自身 exe 的 sha256，
+  size/sha/PE 头全部校验通过后改名腾位替换并重启，失败 fail-open。
+- 云端 `/opt/l1j/update/manifest.json` `launcher` 段已指向当前自研 `Login.exe`
+  （20261230.0813 / 2,845,184 B / sha256 `7aafb1d5…`）；`TW13032701.bin`、`login.dll`、`Mss32.dll`、
+  `libpng13.dll`、`zlib1.dll` 同时加入 `files` 通道，清单版本 `20261230_clientupdate`，发布记录见
+  `docs/11_热更发布_20261230_clientupdate.md`。
+- 注意：旧版 `Login.exe`（2,825,216 B，自更新关闭）不会自动拉到新版 exe；新首包或手动换一次新
+  `Login.exe` 之后，后续登录器自更新即可自动生效。
 
 ## 启动耗时优化（2026-12-30）
 

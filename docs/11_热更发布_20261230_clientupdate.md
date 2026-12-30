@@ -1,0 +1,45 @@
+# 11 云端热更发布记录 — 2026-12-30 `20261230_clientupdate`
+
+云端更新站：`http://124.222.172.24:1999/`（`/opt/l1j/update`，`l1update.service` 静态服务，无需重启）。
+本次把客户端侧全部最新自有改动接入热更通道，不再只改本地目录。
+
+## 清单元数据
+
+| 项 | 值 |
+|---|---|
+| 版本 `version` | `20261230_clientupdate`（旧 `20261119_autohunt8`） |
+| `manifest.json` 大小 / sha256 | 145,943 B / `d02b4ad598a4b22463ea77d752df5357ccaf58b2bbe2f3c7c9d7cc0eee6a434e` |
+| `manifest.sig` 大小 / 署名 | 129 B / `7b8a202d3dfd626379de38114e2a3eff7b0f33a6b9ac442976f56133a9c4ea20`（Ed25519 验签通过） |
+| 备份 | `/opt/l1j/update_history/manifest{,.sig}.bak_clientupdate_20261230_145445` |
+| `files.entries` | 1170 → 1175（+5），服务端 1175 条引用 blob 全部存在 |
+
+## 新增 `files` 通道条目（登录后由更新器下载覆盖）
+
+| 路径 | 大小 | sha256 |
+|---|---|---|
+| `TW13032701.bin` | 9,175,552 | `6c5009fd2ec48c499092086ddc3cc89db63157749dfc8fc9670a1919265882ae` |
+| `login.dll`（LinHelperZ v17 简体/自动锁开关） | 71,680 | `11bcdfa0b35b043f75068ef7c7b2ff8eb0de90bc6c07738609abd513c697e78b` |
+| `Mss32.dll` | 50,176 | `fa8bcbb68472c927e2e46c4a463f2de1fba9ad3fb358b7e5273e1930648a91f5` |
+| `libpng13.dll` | 277,902 | `62c7375e091643225e7ddaba0c41fb596cb0c3bf7cb6651356da240770c1dadb` |
+| `zlib1.dll` | 168,620 | `bf93df37f02b6345235853e6872ea55ecbba811513c2a0e702109a5d81fed126` |
+
+## `launcher` 段（登录器自身）
+
+- `version` = `20261230.0813`
+- `size` = 2,845,184 B
+- `sha256` = `7aafb1d524ab927a8a7e53fe0bafb1ecfd8d8e2ce925e77572d7355c2f22db71`（blob 已上传 `files/`）
+- 源码改动：`src/launcher/src/bin/l1j-launcher.rs` 两条流程由 `None` 改为 `manifest.launcher.as_ref()`，
+  恢复改名腾位自更新；构建仍走 `tools/win7/build-win7.sh`（`i686-win7-windows-gnu`，导入表守卫 0 命中）。
+- 该 exe 同时包含 2026-12-30 启动速度优化（明文容器按需哈希 + 同版本文件 size/mtime stat 缓存）。
+
+## 实测验证
+
+1. **模拟旧客户端热更**（独立测试目录，硬链接 1168 张地图 + 真实 Tile/Text 容器；删掉/写坏 5 个文件后运行新版 `Login.exe --console`）：
+   - 下载并原子替换 `TW13032701.bin` / `login.dll` / `Mss32.dll` / `libpng13.dll` / `zlib1.dll`；
+   - 5 个文件最终 size + sha256 与清单全部一致；`L1J_Update.json` 版本 `20261230_clientupdate`、`file_stamps` 1174 条；
+   - `launcher.json` 未被覆盖；第二次启动 0.53s，输出「已是最新」，需下载 0。
+2. **登录器自更新实测**（本地临时 HTTP 源 + 临时 Ed25519 密钥，指向不同 sha 的合法 PE）：
+   `manifest.launcher` 下载 → size/sha/PE 校验 → 改名 `.old` 腾位 → 新 exe 就位，退出提示「已更新到 selftest-target」，
+   替换后 exe sha 与目标一致、`.old` 保留。
+3. **公网校验**：`GET manifest.json` 200/145,943 B（sha `d02b4ad5…`）、`manifest.sig` 200/129 B、跑 `l1sign verify` 通过；
+   新版 `Login.exe` blob `GET files/7aafb1d5…` 200/2,845,184 B；模拟热更时 5 个 blob 均由公网下载成功。
