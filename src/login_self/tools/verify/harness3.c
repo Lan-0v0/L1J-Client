@@ -91,6 +91,17 @@ static void __cdecl h_c2c0(void *item)
     e->v[1] = (unsigned)(ULONG_PTR)item; e->n = 2;
 }
 
+/* 0x56D000：/MI= 技能点选装备收尾（cdecl：参数=背包条目指针） */
+static void __cdecl h_useitem(unsigned item)
+{
+    Ev *e;
+    if (g_nev >= 256) return;
+    e = &g_ev[g_nev++];
+    memset(e, 0, sizeof(*e));
+    strcpy(e->kind, "useitem");
+    e->v[1] = item; e->n = 2;
+}
+
 /* ---------- 内存小工具 ---------- */
 #define W32(a) (*(unsigned int *)(ULONG_PTR)(a))
 #define W16(a) (*(unsigned short *)(ULONG_PTR)(a))
@@ -147,6 +158,23 @@ static unsigned char g_skill_cont[0x80];
 
 static unsigned char g_player[0x60];
 static unsigned char g_obj[0x400];
+
+/* 可视对象列表（0x9DFEEC 条数 / 0x9DFEF4 指针数组）中用于 /M=<目标名> 的假对象 */
+static const char *to_acp(const char *utf8);
+static unsigned char g_targets[8][0x100];
+static void *g_target_list[8];
+static int g_ntargets;
+static unsigned add_target(const char *name, unsigned objid)
+{
+    unsigned char *o = g_targets[g_ntargets];
+    unsigned p = (unsigned)(ULONG_PTR)o;
+    memset(o, 0, 0x100);
+    W32(p + 0x0C) = objid;
+    W32(p + 0x60) = (unsigned)(ULONG_PTR)_strdup(to_acp(name));
+    g_target_list[g_ntargets++] = o;
+    return p;
+}
+static void target_count(int n) { W32(X(0x009DFEEC)) = (unsigned)n; }
 
 static const char *to_acp(const char *utf8)
 {
@@ -222,6 +250,10 @@ static void setup_game(void)
     /* 玩家对象 */
     memset(g_player, 0, sizeof(g_player));
     W32(X(0x009DFEC8)) = (unsigned)(ULONG_PTR)g_player;
+    /* 可视对象列表（/M= 目标查找）+ 4 槽临时对象表（/MI= 保存/恢复） */
+    W32(X(0x009DFEEC)) = 0;
+    W32(X(0x009DFEF4)) = (unsigned)(ULONG_PTR)g_target_list;
+    memset((void *)(ULONG_PTR)X(0x009E22C8), 0, 16);
 
     /* 聊天环 */
     W32(X(0x00780DB0)) = 0;
@@ -232,6 +264,7 @@ static void setup_game(void)
     /* 游戏函数桩 */
     put_jmp(X(0x00566EE0), (void *)h_send);
     put_jmp(X(0x0056F410), (void *)cast_thunk);
+    put_jmp(X(0x0056D000), (void *)h_useitem);
     put_jmp(X(0x004AC2C0), (void *)h_c2c0);
 
     printf("stubs ok\n");
@@ -662,6 +695,59 @@ static int scn_me(void)
     return g_fail;
 }
 
+static int scn_casttarget(void)
+{
+    /* /M=<目标名>：临时切目标全局 0x8BF300 为该对象后施法并恢复；
+     * /MI=<物品名>：0x56F410 进入选装备态后调 0x56D000(条目) 直接对指定装备收尾，前后保存/恢复 0x9E22C8 */
+    HINSTANCE dll; Ev e; unsigned tgt, item;
+    int i, found;
+    write_ini("[Timer]\r\nEnable=1\r\nTimer1=1,1,圣结界/M=幸福法师\r\nTimer2=1,1,铠甲护持/MI=+8 黑长者长袍\r\n"
+              "Timer3=0,1,\r\nTimer4=0,1,\r\nTimer5=0,1,\r\nTimer6=0,1,\r\n"
+              "[OtherState]\r\nViewExp=0\r\nGrindStone=0\r\nPolymorphs=0,\r\nAntidote=0,\r\nHotkeyF1=0,\r\nHotkeyF2=0,\r\nHotkeyF3=0,\r\nHotkeyF4=0,\r\n");
+    add_skill("圣结界", 0x8002);
+    add_skill("铠甲护持", 0x8003);
+    skill_count(g_nskills);
+    item = add_item("+8 黑长者长袍", 0x9001, 1, 0x200, 0, 0);
+    inv_count(g_nitems);
+    tgt = add_target("幸福法师", 0x9100);
+    target_count(g_ntargets);
+    W32(X(0x008BF300)) = 0;      /* 原目标为空 */
+    W32(X(0x009E22C8) + 0) = 0xAAAA0001u;
+    W32(X(0x009E22C8) + 4) = 0xAAAA0002u;
+    W32(X(0x009E22C8) + 8) = 0xAAAA0003u;
+    W32(X(0x009E22C8) + 12) = 0xAAAA0004u;
+    dll = LoadLibraryA("login.dll");
+    if (!dll) { fail("LoadLibrary"); return 1; }
+    press_home(); pump(300);
+    pump(2600);
+
+    if (find_ev("cast", 0, 0x8002, NULL, &e)) {
+        ok("定时: 圣结界/M=幸福法师 触发施法");
+        if (e.v[3] == 1) ok("/M= 施法 flag=1");
+        else fail("/M= 施法 flag 应为 1");
+        if (e.v[4] == tgt) ok("/M= 施法时目标全局=幸福法师对象");
+        else { fail("/M= 施法时目标未切到指定目标（会弹手动选目标）"); printf("  got=%08x want=%08x\n", e.v[4], tgt); }
+        if (W32(X(0x008BF300)) == 0) ok("/M= 调用后原目标已恢复");
+        else fail("/M= 调用后原目标未恢复");
+    } else { fail("/M= 未触发施法"); dump_ev(); }
+
+    if (find_ev("cast", 0, 0x8003, NULL, &e)) {
+        ok("定时: 铠甲护持/MI=+8 黑长者长袍 触发施法");
+        if (e.v[3] == 1) ok("/MI= 施法 flag=1");
+        else fail("/MI= 施法 flag 应为 1");
+    } else { fail("/MI= 未触发施法"); dump_ev(); }
+    found = 0;
+    for (i = 0; i < g_nev; ++i)
+        if (strcmp(g_ev[i].kind, "useitem") == 0 && g_ev[i].v[1] == item) found = 1;
+    if (found) ok("/MI= 0x56D000 直接对指定装备收尾（不弹手动选装备）");
+    else { fail("/MI= 未调用 0x56D000 收尾（会要求手动选装备）"); dump_ev(); }
+    if (W32(X(0x009E22C8) + 0) == 0xAAAA0001u && W32(X(0x009E22C8) + 4) == 0xAAAA0002u &&
+        W32(X(0x009E22C8) + 8) == 0xAAAA0003u && W32(X(0x009E22C8) + 12) == 0xAAAA0004u)
+        ok("/MI= 后 0x9E22C8 四槽对象表已恢复");
+    else fail("/MI= 后 0x9E22C8 未恢复");
+    return g_fail;
+}
+
 static int scn_fkey(void)
 {
     /* F1 热键：OtherState HotkeyF1=1,测试药水；按 F1 应执行动作并吞键 */
@@ -815,6 +901,7 @@ int main(int argc, char **argv)
     else if (!strcmp(g_scn, "other")) r = scn_other_opts();
     else if (!strcmp(g_scn, "aid")) r = scn_aid();
     else if (!strcmp(g_scn, "me")) r = scn_me();
+    else if (!strcmp(g_scn, "casttarget")) r = scn_casttarget();
     else if (!strcmp(g_scn, "fkey")) r = scn_fkey();
     else if (!strcmp(g_scn, "shot")) r = scn_shot();
     else { printf("unknown scenario %s\n", g_scn); return 2; }

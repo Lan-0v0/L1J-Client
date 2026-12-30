@@ -49,14 +49,17 @@ static unsigned SH(unsigned a) { return a + g_addr_shift; }
 #define ADDR_CHARINV        SH(0x007A90D0u)  /* "<角色名>.inv"（GBK） */
 #define ADDR_INV_PTR        SH(0x007A9128u)  /* 全局：背包容器指针 */
 #define ADDR_SKILL_PTR      SH(0x009DFAE4u)  /* 全局：技能（魔法）容器指针（56F410 的 ecx） */
-#define ADDR_SKILL_CNT      SH(0x009DFEECu)  /* 全局：技能目录条数 */
-#define ADDR_SKILL_ARR      SH(0x009DFEF4u)  /* 全局：技能目录数组 */
+#define ADDR_OBJ_CNT        SH(0x009DFEECu)  /* 全局：可视对象（角色/NPC）列表条数（原版 helper+0x38） */
+#define ADDR_OBJ_ARR        SH(0x009DFEF4u)  /* 全局：可视对象指针数组（条目 +0x60=名称 char*，+0x0C=objid；helper+0x3c） */
 #define ADDR_PLAYER_PTR     SH(0x009DFEC8u)  /* 全局：玩家对象指针 */
 #define ADDR_MAP_ID         SH(0x007686CCu)  /* 当前地图编号 */
 #define ADDR_BUFF_FLAG_ICON SH(0x008BF388u)  /* 狀態圖示标志数组（按技能/图标记） */
 #define ADDR_BUFF_FLAG_EFF  SH(0x008BF568u)  /* 狀態效果标志数组（圖示消失选项用） */
 #define ADDR_CAST_SKILL     SH(0x0056F410u)  /* 游戏：施放技能(容器, objid, flag) */
+#define ADDR_USE_SKILL_ITEM SH(0x0056D000u)  /* 游戏：技能选物品收尾(物品指针) —— 原版 /MI= 用它直接对指定装备施法 */
 #define ADDR_TARGET_PTR     SH(0x008BF300u)  /* 游戏：当前选择的目标对象指针（原厂表 +0x40） */
+#define OBJ_NAME_OFF        0x60u            /* 可视对象 +0x60 = 名称 char*（GBK） */
+#define ADDR_ACT_SLOTS      SH(0x009E22C8u)  /* 游戏：4 槽临时对象表（原版 /MI= 施法前后保存/恢复 16 字节） */
 #define ADDR_CONNECT_PORT   SH(0x007667A4u)  /* 游戏：登录连接端口(u32，默认 0x7D0=2000；登录器传第2参数时改写) */
 #define ADDR_SEND_PKT_FMT   SH(0x00566EE0u)  /* 游戏：按格式组包并发送 */
 #define ADDR_USE_SPECIAL      SH(0x004AC2C0u)  /* 游戏：特例 item id==0x4B 的使用入口 */
@@ -414,6 +417,32 @@ static unsigned find_skill(const wchar_t *name)
     return 0;
 }
 
+/* 在可视对象列表（0x9DFEEC 条数 / 0x9DFEF4 指针数组）按名找目标对象（复刻原版 FUN_1000e1e0）。
+ * 对象名在 +0x60（GBK char*），原名精确比较（原版 ATL::operator==）。用于 <技能>/M=<角色名>。 */
+static unsigned find_target_by_name(const wchar_t *name)
+{
+    unsigned cnt = 0, arr = 0, i;
+    if (!name || !name[0]) return 0;
+    if (!rd_u32(ADDR_OBJ_CNT, &cnt) || cnt > 4096u) return 0;
+    if (!rd_u32(ADDR_OBJ_ARR, &arr) || arr < 0x10000u) return 0;
+    for (i = 0; i < cnt; ++i) {
+        unsigned obj = 0, np = 0;
+        const char *s;
+        char an[256];
+        wchar_t raw[256];
+        int n;
+        if (!rd_u32(arr + i * 4, &obj) || obj < 0x10000u) continue;
+        if (!rd_u32(obj + OBJ_NAME_OFF, &np) || np < 0x10000u) continue;
+        s = (const char *)(ULONG_PTR)np;
+        if (IsBadReadPtr(s, 1)) continue;
+        for (n = 0; n < (int)sizeof(an) - 1 && s[n]; ++n) an[n] = s[n];
+        an[n] = 0;
+        a2w(an, raw, 256);
+        if (lstrcmpW(raw, name) == 0) return obj;
+    }
+    return 0;
+}
+
 /* ================= 发包（全部走游戏自身的 FUN_00566ee0，绝不经键盘/窗口） ================= */
 typedef void (__cdecl *pkt_fmt_fn)(const char *fmt, ...);
 static void game_send_fmt(const char *fmt, ...)
@@ -520,6 +549,57 @@ static int cast_skill(const wchar_t *name, int self_mode)
         }
     }
     call_skill_raw((void *)(ULONG_PTR)cont, oid, 1);
+    return 1;
+}
+
+/* <技能名>/M=<目标名>：复刻原版 FUN_1000c240 /M= 分支（0x1000c8dd–0x1000c9e9）
+ *   找技能 → 在可视对象列表按名找目标 → 冷却闸 → 临时把当前目标 0x8BF300 设为该对象 →
+ *   0x56F410(技能容器, 技能 objid, 1) → 恢复原目标。这样游戏直接对目标施法，不再要求手动选目标。 */
+static int cast_skill_on_target(const wchar_t *skillname, const wchar_t *targetname)
+{
+    unsigned oid, tgt, cont, old = 0;
+    if (!skillname || !skillname[0] || !targetname || !targetname[0]) return 0;
+    oid = find_skill(skillname);
+    if (!oid) return 0;
+    tgt = find_target_by_name(targetname);
+    if (!tgt) return 0;
+    if (!action_gate_ok()) return 0;
+    cont = skill_container();
+    if (!cont) return 0;
+    if (!rd_u32(ADDR_TARGET_PTR, &old)) old = 0;
+    if (IsBadWritePtr((void *)(ULONG_PTR)ADDR_TARGET_PTR, 4)) return 0;
+    *(volatile unsigned *)(ULONG_PTR)ADDR_TARGET_PTR = tgt;
+    call_skill_raw((void *)(ULONG_PTR)cont, oid, 1);
+    *(volatile unsigned *)(ULONG_PTR)ADDR_TARGET_PTR = old;
+    return 1;
+}
+
+/* <技能名>/MI=<物品名>：复刻原版 FUN_1000c240 /MI= 分支（0x1000c9ec–0x1000cb4e）
+ *   铠甲护持等需要点选装备的技能：找技能 → 背包按名找装备（返回条目指针）→ 冷却闸 →
+ *   保存 0x9E22C8 四槽对象表 → 0x56F410(技能容器, 技能 objid, 1) 进入选物品态 →
+ *   0x56D000(装备条目指针) 直接对该装备发施法包（绕过手动点装备）→ 恢复 0x9E22C8。 */
+static int cast_skill_on_item(const wchar_t *skillname, const wchar_t *itemname)
+{
+    unsigned oid, item, cont;
+    unsigned slots[4];
+    int i, have_slots = 1;
+    if (!skillname || !skillname[0] || !itemname || !itemname[0]) return 0;
+    oid = find_skill(skillname);
+    if (!oid) return 0;
+    item = find_inv_item(itemname);
+    if (!item) return 0;
+    if (!action_gate_ok()) return 0;
+    cont = skill_container();
+    if (!cont) return 0;
+    for (i = 0; i < 4; ++i) {
+        if (!rd_u32(ADDR_ACT_SLOTS + (unsigned)i * 4u, &slots[i])) { have_slots = 0; break; }
+    }
+    call_skill_raw((void *)(ULONG_PTR)cont, oid, 1);
+    ((void (__cdecl *)(unsigned))(ULONG_PTR)ADDR_USE_SKILL_ITEM)(item);
+    if (have_slots && !IsBadWritePtr((void *)(ULONG_PTR)ADDR_ACT_SLOTS, 16)) {
+        for (i = 0; i < 4; ++i)
+            *(volatile unsigned *)(ULONG_PTR)(ADDR_ACT_SLOTS + (unsigned)i * 4u) = slots[i];
+    }
     return 1;
 }
 
@@ -1503,13 +1583,31 @@ static int run_action(const wchar_t *raw)
         return use_inventory_item_by_name(nm, p + 3);
     }
 
-    /* <技能名>/MI=<物品名>（仅为兼容；按用技能处理） */
-    p = wcsstr(s, L"/MI=");
-    if (p) {
+    /* <技能名>/M=? —— 对游戏当前目标施法（不改目标全局），原版 0x1000c809 分支 */
+    if (len > 4 && lstrcmpW(s + len - 4, L"/M=?") == 0) {
+        s[len - 4] = 0;
+        trim_w(s);
+        return cast_skill(s, 0);
+    }
+    /* <技能名>/M=<目标名> —— 对指定玩家/NPC 施法（临时切目标后恢复），原版 0x1000c8dd */
+    p = wcsstr(s, L"/M=");
+    if (p && p > s) {
         wchar_t *nm = s;
+        wchar_t *tg = p + 3;
         *p = 0;
         trim_w(nm);
-        return cast_skill(nm, 0);
+        trim_w(tg);
+        return cast_skill_on_target(nm, tg);
+    }
+    /* <技能名>/MI=<物品名> —— 对指定装备施法（铠甲护持等，绕过手动选装备），原版 0x1000c9ec */
+    p = wcsstr(s, L"/MI=");
+    if (p && p > s) {
+        wchar_t *nm = s;
+        wchar_t *it = p + 4;
+        *p = 0;
+        trim_w(nm);
+        trim_w(it);
+        return cast_skill_on_item(nm, it);
     }
     /* <物品名>/I=<文本> —— 用物品 */
     p = wcsstr(s, L"/I=");
@@ -1518,14 +1616,6 @@ static int run_action(const wchar_t *raw)
         *p = 0;
         trim_w(nm);
         return use_inventory_item_by_name(nm, NULL);
-    }
-    p = wcsstr(s, L"/M=");
-    if (p) {
-        wchar_t *nm = s;
-        *p = 0;
-        trim_w(nm);
-        if (nm[0]) return cast_skill(nm, 0);
-        return cast_skill(p + 3, 0);
     }
     p = wcsstr(s, L"/BP=");
     if (p) return 0;

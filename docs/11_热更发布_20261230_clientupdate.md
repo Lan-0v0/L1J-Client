@@ -126,3 +126,18 @@
 - 回归：`verify_client_perf.py` ALL PASS（像素 diff=0、约 342 倍加速、blob/阶段哈希一致）；`run_host_test.py` PASS；一键构建链产物一致。
 - 云端：`manifest.version=20261230_perffix`（145,938 B，sha256 `50e24b72…`，sig 验签通过），`files` 的 `TW13032701.bin` 已更新并上传 `files/0c15b13f…`；备份 `update_history/*.bak_perffix_*`；`launcher` 仍为 v4 `f7a2ea4a…`。
 - 本地 `TW13032701.bin` 已换为修复版（旧坏包备份 `_backup/TW13032701.bin.perf_iat_bug_c708fbca`）。
+
+
+---
+
+## 修复发布 `20261230_casttarget`（2026-12-30 09:38）— LinHelperZ `/M=` 与 `/MI=` 自动施法
+
+- 需求/现象：`圣结界/M=幸福法师`、`铠甲护持/MI=+8 黑长者长袍` 原厂可自动施放，自研 v17 需手动选目标/装备。
+- 根因：v17 的 `/M=`、`/MI=` 忽略目标名/物品名，退化为普通 `0x56F410` 施法。
+- 修复（原厂 `FUN_1000c240` 1:1）：`/M=` 查可视对象列表并按名切 `0x8BF300` 后施法再恢复；
+  `/MI=` 先 `0x56F410` 进选装备态再 `0x56D000(物品条目)` 收尾，前后保存/恢复 `0x9E22C8`；`/M=?` 单独分支。
+- 产物：`login.dll` 72,704 B / md5 `0e05cefbe3047cd6cc34adc826f76020` / sha256 `6058c08441bc3ff5e3601dc69f947449468563ca68fbaed7ec4d5e0627ceb4e1`。
+- 云端：`manifest.version=20261230_casttarget`（145,941 B，sha256 `1c587daa…`，sig 验签通过）；`files` 的 `login.dll` 条目更新并上传 blob；
+  `launcher` 仍 v4 `f7a2ea4a…`；`update_history/*.bak_casttarget_*` 备份；1175 条 0 缺失。
+- 回归：`run_verify.sh` 12 场景全 PASS（新增 `casttarget` 断言 `/M=` 目标切换与恢复、`/MI=` 调 `0x56D000` 与 `0x9E22C8` 恢复）；
+  本地客户端 `login.dll` 已换新（运行中旧映像改名 `login.dll.old`，需重启登录器/游戏后生效）。
