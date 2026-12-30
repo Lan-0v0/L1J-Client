@@ -9,7 +9,7 @@
 
 可配置项：
   --file / L1J_CLIENT_EXE     目标 TW13032701.bin
-           L1J_CLIENT_DIR      默认 E:\\天堂备份文件\\自研客户端
+           L1J_CLIENT_DIR      默认 E:\\天堂备份文件\\龙潭天堂
   --base / L1J_PERF_BASE      pre_perf 基线备份（sha256 必须等于 layout.json base_sha256）
            默认 D:\\Game\\天堂\\_backup\\client_exe_perf_20261222\\TW13032701.bin.pre_perf
   --force                     目标/基线与已知版本不符时仍强行继续（默认拒绝）
@@ -36,7 +36,7 @@ LAYOUT_JSON = os.path.join(HERE, "layout.json")
 BLOB = os.path.join(HERE, "client_perf_label_cache.bin")
 META = os.path.join(HERE, "client_perf_meta.txt")
 
-DEFAULT_CLIENT_DIR = r"E:\天堂备份文件\自研客户端"
+DEFAULT_CLIENT_DIR = r"E:\天堂备份文件\龙潭天堂"
 DEF_CLIENT_EXE = os.path.join(os.environ.get("L1J_CLIENT_DIR", DEFAULT_CLIENT_DIR), "TW13032701.bin")
 DEF_BASE_EXE = os.environ.get(
     "L1J_PERF_BASE",

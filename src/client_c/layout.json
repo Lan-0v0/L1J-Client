@@ -1,102 +1,208 @@
 {
-  "schema": 2,
-  "description": "TW13032701.bin 全部自定义改动的唯一布局/构建/校验来源。stage 按顺序执行：base(仓库重建) -> declarative(声明式二进制补丁) -> module(可编译 C 模块)。改源码后跑 src/client_c/build.py，改布局后同步更新本文件并重建部署。",
-  "base": {
-    "rebuild_md5": "4883a70e87a95dce72f29deddc8e58f0",
-    "sha256": "8d8d00774385effaef435dfb282446fe8325e3fc87128e726b28bf13d613b8ba",
-    "size": 9159168,
-    "pre_len": "0x8BC200",
-    "old_size_of_image": "0x8BD000",
-    "image_base": "0x400000",
-    "imp_section": ".imp",
-    "imp_raw_base": "0xC000"
-  },
-  "stages": [
+ "schema": 2,
+ "description": "TW13032701.bin 全部自定义改动的唯一布局/构建/校验来源。stage 按顺序执行：base(仓库重建) -> declarative(声明式二进制补丁) -> module(可编译 C 模块)。改源码后跑 src/client_c/build.py，改布局后同步更新本文件并重建部署。",
+ "base": {
+  "rebuild_md5": "7f45fc5f17f51c7973d63515f910c61a",
+  "sha256": "62c0ced78fa7c8e4f36ff7a862da854151c1f446482a54506d53390041a09bb5",
+  "size": 9159168,
+  "pre_len": "0x8BC200",
+  "old_size_of_image": "0x8BD000",
+  "image_base": "0x400000",
+  "imp_section": ".imp",
+  "imp_raw_base": "0xC000"
+ },
+ "stages": [
+  {
+   "id": "tooltip_zh_nop",
+   "type": "declarative",
+   "desc": "状态图标悬浮窗标题中文乱码：FUN_00504820 的 936 代码页分支 je 6 字节改 NOP，走现成 GDI 中文绘制分支（不改其它逻辑）",
+   "patches": [
     {
-      "id": "tooltip_zh_nop",
-      "type": "declarative",
-      "desc": "状态图标悬浮窗标题中文乱码：FUN_00504820 的 936 代码页分支 je 6 字节改 NOP，走现成 GDI 中文绘制分支（不改其它逻辑）",
-      "patches": [
-        {
-          "va": "0x504A6D",
-          "file_offset": "0x103C6D",
-          "orig": "0f844f010000",
-          "repl": "909090909090"
-        }
-      ],
-      "expect": {
-        "md5": "19ebdaff727f0d451940b5e70536140b",
-        "sha256": "4d37f82e846de15d70ff270e472537ff5eeab6db1f4b2f771ea397534f47fb7e",
-        "size": 9159168
-      }
-    },
-    {
-      "id": "perf_label",
-      "type": "module",
-      "desc": "掉落物标签/NPC 名像素等价缓存（client_perf v3）：缓存整块标签位图，像素逐字节不变；异常/非936/非565/超长回退原绘制",
-      "sources": ["src/perf_label.c"],
-      "toolchain": "D:/l1log/tc/mingw32/bin",
-      "cflags": ["-O2", "-m32", "-fno-pic", "-fno-pie", "-fno-stack-protector", "-fno-asynchronous-unwind-tables", "-fno-exceptions", "-fno-builtin"],
-      "defines": ["STATE_ADDR=0xCBE200u"],
-      "link": {
-        "mode": "ld_i386pe",
-        "entry": "opt_label_draw",
-        "ld_script": "SECTIONS {\n  . = %CODE_VA%;\n  .text : { *(.text*) *(.rdata*) *(.rodata*) }\n  /DISCARD/ : { *(.rdata$zzz) *(.comment) *(.note*) *(.eh_frame*) *(.idata*) *(.reloc*) }\n}\n"
-      },
-      "code_va": "0xCBD000",
-      "state_va": "0xCBE200",
-      "state_len": "0x100",
-      "ext_size": "0x2000",
-      "state_init": {"magic": "0x00000000", "magic_offset": 0, "enabled_offset": 4, "enabled": 0},
-      "import_symbols": ["opt_label_draw", "opt_text_draw", "opt_common", "fallback_any"],
-      "blob_sha256": "7841ba42aef9cd4c135bf14883c2cd431f7cee19f35966c142b488c4e4d1d818",
-      "blob_size": 4520,
-      "patches": [
-        {"kind": "nop5", "vas": ["0x4E54B9", "0x4E54F6", "0x4E552B", "0x4E5568"], "orig_target": "0x547050", "desc": "掉落物 4 条框线改由新入口在锁表面后一并画（压栈/清栈保留）"},
-        {"kind": "call", "vas": ["0x4E55CF", "0x4E561F", "0x4E565F"], "orig_target": "0x46C9E0", "target_symbol": "opt_label_draw", "desc": "掉落物标签文字 3 个颜色分支"},
-        {"kind": "call", "vas": ["0x4E586D", "0x4E5989", "0x4E59CD"], "orig_target": "0x46C9E0", "target_symbol": "opt_text_draw", "desc": "NPC/角色名循环 3 个分支"}
-      ],
-      "expect": {
-        "sha256": "229870da99dc9454b2dd2760c479f308bf48a283d26efc8d413cfa3dc5568399",
-        "size": 9167360
-      }
-    },
-    {
-      "id": "autolock",
-      "type": "module",
-      "desc": "客户端自动攻击锁定：点怪后保持原生攻击锁存位 0x8C4404，由原生节拍函数发 C_Attack/C_AttackBow；点地/走位/UI/怪死/关开关解除",
-      "sources": ["src/autolock.c", "src/hooks.S"],
-      "toolchain": "D:/l1gcc/bin",
-      "cflags": ["-m32", "-O2", "-ffreestanding", "-fno-builtin", "-fno-stack-protector", "-fno-pic", "-fno-pie", "-fno-asynchronous-unwind-tables", "-fno-exceptions", "-fno-ident", "-mno-sse", "-mno-mmx", "-mno-80387", "-Wall", "-Wextra"],
-      "defines": [],
-      "link": {"mode": "gcc_nostdlib", "entry": "0"},
-      "code_va": "0xCBF100",
-      "state_va": "0xCBF000",
-      "state_len": "0x100",
-      "ext_size": "0x2000",
-      "state_init": {"magic": "0x4C4B4155", "magic_offset": 0, "enabled_offset": 4, "enabled": 0},
-      "symbols": {
-        "reselect_guard": "_l1j_autolock_reselect_guard",
-        "mouseup_keep": "_l1j_autolock_mouseup_should_keep",
-        "tick_hook": "@l1j_autolock_tick_hook@4",
-        "mouseup_stub": "l1j_autolock_mouseup_stub"
-      },
-      "blob_sha256": "d3fdf02780665d8219cbdcc6b01b39730762aa777f872a19e2fc96b36163a2b0",
-      "blob_size": 840,
-      "patches": [
-        {"kind": "call", "va": "0x5907AB", "orig": "e85020e7ff", "orig_target": "0x402800", "target_symbol": "tick_hook", "desc": "攻击节拍入口：锁定/守卫判定"},
-        {"kind": "call", "va": "0x592A6A", "orig": "e82161f5ff", "orig_target": "0x4E8B90", "target_symbol": "reselect_guard", "desc": "拖动重选目标守卫"},
-        {"kind": "call_nop2", "va": "0x4EA0C1", "orig": "c60504448c0000", "target_symbol": "mouseup_stub", "desc": "鼠标抬起清 0x8C4404 改为条件保持"},
-        {"kind": "call_nop2", "va": "0x4EA0CA", "orig": "c60504448c0000", "target_symbol": "mouseup_stub", "desc": "鼠标抬起清 0x8C4404 改为条件保持"}
-      ],
-      "expect": {
-        "sha256": "6c5009fd2ec48c499092086ddc3cc89db63157749dfc8fc9670a1919265882ae",
-        "size": 9175552
-      }
+     "va": "0x504A6D",
+     "file_offset": "0x103C6D",
+     "orig": "0f844f010000",
+     "repl": "909090909090"
     }
-  ],
-  "final": {
-    "sha256": "6c5009fd2ec48c499092086ddc3cc89db63157749dfc8fc9670a1919265882ae",
+   ],
+   "expect": {
+    "sha256": "ab53e51acf72fac9ff9a75d2d1d07fe013d036249d1d3ef725604ef1144ae1a6",
+    "size": 9159168,
+    "md5": "77227962ddfd9b0ccf8979422017e8d9"
+   }
+  },
+  {
+   "id": "perf_label",
+   "type": "module",
+   "desc": "掉落物标签/NPC 名像素等价缓存（client_perf v3）：缓存整块标签位图，像素逐字节不变；异常/非936/非565/超长回退原绘制",
+   "sources": [
+    "src/perf_label.c"
+   ],
+   "toolchain": "D:/l1log/tc/mingw32/bin",
+   "cflags": [
+    "-O2",
+    "-m32",
+    "-fno-pic",
+    "-fno-pie",
+    "-fno-stack-protector",
+    "-fno-asynchronous-unwind-tables",
+    "-fno-exceptions",
+    "-fno-builtin"
+   ],
+   "defines": [
+    "STATE_ADDR=0xCBE200u"
+   ],
+   "link": {
+    "mode": "ld_i386pe",
+    "entry": "opt_label_draw",
+    "ld_script": "SECTIONS {\n  . = %CODE_VA%;\n  .text : { *(.text*) *(.rdata*) *(.rodata*) }\n  /DISCARD/ : { *(.rdata$zzz) *(.comment) *(.note*) *(.eh_frame*) *(.idata*) *(.reloc*) }\n}\n"
+   },
+   "code_va": "0xCBD000",
+   "state_va": "0xCBE200",
+   "state_len": "0x100",
+   "ext_size": "0x2000",
+   "state_init": {
+    "magic": "0x00000000",
+    "magic_offset": 0,
+    "enabled_offset": 4,
+    "enabled": 0
+   },
+   "import_symbols": [
+    "opt_label_draw",
+    "opt_text_draw",
+    "opt_common",
+    "fallback_any"
+   ],
+   "blob_sha256": "7841ba42aef9cd4c135bf14883c2cd431f7cee19f35966c142b488c4e4d1d818",
+   "blob_size": 4520,
+   "patches": [
+    {
+     "kind": "nop5",
+     "vas": [
+      "0x4E54B9",
+      "0x4E54F6",
+      "0x4E552B",
+      "0x4E5568"
+     ],
+     "orig_target": "0x547050",
+     "desc": "掉落物 4 条框线改由新入口在锁表面后一并画（压栈/清栈保留）"
+    },
+    {
+     "kind": "call",
+     "vas": [
+      "0x4E55CF",
+      "0x4E561F",
+      "0x4E565F"
+     ],
+     "orig_target": "0x46C9E0",
+     "target_symbol": "opt_label_draw",
+     "desc": "掉落物标签文字 3 个颜色分支"
+    },
+    {
+     "kind": "call",
+     "vas": [
+      "0x4E586D",
+      "0x4E5989",
+      "0x4E59CD"
+     ],
+     "orig_target": "0x46C9E0",
+     "target_symbol": "opt_text_draw",
+     "desc": "NPC/角色名循环 3 个分支"
+    }
+   ],
+   "expect": {
+    "sha256": "fee5c2f4b126810284bb9058232f81a48fd36c3bd8138f6d21be67bc68ad13a8",
+    "size": 9167360
+   }
+  },
+  {
+   "id": "autolock",
+   "type": "module",
+   "desc": "客户端自动攻击锁定：点怪后保持原生攻击锁存位 0x8C4404，由原生节拍函数发 C_Attack/C_AttackBow；点地/走位/UI/怪死/关开关解除",
+   "sources": [
+    "src/autolock.c",
+    "src/hooks.S"
+   ],
+   "toolchain": "D:/l1gcc/bin",
+   "cflags": [
+    "-m32",
+    "-O2",
+    "-ffreestanding",
+    "-fno-builtin",
+    "-fno-stack-protector",
+    "-fno-pic",
+    "-fno-pie",
+    "-fno-asynchronous-unwind-tables",
+    "-fno-exceptions",
+    "-fno-ident",
+    "-mno-sse",
+    "-mno-mmx",
+    "-mno-80387",
+    "-Wall",
+    "-Wextra"
+   ],
+   "defines": [],
+   "link": {
+    "mode": "gcc_nostdlib",
+    "entry": "0"
+   },
+   "code_va": "0xCBF100",
+   "state_va": "0xCBF000",
+   "state_len": "0x100",
+   "ext_size": "0x2000",
+   "state_init": {
+    "magic": "0x4C4B4155",
+    "magic_offset": 0,
+    "enabled_offset": 4,
+    "enabled": 0
+   },
+   "symbols": {
+    "reselect_guard": "_l1j_autolock_reselect_guard",
+    "mouseup_keep": "_l1j_autolock_mouseup_should_keep",
+    "tick_hook": "@l1j_autolock_tick_hook@4",
+    "mouseup_stub": "l1j_autolock_mouseup_stub"
+   },
+   "blob_sha256": "d3fdf02780665d8219cbdcc6b01b39730762aa777f872a19e2fc96b36163a2b0",
+   "blob_size": 840,
+   "patches": [
+    {
+     "kind": "call",
+     "va": "0x5907AB",
+     "orig": "e85020e7ff",
+     "orig_target": "0x402800",
+     "target_symbol": "tick_hook",
+     "desc": "攻击节拍入口：锁定/守卫判定"
+    },
+    {
+     "kind": "call",
+     "va": "0x592A6A",
+     "orig": "e82161f5ff",
+     "orig_target": "0x4E8B90",
+     "target_symbol": "reselect_guard",
+     "desc": "拖动重选目标守卫"
+    },
+    {
+     "kind": "call_nop2",
+     "va": "0x4EA0C1",
+     "orig": "c60504448c0000",
+     "target_symbol": "mouseup_stub",
+     "desc": "鼠标抬起清 0x8C4404 改为条件保持"
+    },
+    {
+     "kind": "call_nop2",
+     "va": "0x4EA0CA",
+     "orig": "c60504448c0000",
+     "target_symbol": "mouseup_stub",
+     "desc": "鼠标抬起清 0x8C4404 改为条件保持"
+    }
+   ],
+   "expect": {
+    "sha256": "c708fbca821b6818da3ceebc522c2a623822af200d58ef90b112d491abd21658",
     "size": 9175552
+   }
   }
+ ],
+ "final": {
+  "sha256": "c708fbca821b6818da3ceebc522c2a623822af200d58ef90b112d491abd21658",
+  "size": 9175552
+ }
 }

@@ -1,7 +1,7 @@
 # tools/unpack — 脱壳与无壳重建工具链
 
 把加壳的 `TW13032701.bin`（2,582,376 B）重建为无壳 PE `TW13032701_unpacked.exe`
-（9,159,168 B，md5 `4883a70e87a95dce72f29deddc8e58f0`）。原理与证据链详见 `docs/01_脱壳与重建.md`。
+（9,159,168 B，md5 `7f45fc5f17f51c7973d63515f910c61a`）。原理与证据链详见 `docs/01_脱壳与重建.md`。
 
 ## 文件
 
@@ -43,7 +43,7 @@ python mapall2.py --old-image <image_00400000.bin> --oepdump oepdump --out data/
 python fix_slots.py --write
 #    → changed slots 35, calls 204, remaining win32u calls 0
 
-# 4) 组装。输出 md5 应等于 4883a70e87a95dce72f29deddc8e58f0
+# 4) 组装。输出 md5 应等于 7f45fc5f17f51c7973d63515f910c61a
 python build.py --oepdump oepdump/oep_clean.bin --out TW13032701_unpacked.exe
 ```
 
@@ -56,8 +56,8 @@ dlls 22 imports 603 slot runs 83
 .imp RVA 008B1000 size C000 stubs 603
 rewrote call sites: 6986
 SizeOfHeaders 0x200 SizeOfImage 0x8bd000
-wrote TW13032701_unpacked.exe 9159168 bytes md5 4883a70e87a95dce72f29deddc8e58f0
-md5 == 参考产物 4883a70e87a95dce72f29deddc8e58f0 (9159168 bytes)
+wrote TW13032701_unpacked.exe 9159168 bytes md5 7f45fc5f17f51c7973d63515f910c61a
+md5 == 参考产物 7f45fc5f17f51c7973d63515f910c61a (9159168 bytes)
 ```
 
 ## 注意事项

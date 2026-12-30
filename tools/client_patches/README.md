@@ -4,7 +4,7 @@
 
 | 子目录 | 对象 | 内容 | 状态 |
 |---|---|---|---|
-| `tooltip_zh_nop.py` | `TW13032701.bin` | 状态图标悬浮窗标题中文乱码修复：VA `0x504a6d`（文件偏移 `0x103c6d`）`je` 6 字节改 NOP，走 GDI 中文绘制分支 | **已部署**，md5 `4883a70e…`→`19ebdaff727f0d451940b5e70536140b` |
+| `tooltip_zh_nop.py` | `TW13032701.bin` | 状态图标悬浮窗标题中文乱码修复：VA `0x504a6d`（文件偏移 `0x103c6d`）`je` 6 字节改 NOP，走 GDI 中文绘制分支 | **已部署**，md5 `7f45fc5f…`→`77227962ddfd9b0ccf8979422017e8d9` |
 | `tile_xml/` | `Tile.Pak` 内 `effectlist2-h.xml` | 状态图标倒计时时长按服务端 `skills.buffDuration` 对齐（AES-128 CFB 变体加解密；条目以 `Tile.idx` 的 off/size 为准） | **已部署**（整包退出重进后生效；实机确认 64 秒） |
 | `text/` | `Text.pak` 帮助页 / `spelldur.tbl` / `spellexdesc-h.tbl` / 多语言页 | 状态技能说明文字对齐服务端时长（仅静态文本；悬浮窗乱码根因不在这里） | **已部署**（`Text.pak` 17,232,300 B / 24757 条） |
 | `../client_perf/` | 标签绘制性能补丁（v3，已并入统一工程） | 像素等价缓存优化，源码已迁至 `src/client_c/src/perf_label.c`，见 `../client_perf/README.md` | **已部署**（v3，含在最终 `TW13032701.bin` 中） |
@@ -18,7 +18,7 @@
 ## 一键复现 TW 二进制补丁
 
 ```bash
-python tools/build_client.py --out dist_client        # 先重建基线 md5 4883a70e… 再自动打 NOP，最终 md5 19ebdaff…
+python tools/build_client.py --out dist_client        # 先重建基线 md5 7f45fc5f… 再自动打 NOP，最终 md5 77227962…
 # 单独对已有文件打/检查：
 python tools/client_patches/tw_bin/tooltip_zh_nop.py --file E:/天堂备份文件/自研客户端/TW13032701.bin --check
 ```

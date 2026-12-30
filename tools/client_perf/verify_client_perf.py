@@ -19,7 +19,7 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LAY = json.load(open(os.path.join(HERE, "layout.json"), encoding="utf-8"))
-CLIENT_DIR = os.environ.get("L1J_CLIENT_DIR", r"E:\天堂备份文件\自研客户端")
+CLIENT_DIR = os.environ.get("L1J_CLIENT_DIR", r"E:\天堂备份文件\龙潭天堂")
 CLIENT_EXE = os.environ.get("L1J_CLIENT_EXE", os.path.join(CLIENT_DIR, "TW13032701.bin"))
 MINGW = os.environ.get("L1J_MINGW_BIN", "D:/l1log/tc/mingw32/bin")
 PY = sys.executable

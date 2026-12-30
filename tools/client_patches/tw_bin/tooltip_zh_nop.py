@@ -7,16 +7,16 @@
 用法：
   python tooltip_zh_nop.py --file <TW13032701.bin> [--check] [--restore <base.bin>]
 文件偏移：0x103c6d（= RVA 0x104a6d - 0x1000 + raw 0x400）。
-基线（无壳重建、未打本补丁）md5：4883a70e87a95dce72f29deddc8e58f0。
-打完本补丁 md5：19ebdaff727f0d451940b5e70536140b。
+基线（无壳重建、未打本补丁）md5：7f45fc5f17f51c7973d63515f910c61a。
+打完本补丁 md5：77227962ddfd9b0ccf8979422017e8d9。
 """
 import sys, os, hashlib
 
 OFF = 0x103c6d
 OLD = bytes.fromhex("0f844f010000")
 NEW = b"\x90" * 6
-BASE_MD5 = "4883a70e87a95dce72f29deddc8e58f0"
-PATCHED_MD5 = "19ebdaff727f0d451940b5e70536140b"
+BASE_MD5 = "7f45fc5f17f51c7973d63515f910c61a"
+PATCHED_MD5 = "77227962ddfd9b0ccf8979422017e8d9"
 
 
 def md5(data):

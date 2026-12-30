@@ -85,3 +85,20 @@
   第 1 次运行旧 `Login.exe --console` → 走公网自更新到 v4（`20261230.0850`，3.35s）；
   第 2 次运行 v4 → 仅下载 1 个文件 `launcher.json`，变为 501 B、`game_exe=TW13032701.bin`，清单版本写入 `20261230_fixcfg`。
 - 本地自研客户端 `Login.exe` 已换为 v4（备份 `_backup/Login.exe.pre_fixcfg_20261230`）。
+
+
+---
+
+## 修复发布 `20261230_win7fix`（2026-12-30 09:04）
+
+**故障现象**：部分玩家启动 `TW13032701.bin` 弹窗「无法定位程序输入点 CharNextA 于动态链接库 kernelbase.dll 上」（Win7 环境）。
+
+**根因**：`tools/unpack/build.py` 重建 PE 导入表时，`slot_map`/`calls_new.json` 取自 Win10/11 前转解析结果，大量原属 `kernel32.dll`/`user32.dll` 的导入被归到了 `kernelbase.dll`（如 `CharNextA`），COM 函数被归到 `combase.dll`。这些模块在 Win10/11 有前转/导出，Win7 的 `kernelbase.dll` 不导出 `CharNextA`（且 `combase.dll` 非 Win7 原生模块），加载即失败。
+
+**修复**：
+- `tools/unpack/build.py` 增加模块还原：`kernelbase.dll` → `kernel32.dll`（`CharNextA` → `user32.dll`），`combase.dll` → `ole32.dll`；强制 `.imp` 保持 0xC000 大小，镜像布局/模块固定 VA 不变。
+- 重新生成基线 md5 `7f45fc5f17f51c7973d63515f910c61a` / sha256 `62c0ced7…`，并重算 `src/client_c/layout.json` 各阶段哈希；
+- 新 `TW13032701.bin`：9,175,552 B / md5 `bbe6711b62fe69854d7bae519d9b5c36` / sha256 `c708fbca821b6818da3ceebc522c2a623822af200d58ef90b112d491abd21658`；
+- 导入表校验：不再含 `kernelbase.dll`/`combase.dll`，`CharNextA` 在 `user32.dll`；全部 1212 条函数名不变，系统 DLL 导入在 32 位系统导出表中 0 缺失；一键构建链产出与本部署逐字节一致，性能回归/自动锁定离线回归全 PASS；
+- 云端：`manifest.version=20261230_win7fix`（145,938 B，sha256 `49f96c92…`，sig 验签通过），`files` 中 `TW13032701.bin` 条目更新为上述 blob，已上传 `files/c708fbca…`；旧清单备份 `update_history/*.bak_win7fix_*`；
+- 本地客户端 `TW13032701.bin` 已换为新版（旧运行中映像改名 `TW13032701.bin.old` 待游戏退出后可删）。

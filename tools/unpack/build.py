@@ -26,7 +26,7 @@ import struct
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = 0x400000
 OEP = 0x6CDA75
-EXPECTED_MD5 = '4883a70e87a95dce72f29deddc8e58f0'
+EXPECTED_MD5 = '7f45fc5f17f51c7973d63515f910c61a'
 EXPECTED_SIZE = 9159168
 
 # 厂商登录器在运行时打的补丁，直接固化进镜像（与厂商行为一致）:
@@ -36,6 +36,19 @@ RUNTIME_PATCHES = ((0x4D5AF2, b'\x0f\x85'), (0x4E4320, b'\x0f\x8d'))
 
 # 槽位补充：0x70D708 自动解析未命中（壳 thunk），按调用点核对为 wsprintfA
 SLOT_FIXUPS = {0x70D708: ('user32.dll', 'wsprintfA')}
+
+# Windows 7 兼容：导入模块名还原为传统系统模块
+#   slot_map / calls 是在 Win10/11 上跟踪 API Set/前转目标得到的，大量 kernel32/user32 公共函数
+#   被归到 kernelbase.dll，ole32 函数被归到 combase.dll；Win7 的 kernelbase 缺少 CharNextA 等
+#   导出（启动直接弹「无法定位程序输入点 CharNextA 于 kernelbase.dll」），combase 也非 Win7
+#   原生 COM 模块。统一还原为 Win7 自带且导出完整的 kernel32.dll / user32.dll / ole32.dll。
+MODULE_FIXUPS = {'kernelbase.dll': 'kernel32.dll', 'combase.dll': 'ole32.dll'}
+NAME_MODULE_FIXUPS = {('kernelbase.dll', 'CharNextA'): 'user32.dll'}
+
+
+def fix_module(dll, name):
+    d = dll.lower()
+    return NAME_MODULE_FIXUPS.get((d, name), MODULE_FIXUPS.get(d, d))
 
 
 def main():
@@ -56,9 +69,10 @@ def main():
         img[o:o + 2] = b'\x90\xe9'
     print('baked runtime patches: 0x4D5AF2, 0x4E4320')
 
-    calls = json.load(open(args.calls, encoding='utf-8'))
-    slot_map = {int(k, 16): (v[0].lower(), v[1]) for k, v in json.load(open(args.slots, encoding='utf-8')).items()}
+    calls = [[site, fix_module(dll, name), name] for site, dll, name in json.load(open(args.calls, encoding='utf-8'))]
+    slot_map = {int(k, 16): (fix_module(v[0], v[1]), v[1]) for k, v in json.load(open(args.slots, encoding='utf-8')).items()}
     slot_map.update(SLOT_FIXUPS)
+    slot_map = {va: (fix_module(d, n), n) for va, (d, n) in slot_map.items()}
     print('calls', len(calls), 'slots', len(slot_map))
 
     # 1) 普通导入（给 call-site 改写用的桩）
@@ -137,7 +151,8 @@ def main():
         stub_va[(d, n)] = IMP_VA + cur
         cur += 8
     cur = (cur + 0xFFF) & ~0xFFF
-    IMP_SIZE = cur
+    # 保持与原无壳基线相同的 .imp 节大小（0xC000）：下游 C 模块固定 VA 依赖 SizeOfImage 不变
+    IMP_SIZE = max(cur, 0xC000)
     print('.imp RVA %08X size %X stubs %d' % (IMP_RVA, IMP_SIZE, len(stub_va)))
 
     imp = bytearray(IMP_SIZE)

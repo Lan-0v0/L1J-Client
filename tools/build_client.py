@@ -7,9 +7,9 @@
 
 构建步骤:
   1) TW13032701.bin —— tools/unpack/build.py 读 tools/unpack/oepdump/oep_clean.bin（已入库）
-     + data/calls_new.json / data/slot_map.json，产出 9,159,168 B 基线 md5 4883a70e...；
+     + data/calls_new.json / data/slot_map.json，产出 9,159,168 B 基线 md5 7f45fc5f...；
      随后自动施加 tools/client_patches/tw_bin/tooltip_zh_nop.py（悬浮窗中文 6 字节 NOP），
-     最终 md5 19ebdaff...（与部署目录一致）
+     最终 sha256 c708fbca...（Win7 导入修复版，与部署目录一致）
   2) Login.exe —— src/launcher（Rust）用 tools/win7/build-win7.sh 构建（i686-win7-windows-gnu）
      构建目录必须在纯 ASCII 路径（-Z build-std 经 GNU ld 处理不了中文路径），脚本自动拷到临时 ASCII 目录。
   3) login.dll —— src/login_self（纯 Win32，mingw32 gcc）编译自研 login.dll（LinHelperZ v2）
@@ -29,9 +29,9 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE_BIN_MD5 = '4883a70e87a95dce72f29deddc8e58f0'
-EXPECT_BIN_MD5 = '19ebdaff727f0d451940b5e70536140b'
-FINAL_BIN_SHA256 = '6c5009fd2ec48c499092086ddc3cc89db63157749dfc8fc9670a1919265882ae'
+BASE_BIN_MD5 = '7f45fc5f17f51c7973d63515f910c61a'
+EXPECT_BIN_MD5 = '77227962ddfd9b0ccf8979422017e8d9'
+FINAL_BIN_SHA256 = 'c708fbca821b6818da3ceebc522c2a623822af200d58ef90b112d491abd21658'
 MINGW = os.environ.get('MINGW', r'D:/l1log/tc/mingw32/bin')
 
 

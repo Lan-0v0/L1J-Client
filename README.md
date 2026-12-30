@@ -8,12 +8,12 @@
 
 | 项 | 现状 |
 |---|---|
-| 游戏本体 | `TW13032701.bin`：无壳基线 9,159,168 B / md5 `4883a70e…`（`tools/unpack/build.py` 可逐字节复现）；经 `tools/build_client.py` 依次打 tooltip NOP、client_perf v3、**client_c 可编译 C 模块（自动攻击锁定）**后，部署版 9,175,552 B / sha256 `6c5009fd2ec48c499092086ddc3cc89db63157749dfc8fc9670a1919265882ae`（5 节 + `.imp` 扩展至 0x8C1000） |
+| 游戏本体 | `TW13032701.bin`：无壳基线 9,159,168 B / md5 `7f45fc5f17f51c7973d63515f910c61a`（`tools/unpack/build.py` 可逐字节复现，已做 Win7 导入模块还原）；经 `tools/build_client.py` 依次打 tooltip NOP、client_perf v3、**client_c 可编译 C 模块（自动攻击锁定）**后，部署版 9,175,552 B / sha256 `c708fbca821b6818da3ceebc522c2a623822af200d58ef90b112d491abd21658`（5 节 + `.imp` 扩展至 0x8C1000） |
 | 与原版一致性 | 与原版基线截图逐像素比对：公告框外 **0 像素差**，框内 76,968 px 差异仅来自公告滚动相位；带 1200×900 窗口模式 `lineage.cfg` 时窗口 1206×929（客户区 1200×900，PE 头 5.0 修复后的边框度量），无 `lineage.cfg` 时与原版一样以 1920×1080 全屏打开；标题栏 Lineage 红标、公告字色/行距一致 |
 | 启动链 | 自研 `Login.exe`（Rust）直启 `TW13032701.bin <十进制IP>`，等登录前阶段后**劫持主线程** `LoadLibraryW(login.dll)`（主线程 DllMain 才装得上 LinHelperZ 的 Home 钩子）；**厂商登录器外壳 `login_old.exe` / `quiet.dll` / `servers.ini` 已退役** |
 | login.dll | 已替换为自研 `src/login_self/` **v17**（71,680 B；v16 基础上「其他」页新增「自动攻击锁定」复选框，按角色写 `<角色名>.ini` `[AutoLock] Enable`）：v16 修复选区端口——启动器把选中区服 port 作为第 2 个命令行参数传游戏，login.dll DllMain 写入连接端口全局 0x7667A4（默认 2000；合区 2001 才能直连）：v13 基础上修正 2026-12-23 与厂商行为不一致——/ME 施法前临时把目标全局 `0x8BF300` 设为玩家自身 `*(0x9DFEC8)`、调用 0x56F410(flag=1) 后恢复（原厂 0x1000c7bd–0x1000c7eb；只改 flag=1 仍会弹手动选目标）；下拉框改 `CB_INSERTSTRING(index)` 保持字典原序（`CB_ADDSTRING` 会被 CBS_SORT 排序）。其余：0x5EB8F7 明文登录钩子；LinHelperZ 界面=原版 DLGTEMPLATEEX 模板；**功能层按厂商反编译逐项校准**：主窗 owner=游戏窗（无 TOPMOST/TOOLWINDOW，同厂商 CDialog::Create）、各页独立窗口定时器（1/2/3/4/5/7/10）、列表 LB_INSERTSTRING 保持字典原序、喝水 row0 特殊判定/row1-5 阈值、輔助自動續狀態读右列表 2007、變身(0x8BF388[0x27]+gfx 对比+變形卷軸/G=第二段)、解毒(+0x20==0x20)、磨刀石、刪物(先溶解後刪除)、喊話(聊天包，間隔默认2不落盘)、其他页仅 Option1/5/6/7 生效、定時(每秒计数/重計=清零并立即执行/前置检查) |
 | 其他闭源件 | 已全部移出部署目录：`Mss32.dll`→自研 `src/mss32_self`（**真实发声**：waveOut 44100/16bit/立体声 + WAV/MP3 解码 + 23 个 `AIL_*` 导出，MP3 用公有领域 minimp3）；`libpng13.dll`/`zlib1.dll`→`src/third_party` 开源源码自编译；`ddraw/D3DImm/dgVoodoo`、`IJL15`、`mssmp3.asi`、`npkcrypt/Oreans/RegLin`、`msvcp100/110` 等已移除；仅保留 `Microsoft.VC90.CRT`（游戏静态导入的 MS 运行库） |
-| 客户端安装目录 | `E:/天堂备份文件/自研客户端`（当前部署 `TW13032701.bin` = 9,175,552 B / sha256 `6c5009fd2ec48c499092086ddc3cc89db63157749dfc8fc9670a1919265882ae`（基线 + 悬浮窗中文 NOP + 掉落物标签像素缓存补丁 + **client_c 自动攻击锁定 C 模块**，见 docs/08、docs/09）；`login.dll` = 71,680 B / md5 `0866bad645cf61db2f1c712377333475`；`Mss32.dll` = 50,176 B / md5 `93b0bd14…`；`Login.exe` = 2,846,720 B / md5 `9b1296c19ddc582d456753400551d516`（Win7 target 构建，启动校验 stat 缓存优化 + 自更新已重新启用 + 起始加载进度条单向填充 + 兼容旧 launcher.json；云端热更清单 `20261230_fixcfg`）；`Tile.Pak`/`Text.pak` 已打时长/文本补丁，见 `docs/07`） |
+| 客户端安装目录 | `E:/天堂备份文件/自研客户端`（当前部署 `TW13032701.bin` = 9,175,552 B / sha256 `c708fbca821b6818da3ceebc522c2a623822af200d58ef90b112d491abd21658`（基线 + 悬浮窗中文 NOP + 掉落物标签像素缓存补丁 + **client_c 自动攻击锁定 C 模块**，见 docs/08、docs/09）；`login.dll` = 71,680 B / md5 `0866bad645cf61db2f1c712377333475`；`Mss32.dll` = 50,176 B / md5 `93b0bd14…`；`Login.exe` = 2,846,720 B / md5 `9b1296c19ddc582d456753400551d516`（Win7 target 构建，启动校验 stat 缓存优化 + 自更新已重新启用 + 起始加载进度条单向填充 + 兼容旧 launcher.json；云端热更清单 `20261230_win7fix`）；`Tile.Pak`/`Text.pak` 已打时长/文本补丁，见 `docs/07`） |
 | 部署配置 | `launcher.json`（仓库根目录留有一份与部署一致的副本；`public_key` 与 `src/launcher/keys/ed25519-signing.pub` 一致） |
 
 ---
@@ -58,7 +58,7 @@ reference/       字符串表、模块索引、函数索引等原始素材
 | 原文件 | `TW13032701.bin`（2,582,376 B，Oreans 私有壳；NCsoft Lineage TW 2011-09-06；32 位） |
 | **真实 OEP** | **`0x6CDA75`** = `call __security_init_cookie(0x6CDF5E)` + `jmp __tmainCRTStartup(0x6CD756)` |
 | 内存镜像 | `0x400000 .. 0xCB1000`（SizeOfImage `0x8B1000`） |
-| 重建产物 | `TW13032701_unpacked.exe`：**9,159,168 B**，md5 `4883a70e87a95dce72f29deddc8e58f0` |
+| 重建产物 | `TW13032701_unpacked.exe`：**9,159,168 B**，md5 `7f45fc5f17f51c7973d63515f910c61a`（Win7 导入模块修复版） |
 | 节表 | `.text`(0x1000/0x5E4000) `.data`(0x5E5000/0x5C000，含原资源目录) `.pack`(0x641000/0x26F000) `.shell`(0x8B0000/0x1000) `.imp`(0x8B1000/0xC000) |
 | 大小 | SizeOfHeaders `0x200`、SizeOfImage `0x8BD000` |
 | PE 头 | OS/子系统版本 **5.0**（原版值） |
@@ -92,7 +92,7 @@ python mapall2.py --old-image <旧动态转储 image_00400000.bin>
 # 3) 纠正导入名误归因（31 个 win32u 误归类槽 + 4 处原槽名，必须）
 python fix_slots.py --write
 
-# 4) 组装 PE（md5 自检 = 4883a70e87a95dce72f29deddc8e58f0）
+# 4) 组装 PE（md5 自检 = 7f45fc5f17f51c7973d63515f910c61a）
 python build.py --oepdump oepdump/oep_clean.bin --out TW13032701_unpacked.exe
 ```
 
@@ -100,7 +100,7 @@ python build.py --oepdump oepdump/oep_clean.bin --out TW13032701_unpacked.exe
 
 > 注：`data/calls_new.json` 已包含 `fix_slots.py` 的 35 个槽位修正（31 个 win32u 误归因 + 4 个槽名），
 > 复现时**直接跳到第 4 步 `build.py`** 即可；第 3 步只在回头跑旧表 / 重做修正时才用（当前表重跑会断言失败）。
-> `tools/unpack/oepdump/oep_clean.bin`（9,113,600 B）已随仓库入库，仓库内可直接重建出 md5 `4883a70e…`。
+> `tools/unpack/oepdump/oep_clean.bin`（9,113,600 B）已随仓库入库，仓库内可直接重建出 md5 `7f45fc5f…`。
 
 ### 踩坑记录（复现时必读）
 
@@ -164,7 +164,7 @@ JAVA_HOME=<jdk11> <ghidra>/support/analyzeHeadless.bat <projDir> <proj> \
 > python tools/build_client.py --out dist_client --install E:/天堂备份文件/自研客户端   # 再复制进已有客户端目录（资源保留）
 > ```
 >
-> - `TW13032701.bin`：`tools/unpack/build.py` 读**已入库的** `tools/unpack/oepdump/oep_clean.bin`（9,113,600 B）重建基线 md5 `4883a70e…`，随后自动跑 `tools/client_patches/tw_bin/tooltip_zh_nop.py` 打 6 字节 NOP，最终 md5 `19ebdaff…`（= 部署目录）；
+> - `TW13032701.bin`：`tools/unpack/build.py` 读**已入库的** `tools/unpack/oepdump/oep_clean.bin`（9,113,600 B）重建基线 md5 `7f45fc5f…`，随后由 `src/client_c/apply.py` 统一打 tooltip NOP + perf/autolock，最终 sha256 `c708fbca…`（= 部署目录）；
 > - `Login.exe`：`src/launcher`（Rust，`tools/win7/build-win7.sh`，脚本自动拷到 ASCII 临时目录；设 `L1J_LAUNCHER_WORK=<温热的 launcher 构建目录>` 可复用 target 缓存）；
 > - `login.dll`：`src/login_self`（mingw32 gcc，见 `src/login_self/README.md`；v16 LinHelperZ，登录走游戏原生）；
 > - `Mss32.dll`：`src/mss32_self`（**真实发声**，waveOut + WAV/MP3/minimp3；不加载原厂闭源库）；`libpng13.dll`/`zlib1.dll`：`src/third_party` 开源源码自编译。

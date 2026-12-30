@@ -23,10 +23,10 @@
 
 | 阶段 | 类型 | 内容 | 大小 | sha256 |
 |---|---|---|---|---|
-| `base` | 基线重建 | `tools/unpack/build.py`（无壳基线，md5 `4883a70e…`） | 9,159,168 | `8d8d0077…` |
-| `tooltip_zh_nop` | 声明式补丁 | VA `0x504A6D`（文件 `0x103C6D`）`je` 6 字节 → NOP，状态悬浮窗中文走 GDI 分支（md5 `19ebdaff…`） | 9,159,168 | `4d37f82e…` |
-| `perf_label` | C 模块 | `src/perf_label.c` → VA `0xCBD000`，状态区 `0xCBE200`（blob 4,520 B `7841ba42…`）；10 个绘制调用点改入口/4 框线 NOP | 9,167,360 | `229870da…` |
-| `autolock` | C 模块 | `src/autolock.c` + `hooks.S` → 状态 `0xCBF000` / 代码 `0xCBF100`（blob 840 B `d3fdf027…`）；4 个补丁点 | 9,175,552 | `6c5009fd…` |
+| `base` | 基线重建 | `tools/unpack/build.py`（无壳基线，md5 `7f45fc5f…`） | 9,159,168 | `62c0ced7…` |
+| `tooltip_zh_nop` | 声明式补丁 | VA `0x504A6D`（文件 `0x103C6D`）`je` 6 字节 → NOP，状态悬浮窗中文走 GDI 分支（md5 `77227962…`，Win7 导入修复） | 9,159,168 | `ab53e51a…` |
+| `perf_label` | C 模块 | `src/perf_label.c` → VA `0xCBD000`，状态区 `0xCBE200`（blob 4,520 B `7841ba42…`）；10 个绘制调用点改入口/4 框线 NOP | 9,167,360 | `fee5c2f4…` |
+| `autolock` | C 模块 | `src/autolock.c` + `hooks.S` → 状态 `0xCBF000` / 代码 `0xCBF100`（blob 840 B `d3fdf027…`）；4 个补丁点 | 9,175,552 | `c708fbca…` |
 
 ## 常用命令
 

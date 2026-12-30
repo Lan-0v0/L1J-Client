@@ -3,7 +3,7 @@
 """统一应用/校验客户端本体 TW13032701.bin 的全部改动（布局见 src/client_c/layout.json）。
 
 阶段顺序（由 layout.stages 定义）：
-  1) base          仓库重建的无壳基线（md5 4883a70e…）
+  1) base          仓库重建的无壳基线（md5 7f45fc5f…，Win7 导入模块已还原）
   2) declarative   声明式二进制补丁（tooltip 中文悬浮窗 6 字节 NOP）
   3) module        可编译 C 模块（perf_label 掉落物标签缓存、autolock 自动攻击锁定）
   每一步都校验 expect（md5/sha256/size），任何不符即中止。
@@ -14,7 +14,7 @@
   python src/client_c/apply.py --apply [--file TW13032701.bin]      # 直接升级部署客户端（自动备份）
   python src/client_c/apply.py --restore --backup BACKUP.bin [--file TW13032701.bin]
 
-默认 --file 为部署目录 E:\\天堂备份文件\\自研客户端\\TW13032701.bin（可用 L1J_CLIENT_DIR 覆盖）。
+默认 --file 为部署目录 E:\\天堂备份文件\\龙潭天堂\\TW13032701.bin（可用 L1J_CLIENT_DIR 覆盖）。
 """
 import argparse
 import hashlib
@@ -30,7 +30,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 LAYOUT_PATH = HERE / "layout.json"
 DEFAULT_BUILD_DIR = HERE / "build"
-CLIENT_DIR = Path(os.environ.get("L1J_CLIENT_DIR", r"E:\天堂备份文件\自研客户端"))
+CLIENT_DIR = Path(os.environ.get("L1J_CLIENT_DIR", r"E:\天堂备份文件\龙潭天堂"))
 CLIENT_EXE = CLIENT_DIR / "TW13032701.bin"
 TEXT_FO_BIAS = 0x400E00  # 原 .text：VA 0x401000 对应文件偏移 0x200
 
