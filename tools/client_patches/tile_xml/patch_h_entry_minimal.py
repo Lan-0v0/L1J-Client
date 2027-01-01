@@ -20,9 +20,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location("xmldec", os.path.join(HERE, "tile_xml_crypto.py"))
 X = importlib.util.module_from_spec(spec); spec.loader.exec_module(X)
 
-PAK = r"E:\天堂备份文件\自研客户端\Tile.Pak"
-IDX = r"E:\天堂备份文件\自研客户端\Tile.idx"
-OFF = 452025987
+CLIENT = os.environ.get("L1J_CLIENT_DIR", r"E:/天堂备份文件/龙潭天堂")
+PAK = os.path.join(CLIENT, "Tile.Pak")
+IDX = os.path.join(CLIENT, "Tile.idx")
 SIZE = 70668
 BAK = r"D:\Game\天堂\_backup\client_tile_effectlist_20261222\Tile.Pak.entry_452025987_70668.bin"
 
@@ -47,8 +47,8 @@ def decrypt_entry(raw):
     return b"<?xm" + X.xml_transform(raw, True)
 
 
-def encrypt_entry(plain):
-    assert plain[:4] == b"<?xm" and len(plain) == SIZE
+def encrypt_entry(plain, size=SIZE):
+    assert plain[:4] == b"<?xm" and len(plain) == size
     body = plain[4:]                      # 70664 bytes = 4416*16 + 8
     w = X.key_expansion(X.KEY)
     iv = bytearray(X.IV)
@@ -66,7 +66,7 @@ def encrypt_entry(plain):
             c = X.aes_encrypt_block(blk, w)
             out.extend(c); iv = bytearray(c); pos += 16
     raw = b"X?xm" + bytes(out)
-    assert len(raw) == SIZE
+    assert len(raw) == size
     assert decrypt_entry(raw) == plain
     return raw
 
@@ -91,13 +91,15 @@ def main():
         sz, = struct.unpack_from("<i", idx, o + 24)
         if nm == "effectlist2-h.xml":
             rec = (off, sz); break
-    assert rec == (OFF, SIZE), ("idx 记录不符", rec)
+    assert rec is not None and rec[1] == SIZE, ("idx 记录不符", rec)
+    offset, size = rec
 
     pak = open(PAK, "rb").read()
-    raw = pak[OFF:OFF + SIZE]
+    assert 0 <= offset <= len(pak) - size, ("条目越界", rec)
+    raw = pak[offset:offset + size]
     plain = decrypt_entry(raw)
     elems = expat_ok(plain)
-    after = pak[OFF + SIZE:OFF + SIZE + 32791]
+    after = pak[offset + size:]
     print("before: entry sha=%s plain_end=%r expat_elems=%d after_sha=%s"
           % (hashlib.sha256(raw).hexdigest()[:16], plain[-24:], elems,
              hashlib.sha256(after).hexdigest()[:16]))
@@ -123,7 +125,7 @@ def main():
     newraw = encrypt_entry(new)
     print("changed:", changed, "entry sha(new)=%s" % hashlib.sha256(newraw).hexdigest()[:16])
 
-    if check_only:
+    if check_only or not changed:
         print("check only, not written")
         return
     if BAK and not os.path.exists(BAK):
@@ -131,15 +133,16 @@ def main():
         open(BAK, "wb").write(raw)
         print("backup saved:", BAK)
     with open(PAK, "r+b") as f:
-        f.seek(OFF)
+        f.seek(offset)
         f.write(newraw)
         f.flush()
         os.fsync(f.fileno())
     pak2 = open(PAK, "rb").read()
-    chk = pak2[OFF:OFF + SIZE]
+    chk = pak2[offset:offset + size]
     assert decrypt_entry(chk) == new
     assert expat_ok(decrypt_entry(chk)) == 498
-    assert pak2[OFF + SIZE:OFF + SIZE + 32791] == after
+    assert pak2[:offset] == pak[:offset]
+    assert pak2[offset + size:] == after
     assert len(pak2) == len(pak)
     print("written OK; tail-after-entry unchanged; file size", len(pak2))
     print("new plaintext id42:", re.search(rb'<effect id="42"[^>]*/>', decrypt_entry(chk)).group(0)[:200])

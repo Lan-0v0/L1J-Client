@@ -1,0 +1,4 @@
+# Preserve exact resource bytes, including GBK and CRLF used by the client.
+tools/client_patches/text/** -text
+tools/client_patches/hotupdate/** -text
+LinHelperZ.txt -text

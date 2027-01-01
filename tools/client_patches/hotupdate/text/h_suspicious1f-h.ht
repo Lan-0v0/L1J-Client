@@ -1,0 +1,12 @@
+<body>
+<font fg=ffffff><p align=left>道具兑换商人:</p></font>
+<br>
+ 咳..  喝! 你好. 我不是什么奇怪的人. 我不是奇怪的人啦.<br>
+ 请问你有天宝吗? 不对 不能这样说. 如果有天宝我可以跟你换东西?<br>
+ 有多少天宝我就要多少. 如果想要什么东西就给我天宝吧.<br>
+<p align=center>
+<img src="#312" action="buy"></img>
+</p>
+<p><a link = "suspicious2f">什么是天宝?</a><br>
+<a link = "suspicious3f">你是做什么的人?</a></p>
+</body>

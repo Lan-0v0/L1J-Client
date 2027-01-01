@@ -1,5 +1,7 @@
 # Text.pak 技能说明文本对齐（2026-12-22）
 
+2027-01-02 属性之火更新至 320 秒。五语帮助页保存在 elemental_fire_320，spelldur.tbl 位于 patched_h。签名热更版本为 20270102_elemental_fire320，详细核对见 docs/12_属性之火320秒与客户端仓库核对_20270102.md。
+
 仅改 `E:\天堂备份文件\自研客户端\Text.pak` 内静态文本条目（条目总数 24757，最终 17,232,300 B；只原地写/尾部追加，未重建容器）。
 这些改动的时长与 `tile_xml/` 的 `effectlist2-h.xml` 一起对齐服务端 `skills.buffDuration`，只影响帮助页和悬浮说明文字。
 **悬浮窗标题显示成韩文字形的根因是旧控件按 KS 码绘制，不在 Text 数据**，用 `../tw_bin/tooltip_zh_nop.py` 修复。

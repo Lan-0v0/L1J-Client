@@ -1,5 +1,7 @@
 # Tile.Pak XML（effectlist2-h.xml）时长补丁
 
+2027-01-02 属性之火槽位 58 在 effectlist.xml、effectlist2-h.xml 均更新为 320 秒。build_elemental_fire_320.py 从 --client 只读生成 Text 和 Tile 热更条目，按每个 XML 索引长度独立处理。当前 effectlist2-h.xml 位于热更追加位置，既有 patch_h_entry_minimal.py 已改为读取索引偏移，默认客户端目录为 E:/天堂备份文件/龙潭天堂，可用 L1J_CLIENT_DIR 覆盖。发布及验证记录见 docs/12_属性之火320秒与客户端仓库核对_20270102.md。
+
 2026-12-22 定位「状态图标倒计时与效果实际时长不一致」的最终修复工具。
 
 ## 机制

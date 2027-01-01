@@ -6,7 +6,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location("xmldec", os.path.join(HERE, "tile_xml_crypto.py"))
 X = importlib.util.module_from_spec(spec); spec.loader.exec_module(X)
 
-CLIENT = os.environ.get("L1J_CLIENT_DIR", r"E:/天堂备份文件/自研客户端")
+CLIENT = os.environ.get("L1J_CLIENT_DIR", r"E:/天堂备份文件/龙潭天堂")
 PAK = os.environ.get("TILE_PAK", os.path.join(CLIENT, "Tile.Pak"))
 IDX = os.environ.get("TILE_IDX", os.path.join(CLIENT, "Tile.idx"))
 
